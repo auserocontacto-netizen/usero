@@ -400,16 +400,17 @@ html.playing nav .m img{animation-play-state:running}
 @media(prefers-reduced-motion:reduce){#gw{display:none!important}}
 .amb{position:absolute!important;pointer-events:none;z-index:0;transform:scale(1.14);filter:blur(34px) saturate(1.7) brightness(1.1);opacity:.8;border-radius:12%}
 .circ .amb{border-radius:50%;transform:scale(1.05);filter:blur(30px) saturate(1.8);opacity:.75}
-#intro{position:fixed;inset:0;z-index:98;background:#000;pointer-events:none;overflow:hidden}
+html{scrollbar-gutter:stable}html.intro{background:#000}#intro{position:fixed;inset:-4px;z-index:98;/* FIX-MARGENES 4: 4px de sobra por cada lado, fuera de pantalla, para que con escalado de Windows (125/150%) no quede un hueco de medio píxel en el borde */background:rgba(0,0,0,.996);/* FIX-MARGENES 3: negro casi opaco (99,6%), no opaco del todo: así Chrome pinta ya la web que hay debajo y al abrirse no enseña teselas sin pintar (la cuña del borde) */pointer-events:none;overflow:hidden}
+/* FIX-INTRO: mientras dura la intro todo es negro y la interfaz no asoma hasta que el cuadrado empieza a abrirse (también dentro del visor de enlaces) */html.intro,html.intro body,html:has(#intro),html:has(#intro) body{background:#000!important}body:has(>#intro) :is(.cur,.lupc,#fae,.peek){visibility:hidden!important}#intro i{left:50%!important;top:50%!important}
 #intro.go{background:transparent}
-#intro.wait{pointer-events:auto;cursor:none}#intro.wait i{transform:scale(1);background:#fff;box-shadow:0 0 0 300vmax #000;animation:sqP 1.6s steps(10) infinite}
+#intro.wait{pointer-events:auto;cursor:none}#intro.wait i{transform:scale(1);background:#fff;box-shadow:0 0 0 300vmax rgba(0,0,0,.996);animation:sqP 1.6s steps(10) infinite}
 /* solo el cuadrado: se achata y se estira como si respirara, a saltos de píxel */
 #intro.wait.near i{animation-duration:.8s}
-#intro i .ws{position:absolute;inset:0;background:#fff;-webkit-mask-size:96px 96px;mask-size:96px 96px;-webkit-mask-repeat:repeat;mask-repeat:repeat}
+#intro i .wsc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}#intro i .ws{position:absolute;inset:0;background:#fff;-webkit-mask-size:96px 96px;mask-size:96px 96px;-webkit-mask-repeat:repeat;mask-repeat:repeat}
 @keyframes sqP{0%,100%{transform:scale(1,1)}18%{transform:scale(1.32,.7)}36%{transform:scale(.82,1.24)}52%{transform:scale(1.1,.92)}66%{transform:scale(1,1)}}
 .eye{position:fixed;left:0;top:0;width:51px;height:33px;z-index:101;pointer-events:none;image-rendering:pixelated;display:none}
 html.iw .cur,html.iw .lupc{opacity:0!important}html.iw .eye{display:block}
-#intro i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;background:transparent;box-shadow:0 0 0 300vmax #000;transform:scale(0);will-change:transform}
+#intro i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;background:transparent;box-shadow:0 0 0 300vmax rgba(0,0,0,.996);transform:scale(0);will-change:transform}
 #intro.go i{animation:inSq 1.15s cubic-bezier(.7,0,.2,1) forwards}
 @keyframes inSq{0%{transform:scale(1)}42%{transform:scale(1)}100%{transform:scale(var(--k))}}
 .cur{transition:width .25s,height .25s,border-radius .25s,opacity .4s}
@@ -552,7 +553,7 @@ html:has(#dd.on) #gw,html:has(#dd.on) #nfx{opacity:0;pointer-events:none}
 #tg i:nth-of-type(2n){background:var(--fg)}#tg i:nth-of-type(3n){background:#0a0a0a}
 html.tr{overflow-x:clip}
 .zm{position:fixed;inset:0;z-index:70;cursor:none}
-.zmi{position:fixed;display:block;max-width:none;object-fit:contain;transform-origin:50% 50%;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);will-change:transform}
+.zmi{position:fixed;display:block;max-width:none;object-fit:contain;transform-origin:50% 50%;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}/* FIX-CALIDAD: sin will-change la imagen ampliada se pinta a su tamaño real (antes se quedaba pintada al tamaño de la miniatura) */
 .pj figure>img,.V .reel video{cursor:none}
 /* lupa: el cuadrado se deshace en píxeles y aparece la lupa pixelada, y al revés */
 .lupc{position:fixed;left:0;top:0;width:42px;height:42px;z-index:101;pointer-events:none;background:url(img/cur-zin.png) 0 0/42px 42px no-repeat;image-rendering:pixelated;transform-origin:26px 15px;opacity:0;scale:.25;transition:opacity .22s steps(4),scale .26s steps(5)}
@@ -571,7 +572,8 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .ytx a,.vinfo a,.lu a{display:inline-block;padding:6px 0}
  .rcv,.scr,.ixw>a,.ddi{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 }
-.nxt.back small{color:var(--o)}
+.nxt.back small{color:var(--o)}/* en Yo, el bloque naranja de volver sube y queda por debajo de la ficha de contacto: sin hueco entre los dos */.mbx{position:relative;z-index:3!important}.cavebg:has(.mbx)>:has(.mbx){z-index:2!important}.cavebg:has(.mbx)>.nxt.back{margin-top:-170px!important;padding-top:calc(10vh + 170px)!important;position:relative;z-index:1}
+/* «Volver al índice / a Música»: naranja, y blanco al pasar o tocar */.nxt.back,.nb .nxt.back{background:var(--o);color:#121212}.nxt.back small,.nb .nxt.back small{color:#121212;opacity:.75}.nxt.back:hover,.nxt.back:active,.nxt.back:focus-visible,.nb .nxt.back:hover,.nb .nxt.back:active{background:#f2f1ec;color:#121212}.nxt.back:hover small,.nxt.back:active small{color:var(--o);opacity:1}
 .nxt.back{font-size:min(8vw,120px)!important;white-space:nowrap}
 .noanim .ddi,.noanim .ixx,.noanim .ixi,.noanim .ixw>a,.noanim .ixw{transition:none!important}
 .noanim .ddi .dv,.noanim .ddi img{animation:none!important}
@@ -603,7 +605,7 @@ html.tr main{will-change:transform}html.tr main{transform-origin:50% 0;will-chan
 @media(prefers-reduced-motion:reduce){.mbx .mf{animation:none}}
 .mbx .tel::before,.mbx .tel::after{display:none!important}
 @media(max-width:800px){.mbr{flex-direction:column;align-items:flex-start}.mbx .mail,.mbx .tel{font-size:10.5vw}.mbl,.mbl2{font-size:12px}}
-#fae{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:95}
+#fae{position:fixed;left:0;top:0;width:560px;height:560px;pointer-events:none;z-index:95;will-change:transform}
 
 .tks{display:flex;flex-wrap:wrap;gap:6vw;margin-top:10vh;align-items:flex-start}
 .tk{all:unset;cursor:none;display:block;width:min(30vw,380px);rotate:var(--r);transition:rotate .4s}
@@ -689,6 +691,7 @@ html.tr main{will-change:transform}html.tr main{transform-origin:50% 0;will-chan
 .cavebg .mfx.cave{inset:auto;left:0;top:0;width:auto;height:auto}
 .cavebg .mfx{image-rendering:auto}
 .cavebg .mfx.front{position:fixed;inset:0;z-index:4;pointer-events:none}
+@keyframes sdrift{from{translate:0 0}to{translate:0 calc(var(--f,0) * var(--sr,0) * -1px)}}@supports (animation-timeline:scroll()){.cavebg .mfx.sdr{animation:sdrift linear both;animation-timeline:scroll(root block)}}
 html.tr .cavebg .mfx.front{position:absolute;height:100vh}
 .neg,.brk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 .neg{z-index:-1;mix-blend-mode:difference;display:none}.nb .neg,.mdxon .neg{display:block}.cavebg .mbs>.neg{position:absolute;z-index:8}
@@ -705,8 +708,11 @@ html.tr .cavebg .mfx.front{position:absolute;height:100vh}
 .nb .nt:not(.o){color:#141210}
 .mdx{position:fixed;inset:0;z-index:64;pointer-events:none;overflow:hidden;image-rendering:pixelated;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000)}.peek{position:fixed;top:0;right:0;width:280px;height:100vh;z-index:65;pointer-events:none;display:none}
 .mdx>nav{position:absolute}
-html.mpv #app{padding-bottom:var(--mph,0px)}html.mpv .cavebg{min-height:calc(100vh + var(--mph,0px))}
+html.mpv #app{padding-bottom:var(--mph,0px)}html.mpv #app:has(.cavebg){padding-bottom:0}html.mpv .cavebg{padding-bottom:var(--mph,0px)!important}
 .wd{display:inline-block;white-space:nowrap}
+#ytl{position:absolute;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}.scr.yt.on>.pl{visibility:hidden}.ytw{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;overflow:hidden;background:#000}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}/* bordes suaves aunque el marco esté inclinado: el borde exterior es transparente (sus dientes no se ven) y un filete fino tapa el canto del vídeo */.ytw{box-sizing:border-box;border:1px solid transparent;background-clip:padding-box;-webkit-backface-visibility:hidden;backface-visibility:hidden}/* el marco de debajo no asoma por los bordes: mientras suena, solo se ve el vídeo (con su sombra) */html:not(.tr) .scr.yt.on{background:transparent!important;box-shadow:none!important}html:not(.tr) .scr.yt.on>img{opacity:0}.ytw{box-shadow:0 24px 36px -12px rgba(0,0,0,.78),0 5px 10px rgba(0,0,0,.4);background-color:#000}.ytw.dock{position:fixed;width:160px!important;height:90px!important;transform:translate(calc(100vw - 170px),calc(100vh - 100px))!important;opacity:.01;pointer-events:none}.mpd{cursor:pointer}.ytk{position:absolute;width:0;height:0;pointer-events:none;visibility:hidden}.ytk.tl{left:0;top:0}.ytk.tr{left:100%;top:0}.ytk.bl{left:0;top:100%}html:has(#dd.on) .ytw,html.tr .ytw{opacity:.01;pointer-events:none}
+/* la portada de la sesión se ve hasta que el reproductor de SoundCloud está listo (y se queda si no puede cargar) */.scf{background:transparent!important;box-shadow:none!important}.scf:not(.rdy){pointer-events:none}.scf iframe{opacity:0;transition:opacity .5s}.scf.rdy iframe{opacity:1}.scw.rdy>.pl{display:none}.scw:not(.rdy){cursor:pointer}.scw>.pl{position:absolute;left:50%;top:50%;width:0;height:0;border-left:44px solid #fff;border-top:26px solid transparent;border-bottom:26px solid transparent;transform:translate(-30%,-50%);z-index:2;mix-blend-mode:difference}
+/* el modo ligero ya no toca el fondo: la cueva se ve siempre igual (desenfoque y grano incluidos) */
 .ifs{position:absolute;inset:0;z-index:5;cursor:none;background:transparent}.ifs.off{pointer-events:none}html.ifr .cur{opacity:0!important}.mdx *{image-rendering:auto}.mdxf{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
 .nb nav{background:#ecebe6;border-right-color:#c9c6bf;color:#141210}.nb nav .l a,.nb nav .at{border-color:#cfccc5}.nb nav .l a::before,.nb nav .at::before{background:#141210}.nb nav .l a:hover,.nb nav .at:hover{color:#ecebe6}
 .nb .lt .w i{filter:invert(1)}
@@ -754,6 +760,12 @@ nav .mode{background:none;border-left:0;border-right:0;cursor:none;color:inherit
  .ixw>a b .ch{transform:none!important}
 }
 
+/* FOTOS-BT: collage de fotos de Buen Tiempo, mezcladas y solapadas (se amplían a calidad completa al pulsar) */
+.bmo{position:relative;width:min(1000px,100%);aspect-ratio:2/1;margin:9vh 0 7vh}
+.pj .bmo figure{position:absolute;margin:0;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z);transform:rotate(var(--r));box-shadow:0 14px 26px -10px rgba(0,0,0,.85);background:#1a1a1a;transition:transform .3s,box-shadow .3s;clip-path:none;opacity:1;animation:none}
+.pj .bmo figure>img{display:block;width:100%;height:auto;animation:none}
+.pj .bmo figure:hover{transform:rotate(0deg) scale(1.06);z-index:9;box-shadow:0 22px 40px -12px rgba(0,0,0,.9)}
+@media(max-width:800px){.bmo{aspect-ratio:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:0 4px}.pj .bmo figure{position:relative;left:auto;top:auto;width:auto;transform:rotate(calc(var(--r)*1.2))}.pj .bmo figure:nth-child(even){margin-top:14px}}
 /* DJ sets: mosaico */
 .mth.djm{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;background:#0d0d0d;aspect-ratio:1;box-shadow:0 20px 30px -12px rgba(0,0,0,.8);position:relative;overflow:hidden}
 .mth.djm i{display:block;position:relative;overflow:hidden;background:linear-gradient(135deg,#2a2a2a,#151515)}.mth.djm i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.35)}.mth.djm i b{position:absolute;right:6px;bottom:5px;font:11px var(--px);color:#fff;text-shadow:0 1px 3px #000}
@@ -809,6 +821,27 @@ main{margin:0 0 52px}
 .nm a>span{font-family:Tektur,var(--a);font-weight:500;letter-spacing:0;line-height:1;font-size:min(calc(var(--fs)*.62),12vw,170px)}.nm .th{display:none}
 .cp{grid-template-columns:1fr}.cp .rl{margin:4vh 0 0 30%;width:60%}.vstage{grid-template-columns:1fr;margin-top:2vh}.V .reel{margin:6vh 0 0 25%;width:65%}.vinfo{padding-top:6vh}.plb{bottom:200px}.mp{left:8px;right:8px;width:auto;bottom:62px;grid-template-columns:40px 1fr auto;gap:8px}.mpd{width:40px;height:40px}.mpc button{width:30px}.trio{position:relative;right:auto;top:auto;width:100%;margin:2vh 0 4vh}.cg .big{grid-template-columns:1fr}.cg .m2{margin:4vh 0 0 30%;width:60%}.cg .sm3{width:100%;margin-top:4vh}.cg h3{margin-top:4vh}.G .lu li{font-size:9vw}.gstage{grid-template-columns:1fr;margin-top:2vh}.G .g2{margin:6vh 0 0 25%;width:65%}.g3{width:100%;gap:3vw}.srow{overflow-x:auto;min-height:0;gap:6vw;padding:4vh 4vw;scroll-snap-type:x mandatory}.si{scroll-snap-align:center}.si img{height:56vh}.pile{aspect-ratio:auto;display:flex;flex-direction:column}.pz{position:relative;left:auto;top:auto;width:78%!important;margin:-8vw 0 0 0}.pz:nth-child(even){align-self:flex-end}.pz:first-child{margin-top:0}.pt2{display:none}.srow .si+.si{margin-left:0}.pstage,.pstage.n2{grid-template-columns:1fr}.pstage.n2 figure:nth-child(2){margin:4vh 0 0 15%}#dd{left:0;width:100vw;top:auto!important;bottom:52px}#dd .ddp{clip-path:inset(100% 0 0 0)}#dd.on .ddp{clip-path:inset(-40px 0 0 0)}#dd .ddc{height:calc(44vw*1.42 + 90px);padding:12px 5vw 0;border-top:1px solid #2c2c2c;border-bottom:1px solid var(--o)}.ddr{justify-content:flex-start}.ddi{width:44vw}.ddi.w{width:70vw}.ddi+.ddi{margin-left:-6vw}.ixi .ddr{height:calc(44vw*1.42 + 80px);justify-content:flex-start;overflow-x:auto}.pj figure>img,.pj figure>svg,.pj figure>video{max-height:min(70vh,70svh)}.pz img{max-height:62svh}.pj .ti{font-size:13vw!important}.tk{width:80vw}.tk:nth-child(2){margin:0 0 0 auto}.tkp::after{border-left-width:3.6vw;border-top-width:2.2vw;border-bottom-width:2.2vw}.tki b{font-size:8vw}.cover .tag{right:5%;bottom:calc(7% + 110px)}.ixw>a b{font-size:11vw!important}.work h1,.vid h1,.mus h1,.pro h1{font-size:15vw!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.clip{opacity:1;transform:none;clip-path:none}}
+.djd{display:block;font:13px/1.45 var(--m);font-style:normal;font-weight:400;letter-spacing:0;color:var(--fg);opacity:.72;margin:.5em 0 .2em;max-width:46ch;text-transform:none}
+/* TEXTOS-BLOQUE: los textos van justificados (en bloque), con guiones para que no queden huecos */#app p,#app .djd{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:7 3 3}
+/* MAQUETACION-YO: texto en columna cómoda y fotos grandes y fijas a su lado */
+.ab .abg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:5vw;align-items:start;margin-top:-2vw}
+.ab .abt p{max-width:none;margin:3.2vh 0 0;font-size:clamp(17px,1.3vw,21px);line-height:1.55}
+.ab .abt p:first-of-type{margin-top:4vh;font-size:clamp(21px,1.9vw,29px);line-height:1.32}
+.ab .abg .trio{position:sticky;top:11vh;right:auto;width:100%;max-width:640px;justify-self:end;max-height:none;margin:0}
+.ab li i{font-size:14px;color:#a9a9a4}
+@media(max-width:1100px){.ab .abg{grid-template-columns:1fr;gap:2vh}.ab .abg .trio{position:relative;top:auto;order:-1;width:min(100%,560px);justify-self:center;margin:0 0 3vh}.ab .abt p{max-width:62ch!important}}
+@media(max-width:800px){.ab .abt p{font-size:17px;line-height:1.5}.ab .abt p:first-of-type{font-size:22px}.ab li i{font-size:12px}}
+/* YO-LETTERING: mi lettering de fondo con las fotos como relleno (imagen ya compuesta: funciona también abriendo el archivo desde el disco) */
+/* YO-LETTERING 2: el mismo lettering de la portada (48 tiras que ondulan y se estiran con el cursor), más gordo, con mis fotos de relleno y, detrás, otras partes de las fotos en vez de la sombra naranja */
+.ab .ylw{position:relative;width:min(104%,1500px);margin:-3vw 0 1vw -3vw;pointer-events:none}
+.ab .ylw .lt{position:relative;left:auto;top:auto;transform:none;width:100%}
+.ab .lt .w i{background-image:url(img/yo-front.webp);filter:none!important}
+.ab .lt .g i{background-image:url(img/yo-back.webp)}
+.ab .ylw{padding-bottom:3vw}.ab .ylw .tcap{left:auto;right:4%;bottom:0}
+.ab .abg{display:block;margin-top:0}.ab .abt{max-width:min(68ch,100%);margin-left:6vw}
+@media(max-width:800px){.ab .ylw{width:116%;margin:0 0 0 -8%}.ab .abt{margin-left:0}}
+.pj figure.zq{box-shadow:none!important}.pj figure.zq figcaption{opacity:0}
+/* FIX-MARGENES 2: la barra lateral era justo lo que asomaba por el borde; mientras dura la intro está invisible y aparece suave al terminar */nav{transition:opacity .5s ease}body:has(>#intro) nav{opacity:0!important}
 </style>
 </head>
 <body>
@@ -837,14 +870,16 @@ main{margin:0 0 52px}
 </div>
 
 <script>
+/* OPT-1: el scroll se lee una vez (en el evento de scroll) y los bucles de animación usan esa copia: leer scrollY después de cambiar estilos obligaba a recalcular toda la página varias veces por fotograma */
+let SCY=scrollY,SCXX=scrollX;addEventListener('scroll',()=>{SCY=scrollY;SCXX=scrollX},{passive:true});
 /* Para usar tus imágenes: añade img:['img/a.jpg','img/b.jpg','img/c.jpg','img/d.jpg'] a un proyecto. */
 const SEC={
-carteleria:{t:'Cartelería',d:'Carteles de eventos, conciertos, festivales y proyectos culturales.'},
+carteleria:{t:'Cartelería',d:'Carteles que diseño para conciertos, festivales y proyectos culturales, con la tipografía y la composición al servicio de cada evento.'},
 
-video:{t:'Video',d:'Videoclips, directos, piezas audiovisuales y visuales.'},
-musica:{t:'Música',d:'Música electrónica y paisajes sonoros. Escucha mis canciones aquí mismo.'},
-proyectos:{t:'Proyectos',d:'Iniciativas culturales y colectivas como Chispa!, El Alminar y Buen Tiempo.'},
-yo:{t:'Yo',d:'Presentación personal, trayectoria y contacto.'}};
+video:{t:'Video',d:'Directos, sesiones y piezas audiovisuales en las que he trabajado, muchas de ellas junto a El Alminar.'},
+musica:{t:'Música',d:'Mi música electrónica y mis paisajes sonoros. Escucha los lanzamientos y las sesiones sin salir de la web.'},
+proyectos:{t:'Proyectos',d:'Identidades visuales que he creado para iniciativas culturales y colectivas.'},
+yo:{t:'Yo',d:'Perfil, trayectoria y contacto.'}};
 const KEYS=Object.keys(SEC);
 
 const PL=[
@@ -855,40 +890,40 @@ const PL=[
 const P=[
 {id:'hollander',sec:'carteleria',t:'Sala Holländer',cat:'cartel',L:'P',img:['img/hollander.webp'],sub:['Cartel'],
  fecha:'14 Nov, 21:00',line:[['Policia','noise rock'],['Seco seco seco','no wave'],['Filipendulae','pop']],
- d:'Cartel para el colectivo Über Alles: noche de conciertos en la Sala Holländer.'},
+ d:'Diseñé el cartel de Über Alles en la Sala Holländer: noise rock, no wave y pop en una misma noche.'},
 {id:'chispa-02',sec:'carteleria',t:'Chispa! 02',cat:'cartel',L:'V',img:['img/chispa-02-cartel.webp'],vid:'video/chispa-02-reel.mp4',vposter:'video/chispa-02-reel.webp',
  fecha:'11.12.2026, de 17:00 a 22:00',line:[['Monocultivo','Francisco Alguacil'],['Zalau','nuevo show'],['La JAM','kolectivo']],
- d:'Cartel y reel para la segunda edición de Chispa!, iniciativa cultural y colectiva. Collage fotográfico, rótulo de pegatina y un estallido de luz que en el reel cambia con cada artista del cartel. Entradas vía invitación por DM.'},
+ d:'Hice el cartel y el reel de la segunda edición de Chispa!, con Monocultivo, Zalau y La JAM. Trabajé con collage fotográfico, un rótulo de pegatina y un destello que cambia con cada artista.'},
 {id:'grune-woche',sec:'carteleria',t:'Grüne Woche',cat:'cartel',L:'P',img:['img/grune-negro.webp','img/grune-color.webp'],home:'img/grune-color.webp',sub:['Versión negra','Versión color'],
- fecha:'Propuesta de identidad · Berlín',d:'Propuesta de identidad para la Grüne Woche, la gran feria internacional de alimentación, agricultura y horticultura que se celebra cada enero en Berlín desde 1926. Dos versiones del mismo cartel: la de color, para la comunicación principal, y una versión en negro pensada para imprimir con mucha menos tinta, más amable con el medio ambiente. Así la identidad apoya la apuesta sostenible del festival y le permite promocionarse de dos maneras.'},
+ fecha:'Propuesta de identidad · Berlín',d:'Propuse una identidad para la Grüne Woche de Berlín, la feria internacional de alimentación y agricultura. La planteé en dos versiones: a color para la comunicación principal y en negro para imprimir con menos tinta.'},
 {id:'buen-tiempo',sec:'carteleria',t:'Buen Tiempo',cat:'cartel',L:'P',img:['img/buen-verde.webp','img/buen-naranja.webp'],home:'img/buen-naranja.webp',sub:['Versión verde','Versión naranja'],
- fecha:'Propuesta de festival',d:'Propuesta de cartel para el festival Buen Tiempo: talleres, proyecciones y mucho más. Dos versiones de color.'},
+ fecha:'Propuesta de cartel',d:'Mi propuesta de cartel para Buen Tiempo, el encuentro de música independiente que impulsamos desde El Alminar en Granada. La hice en dos variantes de color: verde y naranja.'},
 {id:'chispa-01',sec:'carteleria',t:'Chispa! 01',cat:'cartel',L:'G',grp:true,
  img:['img/chispa-01-cartel.webp','img/chispa-01-reel.webp','img/chispa-01-ccuj.webp','img/chispa-01-forzaporca.webp','img/chispa-01-kurata.webp'],
  sub:['Cartel principal','Reel','ComoCuidarUnJardín','Forza Porca','Kurata'],
  fecha:'09.10.2026',line:[['ComoCuidarUnJardín','USERO & Jorge Martínez'],['Forza Porca','Julia de Arco & Sofía Filomena'],['Kurata','Aurora Reguera']],
- d:'Cartel principal, reel y un cartel individual por artista para la primera edición de Chispa!. Papel rasgado en franjas de color, fotos en duotono y un rótulo de pegatina que se repite en toda la serie. Entradas vía invitación por DM.'},
+ d:'Para la primera edición de Chispa! diseñé el cartel principal, el reel y un cartel por artista: ComoCuidarUnJardín, Forza Porca y Kurata. Papel rasgado, fotografía en duotono y rótulo de pegatina.'},
 {id:'teteria',sec:'carteleria',t:'La Tetería',cat:'cartel',L:'P',img:['img/teteria.webp'],sub:['Cartel'],
- fecha:'12 de diciembre, 16:00 a 23:00',d:'Cartel para La Tetería. «El poder está en tus manos».'},
+ fecha:'12 de diciembre, 16:00 a 23:00',d:'Diseñé el cartel de una jornada en La Tetería bajo el lema «El poder está en tus manos».'},
 {id:'ruido-blanco',sec:'editorial',t:'Ruido blanco',cat:'editorial',y:2025,seed:8,L:'B',d:'Publicación de ensayo visual. Columnas que se pisan y márgenes en guerra. Pieza de muestra.'},
 {id:'tinta-sur',sec:'editorial',t:'Tinta Sur',cat:'editorial',y:2025,seed:5,L:'C',d:'Fanzine impreso en una sola tinta. Pieza de muestra.'},
 {id:'portada-cero',sec:'editorial',t:'Portada cero',cat:'editorial',y:2024,seed:25,L:'A',d:'Portadas para una colección de libros. Pieza de muestra.'},
-{id:'v-iannis',sec:'video',L:'Y',yt:'uMi2P4h1UDQ',k:'directo',t:'Iannis Anisakis, QuieroDormir, Sofía',tc:'Sala Holländer, 20.12.25',w:'74%',l:'0',d:'Directo grabado con El Alminar.'},
-{id:'v-3',sec:'video',L:'Y',yt:'oQJa8uJy01c',k:'vídeo',t:'El Alminar, vídeo 3',tc:'El Alminar',w:'64%',l:'8%',d:'Vídeo realizado con El Alminar.'},
-{id:'v-miura',sec:'video',L:'Y',yt:'tmpfvs_eXKE',k:'directo',t:'Miura (Live)',tc:'Directo',w:'60%',l:'8%',d:'Miura en directo.'},
-{id:'v-quierodormir',sec:'video',L:'Y',yt:'v97A7F0NHgE',k:'directo',t:'QuieroDormir',tc:'22.03.25',w:'56%',l:'40%',d:'Directo grabado con El Alminar.'},
-{id:'v-4',sec:'video',L:'Y',yt:'gKRYjMS0MLI',k:'vídeo',t:'El Alminar, vídeo 4',tc:'El Alminar',w:'52%',l:'46%',d:'Vídeo realizado con El Alminar.'},
+{id:'v-iannis',sec:'video',L:'Y',yt:'uMi2P4h1UDQ',k:'directo',t:'Iannis Anisakis, QuieroDormir, Sofía',tc:'Sala Holländer, 20.12.25',w:'74%',l:'0',d:'Recopilatorio que produje con los tres directos del 20 de diciembre de 2025 en la Sala Holländer (Sevilla): Iannis Anisakis, QuieroDormir y Sofía. Me acompañaron Irene Vera y Carmen Borrero en cámara, Arturo González en sonido y Carlos Henson en el diseño.'},
+{id:'v-3',sec:'video',L:'Y',yt:'oQJa8uJy01c',k:'directo',t:'Ditobuto · «Yidda» EP (Live)',tc:'El Alminar',w:'64%',l:'8%',d:'Ditobuto presentó por primera vez en directo «Yidda» en el primer evento de Hacen Cosas Gente Club (27.02.24), y lo grabamos para la cuarta entrega de #AlminarRadio.'},
+{id:'v-miura',sec:'video',L:'Y',yt:'tmpfvs_eXKE',k:'directo',t:'Miura (Live)',tc:'Gover x laespadayelclavel',w:'60%',l:'8%',d:'Miura es el directo conjunto de Gover (Jaén) y laespadayelclavel (Jerez): interpretan «Alhendín» y una improvisación con Roland TR-8S, SP-404MKII y un sintetizador Yamaha. Carlos Henson lo dirigió, lo editó e hizo los visuales; yo estuve como asistente de cámara.'},
+{id:'v-quierodormir',sec:'video',L:'Y',yt:'v97A7F0NHgE',k:'directo',t:'QuieroDormir (Live)',tc:'22.03.25',w:'56%',l:'40%',d:'Grabamos el primer directo del dúo QuieroDormir, junto a Átomo (VFX), en «Aislamiento», la primera edición de El Alminar en Granada, en el espacio de Hacen Cosas Gente Club. Experimentación, industrial y noise con una propuesta visual completa.'},
+{id:'v-4',sec:'video',L:'Y',yt:'gKRYjMS0MLI',k:'dj set',t:'DJ Hidrataccioni (DJ set)',tc:'El Alminar x Brecha',w:'52%',l:'46%',d:'Grabamos este DJ set de Hidrataccioni, fundadora del colectivo RAWA, en el Albaicín, bajo la Alhambra de Granada: una sesión enérgica y de pista para la tercera edición de #AlminarRadio, junto al colectivo sevillano Brecha. Lo dirigimos y editamos Carlos Henson, Santi Barandi y yo.'},
 {id:'djsets',sec:'musica',t:'DJ sets',L:'DJ'},
 {id:'releases',sec:'musica',t:'Releases',L:'R'},
-{id:'chispa',sec:'proyectos',wl:[0],bg:1,logo:'img/logo-chispa.webp',t:'Chispa!',cat:'proyecto',y:2025,seed:6,L:'P',img:['img/logo-chispa.webp','img/logo-chispa-wm.webp'],sub:['Logo','Logotipo'],fecha:'Iniciativa cultural y colectiva',l:'0',fs:'22vw',r:'-4deg',d:'Iniciativa cultural y colectiva. Aquí irán el cartel, las fotos y la historia del proyecto.'},
-{id:'el-alminar',sec:'proyectos',wl:[0,1],sm:1,logo:'img/logo-alminar-mark-w.webp',t:'El Alminar',cat:'proyecto',y:2025,seed:14,L:'P',img:['img/logo-alminar-mark-w.webp','img/logo-alminar.webp'],sub:['Logo','Lettering'],fecha:'Iniciativa cultural y colectiva',l:'9vw',fs:'18vw',r:'3deg',d:'Iniciativa cultural y colectiva. Aquí irán el cartel, las fotos y la historia del proyecto.'},
-{id:'buen-tiempo-p',sec:'proyectos',wl:[0,1],logo:'img/logo-buentiempo.webp',t:'Buen Tiempo',cat:'proyecto',y:2025,seed:27,L:'P',img:['img/logo-buentiempo.webp','img/logo-buentiempo-full-w.webp'],sub:['Logo','Lettering'],fecha:'Iniciativa cultural y colectiva',l:'3vw',fs:'16vw',r:'-2deg',d:'Iniciativa cultural y colectiva. Aquí irán el cartel, las fotos y la historia del proyecto.'}
+{id:'chispa',sec:'proyectos',wl:[0],bg:1,logo:'img/logo-chispa.webp',t:'Chispa!',cat:'proyecto',y:2025,seed:6,L:'P',img:['img/logo-chispa.webp','img/logo-chispa-wm.webp'],sub:['Logo','Logotipo'],fecha:'Proyecto cultural y musical · Sevilla',l:'0',fs:'22vw',r:'-4deg',d:'Proyecto cultural y musical que he creado en Sevilla para dar espacio a propuestas con poca presencia en los circuitos habituales. Me gusta mezclar en un mismo cartel artistas de escenas muy distintas: proyectos experimentales, bandas, artistas consolidados con trabajos nuevos y formaciones que se suben por primera vez a un escenario, unidos por las ganas de explorar otras formas de crear y entender la música. Llevo la dirección, la programación y la comunicación, y diseño su identidad: símbolo, logotipo, carteles y contenidos de cada edición.'},
+{id:'el-alminar',sec:'proyectos',wl:[0],sm:1,logo:'img/logo-alminar-mark-w.webp',t:'El Alminar',cat:'proyecto',y:2025,seed:14,L:'P',img:['img/logo-alminar.webp'],sub:['Lettering'],fecha:'Lettering',l:'9vw',fs:'18vw',r:'3deg',d:'Sello y colectivo independiente andaluz nacido en 2021 en torno a la electrónica, la cultura DJ y la autogestión, con actividad en Sevilla, Málaga y Jaén. Formo parte de él desde los 15 años, y de ahí han salido iniciativas como Chispa!, Telaraña y Aislamiento. Diseñé el lettering de su identidad, con la estrella como símbolo.'},
+{id:'buen-tiempo-p',sec:'proyectos',wl:[0],logo:'img/logo-buentiempo.webp',t:'Buen Tiempo',cat:'proyecto',y:2025,seed:27,mos:[['img/bt-foto1-s.webp','img/bt-foto1.webp'],['img/bt-foto2-s.webp','img/bt-foto2.webp'],['img/bt-foto3-s.webp','img/bt-foto3.webp'],['img/bt-foto4-s.webp','img/bt-foto4.webp'],['img/bt-foto5-s.webp','img/bt-foto5.webp'],['img/bt-foto6-s.webp','img/bt-foto6.webp']],L:'P',img:['img/logo-buentiempo-full-w.webp'],sub:['Lettering'],fecha:'Lettering',l:'3vw',fs:'16vw',r:'-2deg',d:'Encuentro de música independiente que organizamos desde El Alminar con Espacio Caja Sonora, junto a Fundación Miguel Ríos, CajaGranada Fundación y el Ayuntamiento de Granada. La primera edición (14.06.25, Patio Elíptico de CajaGranada) reunió a unas 400 personas con Nefy, Broken Lip, Under Compulsion y 8Kitoo; la segunda, en mayo de 2026, creció a dos jornadas. Diseñé su lettering y su logotipo.'}
 ];
 const items=k=>P.filter(p=>p.sec===k),pid=id=>P.find(p=>p.id===id);
 /* cinta de novedades: editar aquí para actualizar la web */
 /* Música se divide en dos: DJ sets y Releases (los discos) */
 /* DJ sets (YouTube). Para cambiar títulos: campo t */
-const DJ=[{yt:'ab_Wzxkgn2I',t:'DJ set 01',w:'72%',l:'0'},{yt:'_Z2SmKad2z0',t:'DJ set 02',w:'58%',l:'38%'},{yt:'eWeq2HmYXkc',t:'DJ set 03',w:'66%',l:'6%'},{sc:'https://soundcloud.com/faderadio/soul-seek-02-chilly-grrrl',t:'Soul Seek 02 · Chilly Grrrl',by:'FADE Radio',img:'img/set-soulseek.webp',w:'64%',l:'30%'}];
+const DJ=[{yt:'ab_Wzxkgn2I',t:'Despierta y sueña · Centro IMA',by:'El Alminar',d:'Un set introspectivo para Espacio Sicología: producciones mías, grabaciones de campo, ambient y lo que llamo «dream garage». Un adelanto de mi próximo disco.',w:'72%',l:'0'},{yt:'_Z2SmKad2z0',t:'Sesiones Duende',by:'Sesiones Duende',d:'Un set que mezcla los géneros que me acompañan en club, de K-lone y Kode 9 a Objekt.',w:'58%',l:'38%'},{yt:'eWeq2HmYXkc',t:'Brecha Club · Sala X',by:'Brecha',d:'Mi sesión para el club del colectivo Brecha en la Sala X (Sevilla).',w:'66%',l:'6%'},{sc:'https://soundcloud.com/faderadio/soul-seek-02-chilly-grrrl',t:'Soul Seek 02 · Chilly Grrrl',by:'FADE Radio',d:'Mi sesión para el programa Soul Seek de FADE Radio.',img:'img/set-soulseek.webp',w:'64%',l:'30%'}];
 /* reproductores incrustados (SoundCloud, YouTube): el navegador no deja seguir el ratón dentro de ellos, así que llevan
    una capa encima donde el cursor cuadrado funciona. Al hacer clic se activa el reproductor (y dentro se usa la flecha normal);
    al salir de él vuelve la capa y el cuadradito */
@@ -920,7 +955,7 @@ const YTF=(()=>{const T=new Map(),C=new Map();const add=(o)=>{if(!o||typeof o!==
  /* imágenes que fallaron antes de que el respaldo existiera */
  const sweep=()=>document.querySelectorAll('img').forEach(im=>{if(im.complete&&im.naturalWidth===0&&(im.getAttribute('src')||'').length)fix(im)});addEventListener('load',sweep);setTimeout(sweep,1500);
  return fix})();
-const MUS=[{id:'djsets',t:'DJ sets',d:'Sesiones en vídeo y en radio.'},{id:'releases',t:'Releases',d:'Primavera · GAMMA: Wake Up And Dream'}];
+const MUS=[{id:'djsets',t:'DJ sets',d:'Sesiones en club y en radio.'},{id:'releases',t:'Releases',d:'GAMMA y Primavera.'}];
 const musThumb=m=>m.id==='releases'?`<span class="mth rel"><img src="${PL[1].album||PL[1].cover}" alt=""><img src="${PL[0].cover}" alt=""></span>`:`<span class="mth djm">${DJ.slice(0,4).map((d,i)=>`<i><img src="${d.yt?`https://i.ytimg.com/vi/${d.yt}/hqdefault.jpg`:d.img}" alt=""><b>${String(i+1).padStart(2,'0')}</b></i>`).join('')}</span>`;
 const ddList=k=>k==='musica'?MUS.map(m=>({href:'#/p/'+m.id,th:musThumb(m),t:m.t,cls:' ms'})):items(k).map(p=>({href:'#/p/'+p.id,th:thumb(p),t:p.t,cls:(p.yt?' w':'')+(p.logo?' lg':'')+(p.sm?' sm':'')}));
 const TAPE=['Diseño gráfico y música electrónica','Encargos abiertos','Disponibilidad inmediata'];
@@ -1001,7 +1036,14 @@ function video(){
 /* fondo de Música: insectos de luz como el hada del cursor repartidos en tres planos de profundidad.
    Lejos: pequeños, lentos y desenfocados. Medio: nítidos. Cerca: enormes, rápidos y muy desenfocados (bokeh).
    Cada plano se desplaza distinto con el ratón y el scroll (paralaje) */
-const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT=performance.now()},{passive:true});
+/* modo ligero automático: si el equipo no llega (fotogramas lentos durante un rato), se quitan las capas de grano
+   más pesadas y los bichos se redibujan menos; el diseño y los movimientos se mantienen */
+let LITE=false;(()=>{let ema=16,last=0,bad=0;(function m(now){if(last){const d=Math.min(100,now-last);ema+=(d-ema)*.08;bad=ema>24?bad+1:Math.max(0,bad-2);if(bad>75&&!LITE&&!document.hidden){LITE=true;document.documentElement.classList.add('lite')}}last=now;if(!LITE)requestAnimationFrame(m)})(0)})();
+/* FIX-BICHOS: los bichos se desplazan con el scroll en el propio navegador (animación ligada al scroll), no esperando al código:
+   aunque el navegador vaya cargado al desplazarte, se mueven a la vez que la página y no se quedan pegados a la pantalla */
+const NSD=(()=>{try{return CSS.supports('animation-timeline','scroll()')}catch(e){return false}})();
+if(NSD){const sr=()=>{const v=Math.max(0,document.documentElement.scrollHeight-innerHeight);document.querySelectorAll('.mfx.sdr').forEach(c=>c.style.setProperty('--sr',v))};addEventListener('resize',sr);addEventListener('load',()=>{new ResizeObserver(sr).observe(document.body);sr()});setInterval(sr,1500)}
+let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT=performance.now()},{passive:true});
  const COARSE=matchMedia('(pointer:coarse)').matches;let INV=false,SV=0,SO=0,SOB=0,LSY=0,HOLD=false,FL=0,FC=0,host=null,raf=0,last=0,W=0,H=0,mx=0,my=0,cmx=0,cmy=0,P=[],DR=[],fr2=false;const T0=performance.now(),Wt='240,240,236';
  const TINT=['255,85,0','255,85,0','255,85,0','255,110,20','255,140,40','255,190,110','240,240,236'];
  const sp=document.createElement('canvas'),q=sp.getContext('2d'),S=48,K=2;sp.width=sp.height=S;
@@ -1071,7 +1113,7 @@ const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT=performance.now()
    rock(g,edge(W,H,'left',W*.06,W*.03,17,0),'#0f0b09','rgba(255,110,40,.1)');rock(g,edge(W,H,'right',W*.07,W*.035,19,0),'#0f0b09','rgba(255,110,40,.12)')}
   {const g=CV[1].g;rock(g,edge(W,H,'top',-H*.02,H*.06,23,5),'#040303',null);rock(g,edge(W,H,'left',-W*.02,W*.05,29,0),'#040303','rgba(255,90,20,.18)');rock(g,edge(W,H,'right',-W*.03,W*.05,31,0),'#040303','rgba(255,90,20,.15)');rock(g,edge(W,H,'bottom',-H*.03,H*.05,37,4),'#030303','rgba(255,90,20,.2)')}}
  let SH=0;function size(){const r=host.getBoundingClientRect();W=r.width;H=innerHeight;SH=Math.max(H,(host.closest('.cavebg')||host).offsetHeight);const mob=W<800?1:0;paintCave();
-  if(BX){/* el desenfoque lleva el mismo margen de 60px que las rocas: al mover el ratón nunca se le ve el borde */BX.a.width=Math.max(8,Math.round((W+120)/4));BX.a.height=Math.max(8,Math.round((H+120)/4));BX.b.width=Math.max(4,Math.round((W+120)/14));BX.b.height=Math.max(4,Math.round((H+120)/14))}for(const L of LAY){L.cv.width=Math.round(W*L.res);L.cv.height=Math.round(H*L.res);const reps=Math.min(3,Math.max(1,(H+(SH-H)*L.f)/H));L.span=H;L.B=Array.from({length:L.cnt[mob]},()=>{const b=make(L,false);b.y=Math.random()*L.span;return b})}P=[]}
+  if(BX){/* el desenfoque lleva el mismo margen de 60px que las rocas: al mover el ratón nunca se le ve el borde */BX.a.width=Math.max(8,Math.round((W+120)/4));BX.a.height=Math.max(8,Math.round((H+120)/4));BX.b.width=Math.max(4,Math.round((W+120)/14));BX.b.height=Math.max(4,Math.round((H+120)/14))}for(const L of LAY){L.M=NSD?Math.round(H*.6):0;L.cv.width=Math.round(W*L.res);L.cv.height=Math.round((H+2*L.M)*L.res);if(NSD){L.cv.style.top=-L.M+'px';L.cv.style.height=(H+2*L.M)+'px';L.cv.style.setProperty('--f',{far:.12,mid:.32,near:.9,front:.6}[L.n]||.3);L.cv.classList.add('sdr');L.ref=scrollY;L.cv.style.setProperty('--sr',Math.max(0,document.documentElement.scrollHeight-innerHeight))}const reps=Math.min(3,Math.max(1,(H+(SH-H)*L.f)/H));L.span=H;L.B=Array.from({length:L.cnt[mob]},()=>{const b=make(L,false);b.y=Math.random()*L.span;return b})}P=[]}
  function drawBug(g,b,t,L){const fl=Math.sin(t*({moth:14,beetle:30,butterfly:8,ladybug:28}[b.k]||24)+b.ph)*.5+.5,Lt=b.lit*(b.blink?(.3+.7*Math.max(0,Math.sin(t*b.blink+b.ph))):1),O=INV?(b.ti||(b.ti=b.tint.split(',').map(v=>255-v).join(','))):b.tint,WC=INV?'18,16,14':Wt;
   q.clearRect(0,0,S,S);q.save();q.translate(S/2,S/2);const sc=Math.min(1.3,b.z)/K*1.3;q.scale(sc,sc);q.rotate(Math.max(-.6,Math.min(.6,b.d*.15+Math.sin(t*b.fq+b.ph)*.18)));
   const R=b.k==='gnat'?8:b.k==='spore'?10:15+Lt*6,gr=q.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,`rgba(${O},${(.48*Lt).toFixed(3)})`);gr.addColorStop(1,`rgba(${O},0)`);q.fillStyle=gr;q.beginPath();q.arc(0,0,R,0,7);q.fill();
@@ -1097,14 +1139,20 @@ const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT=performance.now()
   /* profundidad al subir y bajar: cada capa de roca se desplaza distinto según lo avanzado de la página, con inercia */
   {const pr=SH>H?Math.min(1,Math.max(0,scrollY/(SH-H))):0,dv=scrollY-LSY,ds=Math.abs(dv);SV+=(Math.max(-1,Math.min(1,dv/40))-SV)*Math.min(1,fdt*6);LSY=scrollY;if(HOLD)SOB=SO-(.5-pr);else if(ds&&SOB)SOB*=Math.exp(-ds/500);SO+=((.5-pr+SOB)-SO)*ks;}
   /* los bichos también responden al subir y bajar: cada plano se desplaza según su profundidad, con inercia */
-  for(const L of LAY)if(L.cv)L.cv.style.transform=`translate3d(${(-cmx*L.par).toFixed(2)}px,${(-cmy*L.par+SO*L.par*1.6+SV*L.par*.5).toFixed(2)}px,0)`;
+  /* desplazamiento con el scroll en cada fotograma (suave): se acumula en el lienzo y se pasa a los bichos al redibujarlos */
+  {let d=scrollY-(MUSFX_LS==null?scrollY:MUSFX_LS);MUSFX_LS=scrollY;if(Math.abs(d)>260){for(const L of LAY)if(L.ref!=null)L.ref+=d;d=0}for(const L of LAY)L.acc=(L.acc||0)+d*({far:.12,mid:.32,near:.9,front:.6}[L.n]||.3)}
+  for(const L of LAY)if(L.cv)L.cv.style.transform=`translate3d(${(-cmx*L.par).toFixed(2)}px,${(-cmy*L.par+SO*L.par*1.6+SV*L.par*.5+(NSD&&L.ref!=null?(({far:.12,mid:.32,near:.9,front:.6}[L.n]||.3)*L.ref):-(L.acc||0))).toFixed(2)}px,0)`;
   if(BX&&BX.b.width)BX.b.style.transform=`translate3d(${(-cmx*CV[0].par).toFixed(2)}px,${(-cmy*CV[0].par+SO*CV[0].par*1.25).toFixed(2)}px,0)`;
   for(const C of CV)C.cv.style.transform=`translate3d(${(-60-cmx*C.par).toFixed(1)}px,${(-60-cmy*C.par+SO*C.par*1.25).toFixed(1)}px,0) scale(${(1+Math.abs(SO)*C.par*.0012).toFixed(4)})`;
   /* los bichos se dibujan en fotogramas alternos, con ritmo fijo */
   /* los bichos avanzan según el tiempo real: si el navegador va cargado (por ejemplo al hacer scroll) siguen su recorrido en vez de quedarse parados */
-  if((FC++)%(COARSE?3:2)&&now-last<(COARSE?60:45))return;const dt=Math.min(.25,(now-last)/1000);last=now;const t=(now-T0)/1000;
-  fr2=!fr2;for(const L of LAY){const g=L.g;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,L.cv.width,L.cv.height);g.setTransform(L.res,0,0,L.res,0,0);g.imageSmoothingEnabled=L.res<1;
+  /* en ordenador se redibujan en todos los fotogramas; en móvil, o si el navegador va justo, en uno de cada dos (el movimiento con el scroll sigue siendo de cada fotograma) */if((FC++)%(LITE?3:2)&&now-last<(LITE?60:40))return;const dt=Math.min(.25,(now-last)/1000);last=now;const t=(now-T0)/1000;
+  fr2=!fr2;
+  /* al subir o bajar por la página los bichos se desplazan de verdad con ella, cada plano a su velocidad (los de delante más):
+     así no parecen pegados a la pantalla. Un salto grande (cambio de página) no se cuenta */
+  for(const L of LAY){const g=L.g;const sh=L.acc||0;L.acc=0;if(NSD)L.ref=MUSFX_LS==null?scrollY:MUSFX_LS;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,L.cv.width,L.cv.height);g.setTransform(L.res,0,0,L.res,0,(L.M||0)*L.res);g.imageSmoothingEnabled=L.res<1;
    const P=L.P||(L.P=[]);if(L.res===1)for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=.022;p.y+=p.vy;if(p.l<=0){P.splice(i,1);continue}g.fillStyle=`rgba(${p.c},${(p.l*p.a).toFixed(3)})`;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
+   if(sh){for(const b of L.B)b.y-=sh;for(const p of P)p.y-=sh}
    {for(const b of L.B){const px=b.x,py=b.y;
     if(b.k==='dragonfly'){b.dart-=dt;const m=b.dart>0?2.6:.15;if(b.dart<-1.2-Math.random()*.5)b.dart=.35+Math.random()*.3;b.x+=b.d*b.sp*m*dt;b.y+=Math.sin(t*3+b.ph)*.6}
     else if(b.k==='gnat'){b.x+=b.d*b.sp*dt+Math.sin(t*9+b.ph)*1.6;b.y+=Math.cos(t*7.3+b.ph)*1.4}
@@ -1147,11 +1195,11 @@ const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT=performance.now()
 const MBG=()=>`<div class="mbg" aria-hidden="true"><div class="mbs"><i class="vig"></i></div></div>`,MFG=()=>'';
 function musica(sub){
  const crumb=`<p class="crumb rv"><a data-go href="#/musica">Música</a> / ${sub==='releases'?'Releases':'DJ sets'}</p>`;
- if(sub==='releases')return`<section class="mus">${MBG(sub)}${crumb}<h1 class="rv">Releases</h1><p class="lede rv">Pulsa una portada para escuchar un adelanto aquí mismo, sin salir de la web. Los discos completos, en YouTube.</p>
+ if(sub==='releases')return`<section class="mus">${MBG(sub)}${crumb}<h1 class="rv">Releases</h1><p class="lede rv">Pulsa una portada para escuchar un adelanto sin salir de la web. Los discos completos están disponibles en YouTube.</p>
  <div class="tks">${PL.map((t,i)=>`<button type="button" class="tk rv" data-pl="${i}" style="--r:${i%2?2.5:-2}deg"><span class="alb">${t.al}</span><span class="tkc"><img src="${t.album||t.cover}" alt="Portada de ${t.al}"><i class="tkp" aria-hidden="true"></i></span><span class="tki"><b>${t.t}</b><span>${t.a}</span><small class="prev">▶ Escucha previa en la web</small></span></button>`).join('')}</div>
  <div class="rlinks rv">${PL.map(t=>`<a href="${t.yt}" target="_blank" rel="noopener"><b>${t.al}</b><small>${t.note}</small><span>Escuchar en YouTube ↗</span></a>`).join('')}</div>${MFG()}</section>`;
- if(sub==='djsets')return`<section class="mus">${MBG(sub)}${crumb}<h1 class="rv">DJ sets</h1><p class="lede rv">Sesiones, directos y mezclas. Dale al play.</p>
- ${DJ.map((d,i)=>d.sc?`<div class="fr dj rv" style="--w:${d.w};--l:${d.l}"><div class="scw" style="background:#0d0d0d url(${d.img}) center/cover"><iframe title="${d.t}" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(d.sc)}&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true"></iframe></div><h2>${d.t}</h2><p>${d.by} · <a class="ytl" href="${d.sc}" target="_blank" rel="noopener">Escuchar en SoundCloud</a></p></div>`:`<div class="fr dj rv" style="--w:${d.w};--l:${d.l}"><button type="button" class="scr yt" data-yt="${d.yt}" aria-label="Reproducir ${d.t}"><img src="https://i.ytimg.com/vi/${d.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><i class="pl"></i><b>DJ set</b><em>${String(i+1).padStart(2,'0')}</em></button><h2>${d.t}</h2><p><a class="ytl" href="https://www.youtube.com/watch?v=${d.yt}" target="_blank" rel="noopener">Ver en YouTube</a></p></div>`).join('')}${MFG()}</section>`;
+ if(sub==='djsets')return`<section class="mus">${MBG(sub)}${crumb}<h1 class="rv">DJ sets</h1><p class="lede rv">Sesiones en club y en radio.</p>
+ ${DJ.map((d,i)=>d.sc?`<div class="fr dj rv" style="--w:${d.w};--l:${d.l}"><div class="scw" data-sc="${d.sc}" data-sct="${d.t}" data-scsrc="https://w.soundcloud.com/player/?url=${encodeURIComponent(d.sc)}&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true" style="background:#0d0d0d url(${d.img}) center/cover"><i class="pl"></i></div><h2>${d.t}</h2><p>${d.by} · <a class="ytl" href="${d.sc}" target="_blank" rel="noopener">Escuchar en SoundCloud</a></p></div>`:`<div class="fr dj rv" style="--w:${d.w};--l:${d.l}"><button type="button" class="scr yt" data-yt="${d.yt}" aria-label="Reproducir ${d.t}"><img src="https://i.ytimg.com/vi/${d.yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><i class="pl"></i><b>DJ set</b><em>${String(i+1).padStart(2,'0')}</em></button><h2>${d.t}</h2><p><a class="ytl" href="https://www.youtube.com/watch?v=${d.yt}" target="_blank" rel="noopener">Ver en YouTube</a></p></div>`).join('')}${MFG()}</section>`;
  return`<section class="mus">${MBG()}<h1 class="rv">Música</h1><p class="lede rv">${SEC.musica.d}</p>
  <div class="msw">${MUS.map((m,i)=>`<a class="msi rv" data-go href="#/musica/${m.id}" style="--r:${i?2.5:-2}deg">${musThumb(m)}<b>${m.t}</b><small>${m.d}</small></a>`).join('')}</div>${MFG()}</section>`;
 }
@@ -1168,13 +1216,13 @@ function proyecto(id){
  const ytb=(yt,k,tc,t)=>`<button type="button" class="scr yt" data-yt="${yt}" aria-label="Reproducir ${t}"><img src="https://i.ytimg.com/vi/${yt}/hqdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><i class="pl"></i>${k?`<b>${k}</b>`:''}${tc?`<em>${tc}</em>`:''}</button>`;
  if(p.L==='Y')h=`<div class="pj P Y"><h1 class="ti rv"${tis}>${p.t}</h1><div class="pstage wide"><figure class="rv clip fr" style="--r:-1.5deg">${ytb(p.yt,p.k,p.tc,p.t)}<figcaption>${p.k}</figcaption></figure>
   <div class="vinfo">${sec}<p class="date rv">${p.tc}</p><p class="rv">${p.d}</p><!--NB--><p class="ytx rv"><a class="ytl" href="https://www.youtube.com/watch?v=${p.yt}" target="_blank" rel="noopener">Ver en YouTube ↗</a></p></div></div></div>`;
- else if(p.L==='DJ')h=`<div class="pj P Y"><h1 class="ti rv">${p.t}</h1><div class="pstage wide"><div class="djq">${DJ.map((d,n)=>`<figure class="rv clip fr" style="--r:${[-1.5,1.8,1.2,-1.6][n%4]}deg">${d.sc?`<div class="scw" style="background:#0d0d0d url(${d.img}) center/cover"><iframe title="${d.t}" loading="lazy" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(d.sc)}&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true"></iframe></div>`:ytb(d.yt,'set '+String(n+1).padStart(2,'0'),'',d.t)}<figcaption>${d.t}</figcaption></figure>`).join('')}</div>
-  <div class="vinfo">${sec}<p class="date rv">Sesiones en vídeo y en radio</p><ul class="lu rv">${DJ.map((d,n)=>`<li><small>${d.by||'set '+String(n+1).padStart(2,'0')}</small>${d.t}</li>`).join('')}</ul><p class="rv">Sesiones, directos y mezclas. Dale al play.</p><!--NB--></div></div></div>`;
- else if(p.L==='R')h=`<div class="pj P R"><h1 class="ti rv">${p.t}</h1><div class="pstage n2">${[1,0].map((k,n)=>{const t=PL[k];return`<figure class="rv clip" style="--r:${n?4:-2.5}deg"><button type="button" class="rcv" data-pl="${k}" aria-label="Escuchar ${t.t}"><img src="${t.album||t.cover}" alt="Portada de ${t.al}"><i class="rpl" aria-hidden="true"></i></button><figcaption>${t.al}</figcaption></figure>`}).join('')}
-  <div class="vinfo">${sec}<p class="date rv">Primavera · GAMMA</p><ul class="lu rv">${[1,0].map(k=>`<li><small>${PL[k].note}</small>${PL[k].al}</li>`).join('')}</ul><p class="rv">Pulsa una portada para escuchar un adelanto aquí mismo. Los discos completos, en YouTube.</p><!--NB-->
-  <p class="ytx rv">${[1,0].map(k=>{const u=PL[k].yt,v=(u.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)||[])[1]||'',l=(u.match(/[?&]list=([\w-]+)/)||[])[1]||'';return`<a class="ytl" href="${u}" target="_blank" rel="noopener" data-ytv="${v}" data-ytl="${l}">${PL[k].al} ▶</a>`}).join('<br>')}</p></div></div></div>`;
+ else if(p.L==='DJ')h=`<div class="pj P Y"><h1 class="ti rv">${p.t}</h1><div class="pstage wide"><div class="djq">${DJ.map((d,n)=>`<figure class="rv clip fr" style="--r:${[-1.5,1.8,1.2,-1.6][n%4]}deg">${d.sc?`<div class="scw" data-sc="${d.sc}" data-sct="${d.t}" data-scsrc="https://w.soundcloud.com/player/?url=${encodeURIComponent(d.sc)}&color=%23ff5500&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=true" style="background:#0d0d0d url(${d.img}) center/cover"><i class="pl"></i></div>`:ytb(d.yt,'set '+String(n+1).padStart(2,'0'),'',d.t)}<figcaption>${d.t}</figcaption></figure>`).join('')}</div>
+  <div class="vinfo">${sec}<p class="date rv">Sesiones en club y en radio</p><ul class="lu rv">${DJ.map((d,n)=>`<li><small>${d.by||'set '+String(n+1).padStart(2,'0')}</small>${d.t}${d.d?`<em class="djd">${d.d}</em>`:''}</li>`).join('')}</ul><p class="rv">Mis sesiones en club y en radio, grabadas en vídeo o emitidas en directo, para El Alminar, Sesiones Duende, Brecha y FADE Radio.</p><!--NB--></div></div></div>`;
+ else if(p.L==='R')h=`<div class="pj P R"><h1 class="ti rv">${p.t}</h1><div class="pstage n2">${[1,0].map((k,n)=>{const t=PL[k];return`<figure class="rv clip" style="--r:${n?4:-2.5}deg"><button type="button" class="rcv" data-pl="${k}" aria-label="Escuchar ${t.t}"><img src="${t.album||t.cover}" alt="Portada de ${t.al}"><i class="rpl" aria-hidden="true"></i></button><figcaption>Adelanto · ${t.t}</figcaption></figure>`}).join('')}
+  <div class="vinfo">${sec}<ul class="lu rv">${[1,0].map(k=>`<li><small>${PL[k].note} · con ${PL[k].a.replace(/^USERO & /,'')}</small>${PL[k].al}</li>`).join('')}</ul><!--NB-->
+  <p class="ytx rv">${[1,0].map(k=>{const u=PL[k].yt,v=(u.match(/(?:youtu\.be\/|[?&]v=)([\w-]{11})/)||[])[1]||'',l=(u.match(/[?&]list=([\w-]+)/)||[])[1]||'';return`<a class="ytl" href="${u}" target="_blank" rel="noopener" data-ytv="${v}" data-ytl="${l}">${PL[k].al.split(':')[0]} ▶</a>`}).join('<br>')}</p></div></div></div>`;
  else
- if(p.L==='P')h=`<div class="pj P${p.sec==='proyectos'?' pro':''}"><h1 class="ti rv"${tis}>${p.t}</h1><div class="pstage n${p.img.length}">${p.img.map((x,i)=>`<figure class="rv clip${p.sec==='proyectos'?' lg':''}${p.wl&&p.wl.includes(i)?' lgw':''}${p.sm&&!i?' smf':''}${p.bg&&i===1?' bgf':''}" style="--r:${i?4:-2.5}deg">${media(p,i)}<figcaption>${p.sub[i]}</figcaption></figure>`).join('')}<div class="vinfo"><p class="meta rv"><a data-go href="#/${p.sec}" style="text-decoration:underline">${SEC[p.sec].t}</a></p><p class="date rv">${p.fecha}</p>${p.line?`<ul class="lu rv">${p.line.map(([a,b])=>`<li><small>${b}</small>${a}</li>`).join('')}</ul>`:''}<p class="rv">${p.d}</p></div></div></div>`;
+ if(p.L==='P')h=`<div class="pj P${p.sec==='proyectos'?' pro':''}"><h1 class="ti rv"${tis}>${p.t}</h1><div class="pstage n${p.img.length}">${p.img.map((x,i)=>`<figure class="rv clip${p.sec==='proyectos'?' lg':''}${p.wl&&p.wl.includes(i)?' lgw':''}${p.sm&&!i?' smf':''}${p.bg&&i===1?' bgf':''}" style="--r:${i?4:-2.5}deg">${media(p,i)}<figcaption>${p.sub[i]}</figcaption></figure>`).join('')}<div class="vinfo"><p class="meta rv"><a data-go href="#/${p.sec}" style="text-decoration:underline">${SEC[p.sec].t}</a></p><p class="date rv">${p.fecha}</p>${p.line?`<ul class="lu rv">${p.line.map(([a,b])=>`<li><small>${b}</small>${a}</li>`).join('')}</ul>`:''}<p class="rv">${p.d}</p></div></div>${p.mos?`<div class="bmo">${p.mos.map(([a,b],k)=>{const L=[[0,0,38,-2,1],[30,8,34,2,2],[60,0,40,-1.5,1],[6,40,36,-2,3],[36,44,34,1.5,2],[64,38,36,-1,3]],o=[4,1,2,0,5,3][k],q=L[o];return`<figure style="--x:${q[0]}%;--y:${q[1]}%;--w:${q[2]}%;--r:${q[3]}deg;--z:${q[4]}"><img src="${a}" data-full="${b}" alt="${p.t}, foto ${k+1}" decoding="async"></figure>`}).join('')}</div>`:''}</div>`;
  else if(p.L==='G')h=`<div class="pj V G"><h1 class="ti rv">${p.t}</h1>
   <div class="gstage"><div class="gleft"><figure class="g1 rv clip">${media(p,0)}<figcaption>${p.sub[0]}</figcaption></figure><p class="gl rv">Carteles individuales</p><div class="g3">${[2,3,4].map(i=>`<figure class="rv clip">${media(p,i)}<figcaption>${p.sub[i]}</figcaption></figure>`).join('')}</div></div><div class="gmid"><figure class="g2 rv clip">${media(p,1)}<figcaption>${p.sub[1]}</figcaption></figure></div>
   <div class="vinfo"><p class="meta rv"><a data-go href="#/${p.sec}" style="text-decoration:underline">${SEC[p.sec].t}</a></p><p class="date rv">${p.fecha}</p>
@@ -1182,7 +1230,7 @@ function proyecto(id){
   </div>`;
  else if(p.L==='V')h=`<div class="pj V"><h1 class="ti rv">${p.t}</h1>
   <div class="vstage"><figure class="post rv clip">${media(p,0)}<figcaption>Cartel</figcaption></figure>
-  <figure class="reel rv"><video id="rv" src="${p.vid}" poster="${p.vposter}" autoplay muted loop playsinline></video><button class="snd" type="button" aria-pressed="false">Activar sonido</button><figcaption>Reel, 10 s</figcaption></figure>
+  <figure class="reel rv"><video id="rv" src="${p.vid}" poster="${p.vposter}" autoplay muted loop playsinline></video><figcaption>Reel, 10 s</figcaption></figure>
   <div class="vinfo"><p class="meta rv"><a data-go href="#/${p.sec}" style="text-decoration:underline">${SEC[p.sec].t}</a></p><p class="date rv">${p.fecha}</p>
   <ul class="lu rv">${p.line.map(([a,b])=>`<li><small>${b}</small>${a}</li>`).join('')}</ul><p class="rv">${p.d}</p></div></div></div>`;
  else if(p.L==='A')h=`<div class="pj A"><h1 class="ti rv">${p.t}</h1><div class="hero">${fig(p,0)}</div><div class="txt">${meta}</div><div class="row">${fig(p,1)}${fig(p,2)}${fig(p,3)}</div></div>`;
@@ -1198,16 +1246,12 @@ function proyecto(id){
  if(h.includes('<!--NB-->'))return h.replace('<!--NB-->',nb);const k=`<p class="rv">${p.d}</p>`,ix=h.indexOf(k);return ix<0?h+nb:h.slice(0,ix+k.length)+nb+h.slice(ix+k.length);
 }
 function sobre(){
- return`<section class="ab"><img class="fl2" src="img/logo.webp" alt=""><h1 class="rv">Yo</h1><div class="trio" aria-label="Fotos de Ángel Usero">
- <figure class="circ k1 rv"><img src="img/yo-1.webp" alt="Ángel Usero tapándose los ojos, en rosa y blanco"></figure>
- <figure class="circ k2 rv"><img src="img/yo-2.webp" alt="Ángel Usero tumbado sobre la hierba"></figure>
- <figure class="circ k3 rv"><img src="img/yo-3.webp" alt="Ángel Usero frente a un castillo, en blanco y negro"></figure>
- <span class="tcap">Ángel Usero, manchego - andaluz</span>
-</div>
- <p class="rv">Soy Ángel Usero, creador visual y músico afincado en Sevilla, donde desarrollo mi trabajo bajo el nombre de USERO.</p>
- <p class="rv">Mi práctica creativa se mueve entre el diseño gráfico y la música electrónica, dos ámbitos que entiendo como formas distintas de explorar y expresar ideas. Me interesa especialmente la cartelería, el diseño editorial, la tipografía y la experimentación visual, así como la creación de paisajes sonoros y composiciones musicales.</p>
- <p class="rv">A través de proyectos personales y colectivos, participo en la escena musical independiente, desarrollando propuestas vinculadas a la autogestión cultural, la experimentación sonora y la creación de espacios de encuentro.</p>
- <p class="rv">Me atraen los lenguajes poco convencionales, los contrastes y las posibilidades que surgen al combinar disciplinas. Busco desarrollar una identidad propia en la que lo visual y lo sonoro dialoguen, se mezclen y se transformen mutuamente.</p>
+ return`<section class="ab"><img class="fl2" src="img/logo.webp" alt=""><h1 class="rv">Yo</h1><div class="ylw"><div class="lt" role="img" aria-label="Lettering USERO relleno con fotos de Ángel Usero"><div class="L g">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="L w">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></div><span class="tcap">Ángel Usero, manchego - andaluz</span></div>
+ <div class="abg"><div class="abt"> <p class="rv">Soy Ángel Usero, diseñador gráfico y músico. Nací en Villanueva del Arzobispo (Jaén) y vivo en Sevilla, donde trabajo bajo el nombre de USERO.</p>
+ <p class="rv">Con 15 años entré en El Alminar, sello y colectivo musical independiente andaluz que ha sido clave en mi desarrollo artístico, y con 16 empecé a pinchar en salas y espacios de toda Andalucía. Ese recorrido me ha permitido conocer de cerca distintas escenas musicales y culturales.</p>
+ <p class="rv">Con el tiempo, mi actividad se ha extendido a la producción musical, la organización de eventos y la creación de proyectos culturales como Chispa!. En paralelo trabajo como diseñador gráfico, sobre todo en cartelería, tipografía, imagen y diseño editorial.</p>
+ <p class="rv">Me interesa encontrar conexiones entre disciplinas: uso la música, el diseño y la cultura independiente como espacios de expresión, y busco una identidad propia en la que lo visual y lo sonoro dialoguen y se transformen mutuamente.</p>
+ </div></div>
  <ul>${KEYS.filter(k=>k!=='yo').map(k=>`<li class="rv"><a data-go href="#/${k}">${SEC[k].t}<i>${SEC[k].d.split(' como ')[0]}</i></a></li>`).join('')}</ul>
  <div class="mbx"><div class="mbl"><span>Contacto</span><span><i class="mdot">●</i> Encargos abiertos</span></div><a class="mail" href="mailto:a.usero.contacto@gmail.com">a.usero.contacto<br>@gmail.com</a><div class="mbr"><span class="mbl2">Correo ↑<br>Teléfono →</span><a class="tel" href="tel:+34644194374"><small>+34</small>644 194 374</a></div></div></section>`;
 }
@@ -1228,7 +1272,7 @@ function render(){
     const mt=parseFloat(getComputedStyle(n).marginTop)||0;n.style.marginTop=(mt+q.top-n.getBoundingClientRect().top)+'px';const mb=parseFloat(getComputedStyle(n).marginBottom)||0;n.style.marginBottom=(mb+H0-document.documentElement.scrollHeight)+'px'}}
   for(const c of sec.children){if(c.classList.contains('mbg'))continue;const cs=getComputedStyle(c);if(cs.position==='static')c.style.position='relative';if(cs.zIndex==='auto'||+cs.zIndex<1)c.style.zIndex=1}}}
  if(!r&&PIX){const k=PIX;PIX=null;setTimeout(()=>openIXOn(k,true),busy?560:80)}
- MUSFX.start();try{WEAR.attach()}catch(e){}try{PEEK.want(!r)}catch(e){}setTimeout(pix,60);setTimeout(glow,80);if(typeof GUY!=='undefined')GUY.abort();if(typeof sync==='function')sync();document.title=(r==='p'&&pr?pr.t+' · ':SEC[r]?SEC[r].t+' · ':'')+'USERO';
+ MUSFX.start();try{WEAR.attach()}catch(e){}try{PEEK.want(!r)}catch(e){}setTimeout(pix,60);setTimeout(glow,80);if(typeof GUY!=='undefined')GUY.nav();if(typeof sync==='function')sync();document.title=(r==='p'&&pr?pr.t+' · ':SEC[r]?SEC[r].t+' · ':'')+'USERO';
 }
 /* desplegable del índice */
 const dd=$('#dd');let ddk=null;
@@ -1256,7 +1300,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&ddk)closeDD()});
    Avanzar (más adelante en el índice o entrar en una pieza) empuja a la izquierda; retroceder, a la derecha */
 const ORD=['','carteleria','video','musica','proyectos','yo'];let lastH=location.hash||'#/',SY=0;const SYM={};
 if('scrollRestoration' in history)history.scrollRestoration='manual';/* altura real del fotograma anterior: así da igual si el navegador salta de scroll al ir atrás */
-(function samp(){if(!busy)SY=scrollY;requestAnimationFrame(samp)})();
+(function samp(){if(!busy)SY=SCY;requestAnimationFrame(samp)})();
 function rank(h){const[,r,a]=(h||'#/').split('/');if(r==='p'){const i=P.findIndex(p=>p.id===a);return i<0?0:ORD.indexOf(P[i].sec)+.5+i*.001}const i=ORD.indexOf(r||'');return i<0?0:i+(a?.5:0)}
 function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){const from=lastH,dir=rank(h)>=rank(from)?1:-1;
  if(/^#\/p\//.test(from)&&/^#\/p\//.test(h)&&from!==h&&!matchMedia('(prefers-reduced-motion:reduce)').matches){funnel(h,setHash,dir);return}
@@ -1276,8 +1320,11 @@ function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){const from=las
  /* las dos pantallas arrancan en el mismo instante y recorren los mismos píxeles: quedan pegadas sin hueco */
  const A=gh.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-dir*dx}px,0,0)`}],{duration:D,easing:E,fill:'both'}),
   B=app.animate([{transform:`translate3d(${dir*dx}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:D,easing:E,fill:'both'});
- A.pause();B.pause();requestAnimationFrame(()=>{const t0=document.timeline.currentTime;A.startTime=t0;B.startTime=t0});
+ A.pause();B.pause();
+ /* arrancan cuando el primer fotograma (el más pesado: pintar la página nueva y la copia) ya está en pantalla, así no se come el principio del movimiento */
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{const t0=document.timeline.currentTime;A.startTime=t0;B.startTime=t0}));
  {const fh=!(from||'#/').split('/')[1],th=!(lastH||'#/').split('/')[1];if(fh!==th)PEEK.slide(fh?0:-dx,fh?-dx:0,D,E)}
+ try{GUY.slide(-dir*dx,D,E)}catch(e){}
  B.finished.then(()=>{B.cancel();gh.remove();document.documentElement.classList.remove('tr');SY=scrollY;busy=false})}
 /* entre pieza y pieza el fondo no se mueve: fundido cruzado del artículo */
 function funBlocks(){const out=[],vh=innerHeight;(function w(el,d){for(const c of el.children){if(c.matches('.mbg,canvas,script,style'))continue;const r=c.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>vh)continue;
@@ -1303,7 +1350,7 @@ function funnel(h,setHash,dir){MUSFX.hold(true);
  cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));
  {const ov=app.querySelectorAll('video'),cv=cl.querySelectorAll('video');cv.forEach((v,i)=>{v.removeAttribute('autoplay');v.muted=true;const o=ov[i];if(o&&o.videoWidth){try{const c=document.createElement('canvas');c.width=o.videoWidth;c.height=o.videoHeight;c.getContext('2d').drawImage(o,0,0);v.poster=c.toDataURL('image/jpeg',.8)}catch(e){}}})}
  gh.className='xfg';gh.style.left=ar.left+'px';gh.style.width=ar.width+'px';cl.style.cssText=`margin:0;width:${ar.width}px;transform:translateY(${-sy0}px)`;gh.appendChild(cl);document.body.appendChild(gh);ks();
- SYM[lastH]=sy0;document.documentElement.classList.add('xf');if(setHash)location.hash=h;render();lastH=location.hash||'#/';window.scrollTo(0,0);
+ SYM[lastH]=sy0;document.documentElement.classList.add('xf');if(setHash)location.hash=h;render();lastH=location.hash||'#/';window.scrollTo(0,0);try{GUY.fade(450)}catch(e){}
  app.querySelectorAll('.rv,.clip').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')});
  void app.offsetHeight;requestAnimationFrame(()=>document.documentElement.classList.remove('xf'));
  const bl=funBlocks().sort((a,b)=>(a[1].top+a[1].left*.5)-(b[1].top+b[1].left*.5)),blur=bl.length<=16;
@@ -1340,7 +1387,7 @@ const PEEK=(()=>{const cv=document.createElement('canvas');cv.className='peek';d
  addEventListener('resize',size);size();
  return{want(v){want=v;upd()},
   /* acompaña al empuje lateral: desde/hasta el sitio que tendrían en la pantalla de la cueva */
-  slide(from,to,D,E,t0){slid=true;upd();const a=cv.animate([{transform:`translate3d(${from}px,0,0)`},{transform:`translate3d(${to}px,0,0)`}],{duration:D,easing:E,fill:'both'});a.pause();requestAnimationFrame(()=>{a.startTime=document.timeline.currentTime});
+  slide(from,to,D,E,t0){slid=true;upd();const a=cv.animate([{transform:`translate3d(${from}px,0,0)`},{transform:`translate3d(${to}px,0,0)`}],{duration:D,easing:E,fill:'both'});a.pause();requestAnimationFrame(()=>requestAnimationFrame(()=>{a.startTime=document.timeline.currentTime}));
    return a.finished.then(()=>{slid=false;a.cancel();upd()})}}})();
 /* modo claro / oscuro con el mismo efecto de píxeles: al pulsar el botón, el fondo se va poniendo en negativo
    (claro) a manchas, con píxeles que pestañean, despacio para no deslumbrar. Solo cambia el fondo: carteles y logos
@@ -1461,31 +1508,37 @@ function rewindGen(list,SECK,pim){if(busy)return;busy=true;const n=list.length;
    const kf=[{transform:`translate(${dx}px,${dy}px) scale(${sx})`},{transform:`translate(0,0) scale(1) rotate(${rot}deg)`}],op={duration:700+i*40,easing:'cubic-bezier(.25,.55,.2,1)',fill:'forwards'};
    fl.push({th,a:c.animate(c2?[{...kf[0],opacity:1},{...kf[1],opacity:0}]:kf,op)});if(c2)fl.push({th,a:c2.animate([{...kf[0],opacity:0},{...kf[1],opacity:1}],op)})});
   it.forEach(e=>e.style.visibility='hidden');
+  /* FIX-VOLVER: los carteles que vuelan quedan anclados a la página: si haces scroll mientras aterrizan, van con sus miniaturas */
+  {const y=scrollY;ov.style.position='absolute';ov.style.inset='auto';ov.style.left='0';ov.style.right='0';ov.style.top=y+'px';ov.style.height=innerHeight+'px';ov.querySelectorAll('.rwf').forEach(c=>c.style.position='absolute')}
   {const fly=new Set(fl.map(x=>x.th)),out=[],vh=innerHeight;(function w(el,d){for(const c of el.children){if(fly.has(c)||c.matches('.mbg,canvas,script,style'))continue;const r=c.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>vh)continue;
     const has=[...fly].some(t=>c.contains(t));if(d<8&&c.children.length&&(has||r.height>vh*.6))w(c,d+1);else if(!has)out.push([c,r])}})(app,0);
    out.sort((a,b)=>a[1].top-b[1].top).forEach(([el],i)=>pixIn(el,120+Math.min(i*40,520)));
    fly.forEach(t=>{const q=t.querySelector('b');if(q)pixIn(q,420)})}
   ov.style.background='transparent';ov.animate([{backgroundColor:BGC()},{backgroundColor:BGC(0)}],{duration:600,easing:'ease-out'});
-  Promise.all(fl.map(x=>x.a.finished)).then(()=>{fl.forEach(x=>x.th.style.visibility='');ov.remove();dd.classList.remove('noanim');busy=false})}}
+  /* FIX-VOLVER: pase lo que pase (scroll, clics, animación interrumpida) la capa se quita y las miniaturas vuelven a verse */
+  let done=false;const fin=()=>{if(done)return;done=true;fl.forEach(x=>x.th.style.visibility='');ov.remove();dd.classList.remove('noanim');busy=false};
+  Promise.allSettled(fl.map(x=>x.a.finished)).then(fin);setTimeout(fin,2600)}}
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-backsec]');if(!a)return;e.preventDefault();e.stopPropagation();rewindSec(a.dataset.backsec)},true);
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-rewind]');if(!a)return;e.preventDefault();e.stopPropagation();rewind(a.dataset.rewind.split(','))},true);
 
 
 const au=new Audio(),mp=$('#mp');au.volume=.45;let ti=0,aerr=false;au.preload='none';
 function load(i){ti=(i+PL.length)%PL.length;const t=PL[ti];aerr=false;au.src=BLOB(t.src);/* el audio se prepara solo cuando se va a escuchar */if(t.cover)$('#mpc').src=t.cover;$('#mpt').textContent=t.t;const a=$('#mpa');a.textContent=t.a;const al=$('#mpl');al.textContent=t.al?`Disco: ${t.al}`:'';al.title=al.textContent;a.className='';$('#mpf').style.width='0'}
-function sync(){const on=!au.paused&&!aerr;document.querySelectorAll('.tk,.rcv').forEach(b=>b.classList.toggle('on',on&&+b.dataset.pl===ti));document.documentElement.classList.toggle('playing',on);mp.classList.toggle('on',on);const b=$('.mpp');b.setAttribute('aria-label',on?'Pausar':'Reproducir');document.querySelectorAll('.plb').forEach(x=>{x.classList.toggle('on',on);{const t=x.querySelector('.pt');t.textContent=on?'¡Sonando!':'¡Escuchar!';t.removeAttribute('data-lt');t.removeAttribute('aria-label')}splitIx();x.setAttribute('aria-label',on?'Pausar la playlist':'Reproducir la playlist')})}
+function sync(){if(typeof YTD!=='undefined'&&YTD.id&&!YTX.vid&&au.paused){document.querySelectorAll('.tk,.rcv').forEach(b=>b.classList.remove('on'));return}/* un vídeo arrancando: los botones siguen en pausa */const on=!au.paused&&!aerr;document.querySelectorAll('.tk,.rcv').forEach(b=>b.classList.toggle('on',on&&+b.dataset.pl===ti));/* si suena un vídeo o una sesión (y no una canción), los botones y el logo siguen en «sonando» al cambiar de página */const any=on||(typeof YTX!=='undefined'&&YTX.playing)||(typeof SCX!=='undefined'&&SCX.playing);document.documentElement.classList.toggle('playing',any);mp.classList.toggle('on',any);const b=$('.mpp');b.setAttribute('aria-label',any?'Pausar':'Reproducir');PLBUI(any)}
+/* el botón «¡Escuchar!» refleja cualquier cosa que suene (canción, vídeo o sesión): icono de pausa y «¡Sonando!» */
+function PLBUI(on){document.querySelectorAll('.plb').forEach(x=>{if(x.classList.contains('on')===on&&x.dataset.ui)return;x.dataset.ui=1;x.classList.toggle('on',on);{const t=x.querySelector('.pt');t.textContent=on?'¡Sonando!':'¡Escuchar!';t.removeAttribute('data-lt');t.removeAttribute('aria-label')}splitIx();x.setAttribute('aria-label',on?'Pausar':'Reproducir')})}
 function playT(){if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}const v=au.volume;if(au.currentTime<.5){au.volume=0;const t0=performance.now();(function f(){const k=Math.min(1,(performance.now()-t0)/1800);au.volume=.45*k;if(k<1)requestAnimationFrame(f)})()}au.play().catch(()=>{})}
-au.addEventListener('play',sync);au.addEventListener('pause',sync);au.addEventListener('ended',()=>{load(ti+1);playT()});
+au.addEventListener('play',sync);au.addEventListener('pause',sync);au.addEventListener('ended',()=>MNEXT());
 au.addEventListener('timeupdate',()=>{if(au.duration)$('#mpf').style.width=(au.currentTime/au.duration*100)+'%'});
 au.addEventListener('error',()=>{const a=$('#mpa');aerr=true;au.pause();a.textContent='Falta el audio';a.className='err';sync()});
 $('#mpb').addEventListener('click',e=>{if(!au.duration)return;const r=e.currentTarget.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration});
 document.addEventListener('click',e=>{const tk=e.target.closest('[data-pl]');if(tk){const i=+tk.dataset.pl;if(ti===i&&au.src&&!au.paused){au.pause()}else if(ti===i&&au.src&&!aerr){playT()}else{load(i);playT()}return}
- const yv=e.target.closest('.scr.yt');if(yv&&!yv.classList.contains('on')){yv.classList.add('on');if(typeof au!=='undefined'&&!au.paused)au.pause();yv.insertAdjacentHTML('beforeend',`<iframe src="https://www.youtube-nocookie.com/embed/${yv.dataset.yt}?autoplay=1&rel=0&enablejsapi=1${/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''}" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`);return}
- if(e.target.closest('[data-play]')){if(!au.src||aerr)load(ti);au.paused?playT():au.pause();return}
+ const yv=e.target.closest('.scr.yt');if(yv&&!yv.classList.contains('on')){yv.classList.add('on');if(typeof au!=='undefined'&&!au.paused)au.pause();YTD.play(yv);return}
+ if(e.target.closest('[data-play]')){RND();return}
  const c=e.target.closest('[data-mp]');if(c){const k=c.dataset.mp;
-  if(k==='toggle'){if(aerr)load(ti);au.paused?playT():au.pause()}
-  else if(k==='next'){load(ti+1);playT()}
-  else if(k==='prev'){if(au.currentTime>3)au.currentTime=0;else load(ti-1);playT()}
+  if(k==='toggle'){if(YTD.id&&!YTX.vid){VPEND(false);YTD.stop();return}if(aerr)load(ti);au.paused?playT():au.pause()}
+  else if(k==='next'){MNEXT()}
+  else if(k==='prev'){MPREV()}
   else if(k==='close'){au.pause();mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}
   return}const sb=e.target.closest('.snd');if(sb){const v=$('#rv');v.muted=!v.muted;if(!v.muted)v.play();sb.textContent=v.muted?'Activar sonido':'Silenciar';sb.setAttribute('aria-pressed',String(!v.muted));return}if(e.target.closest('[data-up]')){e.preventDefault();scrollTo({top:0,behavior:'smooth'});return}const a=e.target.closest('[data-go]');if(a){e.preventDefault();go(a.getAttribute('href'))}
  const f=e.target.closest('[data-f]');if(f){document.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b===f));
@@ -1500,6 +1553,86 @@ document.addEventListener('click',e=>{const tk=e.target.closest('[data-pl]');if(
 /* con el minirreproductor abierto, la página deja hueco abajo para que nada (botones, textos) quede tapado por él */
 (function(){const up=()=>{const on=!mp.hidden,r=mp.getBoundingClientRect(),h=on?Math.ceil(innerHeight-r.top+14):0;document.documentElement.style.setProperty('--mph',h+'px');document.documentElement.classList.toggle('mpv',on)};
  new MutationObserver(up).observe(mp,{attributes:true,attributeFilter:['hidden','class']});new ResizeObserver(up).observe(mp);addEventListener('resize',up);up()})();
+/* vídeos de YouTube que siguen sonando al cambiar de página: el reproductor no vive dentro de la página sino en una capa
+   aparte que se coloca exactamente encima de su marco (incluida la inclinación y la flotación). Al salir de la página
+   el vídeo se queda sonando, invisible, y se controla desde el minirreproductor; al volver, reaparece en su sitio */
+const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.appendChild(L);let cur=null,raf=0;
+ const marks=a=>{if(a._mk&&a._mk[0].isConnected)return a._mk;a._mk=['tl','tr','bl'].map(k=>{const s=document.createElement('i');s.className='ytk '+k;s.setAttribute('aria-hidden','true');a.appendChild(s);return s});return a._mk};
+ const findA=id=>document.querySelector(`#app .scr.yt[data-yt="${CSS.escape(id)}"]`);
+ function place(){raf=requestAnimationFrame(place);if(!cur)return;let a=cur.a;if(!a||!a.isConnected){a=cur.a=findA(cur.id);if(a)a.classList.add('on')}
+  const w=cur.w;if(!a||(!a.offsetWidth&&!a.getClientRects().length)){if(!w.classList.contains('dock'))w.classList.add('dock');w.style.transform='';return}
+  const W=a.offsetWidth,H=a.offsetHeight;if(!W||!H){w.classList.add('dock');return}
+  const [p0,p1,p2]=marks(a).map(s=>s.getBoundingClientRect());
+  /* fuera de pantalla o tapado por una transición: se queda sonando sin verse */
+  const vis=p0.top<innerHeight+H&&p2.top>-H&&a.closest('#app');w.classList.toggle('dock',!vis);if(!vis)return;
+  /* la capa va con la página (no fija a la pantalla): al hacer scroll se mueve a la vez que el marco, sin retraso */
+  /* un píxel de más por cada lado (el borde transparente): el vídeo cubre el marco entero, sin rendijas */
+  const o=L.getBoundingClientRect(),ax=(p1.left-p0.left)/W,ay=(p1.top-p0.top)/W,bx=(p2.left-p0.left)/H,by=(p2.top-p0.top)/H,m=`matrix(${ax},${ay},${bx},${by},${p0.left-o.left-ax-bx},${p0.top-o.top-ay-by})`;
+  if(w._w!==W||w._h!==H){w._w=W;w._h=H;w.style.width=(W+2)+'px';w.style.height=(H+2)+'px'}if(w._m!==m){w._m=m;w.style.transform=m}}
+ function stop(){if(!cur)return;cur.w.remove();if(cur.a&&cur.a.isConnected)cur.a.classList.remove('on');cur=null;cancelAnimationFrame(raf);raf=0}
+ function play(yv){if(typeof yv==='string')yv=findA(yv)||{dataset:{yt:yv},classList:{add(){}},isConnected:false};const id=yv.dataset.yt;if(cur&&cur.id===id){if(yv.isConnected){cur.a=yv;yv.classList.add('on')}return}stop();yv.classList.add('on');
+  const w=document.createElement('div');w.className='ytw';w.dataset.yt=id;
+  w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''}" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="ifs" title="Clic para usar el reproductor"></div>`;
+  L.appendChild(w);cur={id,w,a:yv.isConnected?yv:null};if(!raf)raf=requestAnimationFrame(place);place()}
+ /* al volver a una página con ese vídeo, su marco queda marcado como en reproducción */
+ new MutationObserver(()=>{if(cur&&(!cur.a||!cur.a.isConnected)){const a=findA(cur.id);if(a){cur.a=a;a.classList.add('on')}}}).observe(document.getElementById('app'),{childList:true});
+ return{play,stop,get id(){return cur&&cur.id},anchor(){return cur&&cur.a}}})();
+/* «¡Escuchar!»: si ya suena algo, lo pausa; si no, elige al azar entre mis canciones y los vídeos (nunca repite el anterior) */
+/* reproducción aleatoria: «¡Escuchar!» y «siguiente» eligen al azar entre mis canciones y los vídeos (nunca repiten lo que
+   suena); «anterior» vuelve a lo que sonó antes, en el orden en que sonó */
+let RNDL='';const HIST=[];
+/* dentro de la vista previa de Claude YouTube no puede cargar: ahí el azar elige solo entre canciones */
+const NOYT=/claudeusercontent|claude\.ai|frame\.localhost/.test(location.hostname);
+function rpool(){return[...PL.map((t,i)=>({k:'a',i,key:'a'+i})),...(false?[]:[...P.filter(p=>p.yt&&/^[\w-]{11}$/.test(p.yt)).map(p=>({k:'v',id:p.yt,t:p.t,h:'#/p/'+p.id,key:p.yt})),...DJ.filter(d=>d.yt).map(d=>({k:'v',id:d.yt,t:d.t,h:'#/p/djsets',key:d.yt}))])]}
+function rpick(){const pool=rpool();/* mitad de las veces una canción, mitad un vídeo */const half=pool.filter(x=>x.k===(Math.random()<.5?'a':'v')),src=half.length?half:pool;
+ let o;do{o=src[Math.random()*src.length|0]}while(src.length>1&&o.key===RNDL);return o}
+/* lo que suena ahora, aunque no lo haya elegido el azar (p. ej. un tema pulsado en Releases) */
+let CURO=null;function rnow(){const v=YTX.vid;if(v){const q=rpool().find(x=>x.key===v);if(q)return q}if(au.src&&!aerr&&!au.paused)return{k:'a',i:ti,key:'a'+ti};return CURO||(au.src&&!aerr?{k:'a',i:ti,key:'a'+ti}:null)}
+function playO(o){RNDL=o.key;CURO=o;try{SCX.pause()}catch(_){}
+ if(o.k==='a'){try{YTX.pause();YTD.stop()}catch(_){}load(o.i);playT();return}
+ if(!au.paused)au.pause();try{YTX.pause()}catch(_){}
+ $('#mpt').textContent=o.t;const a=$('#mpa');a.textContent='USERO';a.className='';const al=$('#mpl');al.textContent=o.h==='#/p/djsets'?'Sesión en YouTube':'Vídeo en YouTube';al.title=al.textContent;$('#mpc').src=`https://i.ytimg.com/vi/${o.id}/hqdefault.jpg`;$('#mpf').style.width='0';
+ if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}
+ YTD.play(o.id);VPEND(true);
+ /* si el navegador no deja arrancarlo solo (pasa en algunos móviles), te lleva a su página para darle al play allí */
+ setTimeout(()=>{if(YTD.id===o.id&&YTX.vid!==o.id){VPEND(false);if((location.hash||'#/')!==o.h)go(o.h)}},4500)}
+/* mientras el vídeo arranca, los botones ya muestran pausa */
+function VPEND(on){document.documentElement.classList.toggle('playing',on);mp.classList.toggle('on',on);$('.mpp').setAttribute('aria-label',on?'Pausar':'Reproducir');PLBUI(on)}
+function MNEXT(){const n=rnow();if(n&&(!HIST.length||HIST[HIST.length-1].key!==n.key))HIST.push(n);const o=rpick();HIST.push(o);if(HIST.length>40)HIST.shift();playO(o)}
+function MPREV(){const n=rnow();if(n&&(!HIST.length||HIST[HIST.length-1].key!==n.key))HIST.push(n);
+ if(HIST.length>1){HIST.pop();playO(HIST[HIST.length-1])}else if(HIST.length)playO(HIST[0]);else{load(ti-1);playT()}}
+/* si ya hay algo en el minirreproductor, el botón pausa o reanuda eso mismo; solo elige al azar cuando no hay nada */
+function RND(){if(YTD.id&&!YTX.vid){YTD.stop();VPEND(false);return}if(!mp.hidden&&(document.documentElement.classList.contains('playing')||(au.src&&!aerr)||YTD.id||SCX.on)){$('.mpp').click();return}MNEXT()}
+/* si el reproductor de SoundCloud no ha podido cargar (p. ej. dentro de la app de Claude), al tocar la portada la sesión se abre en SoundCloud */
+document.addEventListener('click',e=>{const w=e.target.closest&&e.target.closest('.scw:not(.rdy)');if(!w||!w.dataset.sc)return;e.preventDefault();e.stopPropagation();window.open(w.dataset.sc,'_blank','noopener')},true);
+/* el logo, al pulsarlo, se hunde y rebota como un botón; si gira con la música, sigue girando */
+document.querySelector('nav .m').addEventListener('pointerdown',e=>{const m=e.currentTarget;m.animate([{scale:1},{scale:.78,offset:.35},{scale:1.1,offset:.7},{scale:1}],{duration:420,easing:'cubic-bezier(.3,.7,.3,1)'})});
+/* la portada del minirreproductor lleva a la sección de lo que está sonando */
+$('#mpc').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();let h='#/p/releases';/* FIX-PORTADA: si el vídeo aún está arrancando o en pausa, YTX.vid está vacío: se usa el vídeo en curso o el último de la lista */const rn=rnow(),v=YTX.vid||YTD.id||(rn&&rn.k==='v'?rn.key:'');
+ if(v){const q=P.find(x=>x.yt===v);h=q?'#/p/'+q.id:DJ.some(x=>x.yt===v)?'#/p/djsets':h}else if(SCX.on)h='#/p/djsets';
+ if((location.hash||'#/')!==h)go(h)});
+/* sesiones de SoundCloud que siguen sonando al cambiar de página: como los vídeos, el reproductor vive en la capa aparte,
+   encima de su marco; si está sonando al salir, se queda sonando (invisible) y se controla desde el minirreproductor */
+const SCD=(()=>{const L=document.getElementById('ytl'),F=new Map();let raf=0;
+ const marks=a=>{if(a._mk&&a._mk[0].isConnected)return a._mk;a._mk=['tl','tr','bl'].map(k=>{const s=document.createElement('i');s.className='ytk '+k;s.setAttribute('aria-hidden','true');a.appendChild(s);return s});return a._mk};
+ function scan(){const app=document.getElementById('app');
+  app.querySelectorAll('.scw[data-scsrc]').forEach(a=>{const src=a.dataset.scsrc;let o=F.get(src);
+   if(!o){const w=document.createElement('div');w.className='ytw scf';const f=document.createElement('iframe');f.title=a.dataset.sct||'SoundCloud';f.allow='autoplay';f.src=src;w.appendChild(f);w.insertAdjacentHTML('beforeend','<div class="ifs" title="Clic para usar el reproductor"></div>');L.appendChild(w);o={w,f,a,rdy:false};F.set(src,o)}
+   else o.a=a;if(o.rdy)a.classList.add('rdy')});
+  for(const[src,o]of F){if(o.a&&o.a.isConnected)continue;const a=app.querySelector(`.scw[data-scsrc="${CSS.escape(src)}"]`);if(a){o.a=a;if(o.rdy)a.classList.add('rdy')}else{o.a=null;if(!(SCX.frame===o.f&&SCX.playing)){o.w.remove();F.delete(src)}}}
+  if(F.size&&!raf)raf=requestAnimationFrame(place)}
+ function place(){raf=F.size?requestAnimationFrame(place):0;
+  for(const o of F.values()){const w=o.w,a=o.a;if(!a||!a.isConnected||!a.offsetWidth){w.classList.add('dock');continue}
+   const W=a.offsetWidth,H=a.offsetHeight,[p0,p1,p2]=marks(a).map(s=>s.getBoundingClientRect());
+   const vis=p0.top<innerHeight+H&&p2.top>-H;w.classList.toggle('dock',!vis);if(!vis)continue;
+   const q=L.getBoundingClientRect(),ax=(p1.left-p0.left)/W,ay=(p1.top-p0.top)/W,bx=(p2.left-p0.left)/H,by=(p2.top-p0.top)/H,m=`matrix(${ax},${ay},${bx},${by},${p0.left-q.left-ax-bx},${p0.top-q.top-ay-by})`;
+   if(w._w!==W||w._h!==H){w._w=W;w._h=H;w.style.width=(W+2)+'px';w.style.height=(H+2)+'px'}if(w._m!==m){w._m=m;w.style.transform=m}}}
+ new MutationObserver(scan).observe(document.getElementById('app'),{childList:true});
+ /* al pararse una sesión que ya no tiene página, se retira */
+ /* FIX-PLAY: una sesión pausada desde el minirreproductor se conserva (se puede volver a darle al play); solo se quita al cerrarlo */
+ setInterval(()=>{for(const[src,o]of F)if(!o.a&&!(SCX.frame===o.f&&!mp.hidden)){o.w.remove();F.delete(src)}},4000);
+ setTimeout(scan,0);
+ return{scan,ready(f){for(const o of F.values())if(o.f===f){o.rdy=true;o.w.classList.add('rdy');if(o.a)o.a.classList.add('rdy')}}}})();
 /* sesiones de SoundCloud reflejadas en el minirreproductor: al darle al play en el reproductor de SoundCloud aparece
    aquí con su portada, título, progreso y controles (play/pausa, volver al inicio, saltar a mis temas, cerrar) */
 const SCX=(()=>{let ext=null,dur=0,playing=false;const O='https://w.soundcloud.com';
@@ -1508,9 +1641,9 @@ const SCX=(()=>{let ext=null,dur=0,playing=false;const O='https://w.soundcloud.c
  function ui(){const d=DJ.find(x=>x.sc&&ext&&ext.title===x.t)||{};$('#mpt').textContent=d.t||ext.title||'SoundCloud';const a=$('#mpa');a.textContent=d.by||'SoundCloud';a.className='';
   const al=$('#mpl');al.textContent='Sesión en SoundCloud';al.title=al.textContent;if(d.img)$('#mpc').src=d.img}
  function sy(){document.documentElement.classList.toggle('playing',playing);mp.classList.toggle('on',playing);mp.classList.toggle('ext',!!ext);$('.mpp').setAttribute('aria-label',playing?'Pausar':'Reproducir');
-  document.querySelectorAll('.plb').forEach(x=>{x.classList.toggle('on',playing)})}
+  PLBUI(playing)}
  addEventListener('message',e=>{if(e.origin!==O)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(!d||!d.method)return;const f=frameOf(e.source);if(!f)return;
-  if(d.method==='ready'){for(const ev of['play','pause','finish','playProgress'])post(f,'addEventListener',ev);return}
+  if(d.method==='ready'){SCD.ready(f);for(const ev of['play','pause','finish','playProgress'])post(f,'addEventListener',ev);return}
   if(d.method==='play'){if(!au.paused)au.pause();try{YTX.pause()}catch(_){}ext=f;playing=true;ui();post(f,'getDuration');if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}
   else if(d.method==='pause'||d.method==='finish'){if(f===ext){playing=false;sy()}}
   else if(d.method==='getDuration'){dur=+d.value||0}
@@ -1519,22 +1652,22 @@ const SCX=(()=>{let ext=null,dur=0,playing=false;const O='https://w.soundcloud.c
  au.addEventListener('play',()=>{if(ext){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext');load(ti)}});
  document.addEventListener('click',e=>{if(!ext)return;const c=e.target.closest&&e.target.closest('[data-mp]'),b=e.target.closest&&e.target.closest('#mpb');if(!c&&!b)return;e.preventDefault();e.stopPropagation();
   if(b){const r=b.getBoundingClientRect();if(dur)post(ext,'seekTo',Math.round((e.clientX-r.left)/r.width*dur));return}
-  const k=c.dataset.mp;if(k==='toggle')post(ext,'toggle');else if(k==='prev')post(ext,'seekTo',0);
-  else if(k==='next'){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext');load(ti);playT()}
+  const k=c.dataset.mp;if(k==='toggle')post(ext,'toggle');else if(k==='prev'){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext');MPREV()}
+  else if(k==='next'){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext');MNEXT()}
   else if(k==='close'){post(ext,'pause');playing=false;sy();mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}},true);
- return{get on(){return !!ext},pause(){if(ext){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext')}}}})();
+ return{get frame(){return ext},get on(){return !!ext},get playing(){return !!ext&&playing},pause(){if(ext){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext')}}}})();
 /* lo mismo con los vídeos de YouTube incrustados: al darle al play se reflejan en el minirreproductor */
 const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(o);
  const cmd=(f,fn,args)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:args||[]}),'*')}catch(e){}};
  const frameOf=src=>[...document.querySelectorAll('iframe')].find(f=>f.contentWindow===src);
  /* cada reproductor nuevo: se le pide que avise de su estado */
- new MutationObserver(()=>{document.querySelectorAll('#app .scr.yt iframe:not([data-yl])').forEach(f=>{f.dataset.yl=1;const hi=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:f.dataset.yl,channel:'widget'}),'*')}catch(e){}};f.addEventListener('load',()=>{hi();setTimeout(hi,600);setTimeout(hi,1500)})})}).observe(document.getElementById('app'),{childList:true,subtree:true});
- function ui(f,info){const id=(f.closest('.scr.yt')||{}).dataset?.yt||'',q=P.find(x=>x.yt===id),dj=DJ.find(x=>x.yt===id);vid=id;
+ const YXO=new MutationObserver(()=>{document.querySelectorAll('#ytl iframe:not([data-yl]),#app .scr.yt iframe:not([data-yl])').forEach(f=>{f.dataset.yl=1;const hi=()=>{try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:f.dataset.yl,channel:'widget'}),'*')}catch(e){}};f.addEventListener('load',()=>{hi();setTimeout(hi,600);setTimeout(hi,1500)})})});['app','ytl'].forEach(k=>YXO.observe(document.getElementById(k),{childList:true,subtree:true}));
+ function ui(f,info){const id=(f.closest('[data-yt]')||{}).dataset?.yt||'',q=P.find(x=>x.yt===id),dj=DJ.find(x=>x.yt===id);vid=id;
   $('#mpt').textContent=(q&&q.t)||(dj&&dj.t)||(info.videoData&&info.videoData.title)||'YouTube';const a=$('#mpa');a.textContent=(info.videoData&&info.videoData.author)||'USERO';a.className='';
   const al=$('#mpl');al.textContent=dj?'Sesión en YouTube':'Vídeo en YouTube';al.title=al.textContent;if(id)$('#mpc').src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
- function sy(){document.documentElement.classList.toggle('playing',playing);mp.classList.toggle('on',playing);mp.classList.toggle('ext',!!ext);$('.mpp').setAttribute('aria-label',playing?'Pausar':'Reproducir');document.querySelectorAll('.plb').forEach(x=>x.classList.toggle('on',playing))}
+ function sy(){document.documentElement.classList.toggle('playing',playing);mp.classList.toggle('on',playing);mp.classList.toggle('ext',!!ext);$('.mpp').setAttribute('aria-label',playing?'Pausar':'Reproducir');PLBUI(playing)}
  addEventListener('message',e=>{if(!OK(e.origin))return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(!d)return;const f=frameOf(e.source);if(!f)return;
-  if(d.event==='onError'){const sc=f.closest('.scr.yt');if(sc&&!sc.querySelector('.yte')){const id=sc.dataset.yt;sc.insertAdjacentHTML('beforeend',`<span class="yte"><b>YouTube no deja ver este vídeo aquí</b><small>Se verá dentro de la web cuando esté publicada en internet.</small><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></span>`);f.remove()}return}
+  if(d.event==='onError'){let sc=f.closest('.scr.yt');if(!sc&&f.closest('.ytw')){sc=YTD.anchor();YTD.stop()}if(sc&&!sc.querySelector('.yte')){const id=sc.dataset.yt;sc.insertAdjacentHTML('beforeend',`<span class="yte"><b>YouTube no deja ver este vídeo aquí</b><small>Se verá dentro de la web cuando esté publicada en internet.</small><a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">Abrir en YouTube ↗</a></span>`);f.remove()}return}
   if(!d.info)return;const inf=d.info;
   if(inf.duration)dur=inf.duration;
   if(inf.playerState===1){if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}}
@@ -1543,10 +1676,10 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
  au.addEventListener('play',()=>{if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext');load(ti)}});
  document.addEventListener('click',e=>{if(!ext)return;const c=e.target.closest&&e.target.closest('[data-mp]'),b=e.target.closest&&e.target.closest('#mpb');if(!c&&!b)return;e.preventDefault();e.stopPropagation();
   if(b){const r=b.getBoundingClientRect();if(dur)cmd(ext,'seekTo',[(e.clientX-r.left)/r.width*dur,true]);return}
-  const k=c.dataset.mp;if(k==='toggle')cmd(ext,playing?'pauseVideo':'playVideo');else if(k==='prev')cmd(ext,'seekTo',[0,true]);
-  else if(k==='next'){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext');load(ti);playT()}
-  else if(k==='close'){cmd(ext,'pauseVideo');playing=false;sy();mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}},true);
- return{pause(){if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext')}}}})();
+  const k=c.dataset.mp;if(k==='toggle')cmd(ext,playing?'pauseVideo':'playVideo');else if(k==='prev'){MPREV()}
+  else if(k==='next'){MNEXT()}
+  else if(k==='close'){cmd(ext,'pauseVideo');playing=false;sy();if(!YTD.anchor()||!YTD.anchor().isConnected){YTD.stop();ext=null;mp.classList.remove('ext')}mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}},true);
+ return{get vid(){return ext?vid:''},get playing(){return !!ext&&playing},pause(){if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext')}}}})();
 addEventListener('hashchange',()=>{const nh=location.hash||'#/';if(!busy&&nh!==lastH){busy=true;push(nh,false)}});
 
 let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,sy=0,io;
@@ -1595,7 +1728,7 @@ function ltCanvas(lt){let c=LTC.get(lt);if(c===null)return null;
   const imgOf=sel=>{const el=lt.querySelector(sel+' i');if(!el)return null;const u=(getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)||[])[1];if(!u)return null;const im=new Image();im.src=u;return im};
   const gI=imgOf('.g'),wI=imgOf('.w');if(!gI||!wI){LTC.set(lt,null);return null}
   const cv=document.createElement('canvas');cv.className='ltc';lt.appendChild(cv);c={cv,g:cv.getContext('2d'),g0:null,w0:null,wi:null,w:0,h:0,dp:1};LTC.set(lt,c);
-  const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=t}catch(e){c.wi=wI}lt.classList.add('cvon')};
+  const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=t}catch(e){c.wi=wI}};
   gI.onload=wI.onload=ready;ready();
   const sz=()=>{const r=lt.getBoundingClientRect();c.dp=Math.min(2,devicePixelRatio||1);c.w=r.width;c.h=r.height;const pad=Math.round(r.height*.9);c.pad=pad;cv.width=Math.round(r.width*c.dp);cv.height=Math.round((r.height+pad*2)*c.dp);cv.style.top=-pad+'px';cv.style.height=(r.height+pad*2)+'px'};sz();new ResizeObserver(sz).observe(lt)}
  if(!c.g0)return null;return c}
@@ -1603,18 +1736,18 @@ function ltMeasure(){if(!LT)return;const r=LT.getBoundingClientRect();LTR={x:r.l
 addEventListener('resize',()=>requestAnimationFrame(ltMeasure));
 function tick(){
  const el=document.querySelector('.lt');if(el!==LT){LT=el;LTR=null;if(el){new ResizeObserver(ltMeasure).observe(el);new IntersectionObserver(([e])=>{LTV=e.isIntersecting}).observe(el)}}
- const lt=LT&&LTR&&LTV?LT:null,R0=lt&&{left:LTR.x-scrollX,top:LTR.y-scrollY,width:LTR.w,height:LTR.h,bottom:LTR.y-scrollY+LTR.h};
+ const lt=LT&&LTR&&LTV?LT:null,R0=lt&&{left:LTR.x-SCXX,top:LTR.y-SCY,width:LTR.w,height:LTR.h,bottom:LTR.y-SCY+LTR.h};
  cx+=(mx-cx)*.2;cy+=(my-cy)*.2;
  cur.style.translate=`${cx-CW/2}px ${cy-CH/2}px`;if(window.LUPC)LUPC.style.translate=`${Math.round(mx-26)}px ${Math.round(my-15)}px`;
  if(fishOn){const mr=app.getBoundingClientRect();const cs=cur.offsetWidth,lx2=cx-mr.left-cs/2,ly2=cy-mr.top-cs/2;fimg.setAttribute('x',lx2);fimg.setAttribute('y',ly2);fimg.setAttribute('width',cs);fimg.setAttribute('height',cs);fdm.setAttribute('x',lx2);fdm.setAttribute('y',ly2);fdm.setAttribute('width',cs);fdm.setAttribute('height',cs);fdm.setAttribute('scale',cs/2);
   if(lastTop!==mr.top){lastTop=mr.top;ffl.setAttribute('y',-mr.top-50);ffl.setAttribute('height',innerHeight+100);ffl.setAttribute('width',mr.width+10);ffl.setAttribute('x',-5)}}
  if(lt&&R0.bottom>0&&R0.top<innerHeight&&(FINE||ltCanvas(lt)||(LTF=!LTF))){
   /* en móvil el puntero se simula solo cuando no se toca la pantalla */
-  const R=R0,N=48,rot=false,asp=innerHeight/innerWidth,tall=Math.max(0,Math.min(1,(asp-.7)/1.4)),Lw=rot?R.height:R.width,Lh=rot?R.width:R.height,Cx=R.left+R.width/2,Cy=R.top+R.height/2,t=performance.now()/1000;
+  const R=R0,N=48,rot=false,asp=innerHeight/innerWidth,tall=lt.closest('.ab')?0:Math.max(0,Math.min(1,(asp-.7)/1.4)),Lw=rot?R.height:R.width,Lh=rot?R.width:R.height,Cx=R.left+R.width/2,Cy=R.top+R.height/2,t=performance.now()/1000;
   let px=mx,py=my,mv=moved;if(!FINE&&performance.now()-lastTouch>2500){mv=true;const ph=t*.35;if(rot){px=Cx+Math.sin(t*.9)*R.width*.25;py=Cy+Math.sin(ph*2.1)*R.height*.48}else{px=Cx+Math.sin(ph*2.1)*R.width*.48;py=Cy+Math.sin(t*.9)*R.height*.25}}
   /* móvil: el punto de deformación no salta de un toque a otro, viaja con un muelle suave (efecto "fluffy") */
   if(!FINE){const S=LSP;if(!S.on){S.x=px;S.y=py;S.on=true}S.vx=(S.vx+(px-S.x)*.035)*.86;S.vy=(S.vy+(py-S.y)*.035)*.86;S.x+=S.vx;S.y+=S.vy;px=S.x;py=S.y}
-  const ux=rot?-(py-Cy):px-Cx,uy=rot?(px-Cx):py-Cy,k=Math.min(scrollY/innerHeight,1),nx=Math.max(-.5,Math.min(.5,mx/innerWidth-.5)),ny=Math.max(-.5,Math.min(.5,my/innerHeight-.5));
+  const ux=rot?-(py-Cy):px-Cx,uy=rot?(px-Cx):py-Cy,k=Math.min(SCY/innerHeight,1),nx=Math.max(-.5,Math.min(.5,mx/innerWidth-.5)),ny=Math.max(-.5,Math.min(.5,my/innerHeight-.5));
   /* en móvil, una vez terminada la entrada, el lettering se dibuja en un único lienzo con exactamente las mismas tiras y
      movimientos: mucho más fluido que mover 96 piezas sueltas */
   const LCv=!FINE&&ltCanvas(lt);
@@ -1624,7 +1757,9 @@ function tick(){
     const SN=LSN[ri];for(let i=0;i<N;i++){const dx=ux-(-Lw/2+(i+.5)/N*Lw),dy=uy,q=Math.min(Math.hypot(dx,dy*.6)/(Lw*.36),1),n0=mv?(1+Math.cos(Math.PI*q))/2:0,n=(SN[i]+=(n0-SN[i])*(n0>SN[i]?.14:.045)),w=Math.sin(t*1.3+i*.35)*3*o;
      g.setTransform(dp,0,0,dp,0,c.pad*dp);if(!ri){g.translate(Wb/2,Hb/2);g.scale(1,sY);g.translate(0,tY);g.translate(-Wb/2,-Hb/2)}
      const x0=i*sw,ox=x0+(sw+3)/2;g.translate(ox,Hb/2);g.translate(0,w-dy*.07*n*o);g.scale(1,1+n*.32*o);g.transform(1,0,Math.tan(dx*.02*n*o*Math.PI/180),1,0,0);g.rotate(k*(i-N/2)*.5*o*Math.PI/180);g.translate(-ox,-Hb/2);
-     g.drawImage(im,i*iw,0,iw,ih,x0,0,sw+3,Hb)}}}
+     g.drawImage(im,i*iw,0,iw,ih,x0,0,sw+3,Hb)}}
+   /* el lienzo sustituye a las piezas solo cuando ya está pintado: sin fotograma vacío */
+   if(!lt.classList.contains('cvon'))lt.classList.add('cvon')}
   else{
   const ls=lt.querySelectorAll('.L');
   ls.forEach((row,ri)=>{
@@ -1638,14 +1773,14 @@ function tick(){
   ls[0].style.transform=(FINE?`translate(${nx*-30}px,${ny*-22}px) `:'')+(tall>0?`scaleY(${(1+tall*(1.6+Math.sin(t*.8)*.35)).toFixed(3)}) translateY(${(Math.sin(t*.5)*6*tall).toFixed(1)}px)`:'');
   }
  }
- sy+=(scrollY-sy)*.1;
+ sy+=(SCY-sy)*.1;
  document.querySelectorAll('[data-s]').forEach(e=>e.style.translate=`0 ${-sy*e.dataset.s*2}px`);
  requestAnimationFrame(tick);
 }
 
 
 const GUY=(()=>{
- const noop={abort(){}};
+ const noop={abort(){},nav(){},slide(){},fade(){}};
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return noop;
  const gw=$('#gw'),g=$('#guy'),rig=g.querySelector('.rig'),rope=$('#rope');
  let W,H,token=0,anims=[],anchored=false,busy=false,manual=false;
@@ -1668,7 +1803,7 @@ const GUY=(()=>{
   return a.finished.then(()=>{if(t!==token)throw'x';const L=fr[fr.length-1];place(L.x,L.y,L.r||0);a.cancel()},()=>{throw'x'});
  }
  const show=()=>gw.classList.add('on');
- const hide=()=>{if(typeof stopEmit==='function')stopEmit();document.querySelectorAll('#nfx .nt,#nfx .num').forEach(n=>{const cs=getComputedStyle(n);n.style.opacity=cs.opacity;n.style.transform=cs.transform;n.style.animation='none';requestAnimationFrame(()=>n.classList.add('bye'));setTimeout(()=>n.remove(),800)});gw.querySelectorAll('.fig').forEach(f=>{f.style.display='none';f.classList.remove('dance','panic')});gw.classList.remove('on');rope.style.display='none';anchored=false;gw.style.translate='';place(-9999,-9999)};
+ const hide=()=>{if(typeof stopEmit==='function')stopEmit();document.querySelectorAll('#nfx .nt,#nfx .num').forEach(n=>{const cs=getComputedStyle(n);n.style.opacity=cs.opacity;n.style.transform=cs.transform;n.style.animation='none';requestAnimationFrame(()=>n.classList.add('bye'));setTimeout(()=>n.remove(),800)});gw.querySelectorAll('.fig').forEach(f=>{f.style.display='none';f.classList.remove('dance','panic')});gw.classList.remove('on');rope.style.display='none';anchored=false;gw.style.translate='';try{LV.forEach(a=>a.cancel());LV=[]}catch(e){}place(-9999,-9999)};
  function abort(){token++;anims.forEach(a=>{try{a.cancel()}catch(e){}});anims=[];hide();busy=false}
  const vis=r=>r.top>=0&&r.bottom<=innerHeight&&r.right>NAV()&&r.left<innerWidth;
  function textBox(el){const rg=document.createRange();rg.selectNodeContents(el);const rs=rg.getClientRects();if(!rs.length)return null;const r=rs[0],fs=parseFloat(getComputedStyle(el).fontSize);return{left:r.left,right:r.right,top:r.top+fs*.37,bottom:r.bottom,fs}}
@@ -1809,7 +1944,15 @@ const pcw=$('#pcw');let timers=[];
   if(t===token&&!manual){hide();busy=false}await new Promise(r=>setTimeout(r,250))}})();
  function variant(v){VAR=v;g.classList.remove('vk','vd');g.classList.add(v);size()}
  const S={peekEdge,popBottom,walkJump,climbText,hideBehind,peekFromText,hangTop,walkNotes,pcDance,calcPanic};
- return{abort,run(n,v){manual=true;abort();if(v)variant(v);busy=true;const t=token;return S[n](t).catch(()=>{}).finally(()=>{if(t===token){hide();busy=false}})}};
+ /* al cambiar de página el muñeco no se esfuma: si estaba apoyado en algo de la página, se va con ella (deslizándose o
+    fundiéndose igual que la página); si andaba por la pantalla, sigue con lo suyo */
+ let pend=0,LV=[];const nfxL=$('#nfx');
+ function nav(){if(!busy||!anchored)return;clearTimeout(pend);pend=setTimeout(abort,80)}
+ function leave(kf,D,E){if(!busy||!anchored)return;clearTimeout(pend);const t=token;
+  LV=[gw,nfxL].map(el=>{const a=el.animate(kf,{duration:D,easing:E||'linear',fill:'both'});a.pause();return a});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{const t0=document.timeline.currentTime;LV.forEach(a=>a.startTime=t0)}));
+  LV[0].finished.then(()=>{if(t===token)abort();LV.forEach(a=>a.cancel());LV=[]}).catch(()=>{})}
+ return{nav,slide(dx,D,E){leave([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${dx}px,0,0)`}],D,E)},fade(D){leave([{opacity:1},{opacity:0}],D,'ease-out')},abort,run(n,v){manual=true;abort();if(v)variant(v);busy=true;const t=token;return S[n](t).catch(()=>{}).finally(()=>{if(t===token){hide();busy=false}})}};
 })();
 /* ficha de contacto: mismas animaciones que la cinta (letras flotando, onda que las agranda y aclara, giro con la velocidad del scroll) */
 function splitMbx(){document.querySelectorAll('.mbx a:not([data-sp])').forEach(a=>{a.dataset.sp=1;let n=0;
@@ -1817,7 +1960,7 @@ function splitMbx(){document.querySelectorAll('.mbx a:not([data-sp])').forEach(a
   s.style.cssText=`--k:${(.6+(i*17%10)/12).toFixed(2)};--d:${(-(i*0.37)%3.4).toFixed(2)}s;--t:${(2.6+(i*7%10)/10).toFixed(2)}s;--a:${(2+(i*13%10)/4).toFixed(1)}px`;s.textContent=c;f.append(s)}nd.replaceWith(f)})})}
 (()=>{const PER=8000,RUN=4200,T0=performance.now()+1500;let box=null,vis=false,ly=scrollY,v=0,ro=0,hot=new Set(),io=null;
  (function loop(now){const b=app.querySelector('.mbx');if(b!==box){box=b;vis=false;hot.clear();if(io)io.disconnect();if(b){io=new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(b)}}
-  if(box&&vis){const d=scrollY-ly;ly=scrollY;v+=(d-v)*(Math.abs(d)>Math.abs(v)?.35:.06);const r=Math.round(Math.min(6,Math.abs(v)*.25));if(r!==ro){ro=r;box.style.setProperty('--rot',r+'deg')}
+  if(box&&vis){const d=SCY-ly;ly=SCY;v+=(d-v)*(Math.abs(d)>Math.abs(v)?.35:.06);const r=Math.round(Math.min(6,Math.abs(v)*.25));if(r!==ro){ro=r;box.style.setProperty('--rot',r+'deg')}
    const ph=(now-T0)%PER;if(now>T0&&ph<RUN){const br=box.getBoundingClientRect(),p=ph/RUN,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,px=br.left-200+e*(br.width+400),nh=new Set();
     for(const f of box.querySelectorAll('.mf')){const fr=f.getBoundingClientRect(),dx=Math.abs(px-(fr.left+fr.width/2));if(dx<150){const k=1-dx/150;nh.add(f);f.style.scale=(1+k*.3).toFixed(2);f.classList.toggle('hot',k>.55)}}
     for(const f of hot)if(!nh.has(f)){f.style.scale='';f.classList.remove('hot')}hot=nh}else if(hot.size){for(const f of hot){f.style.scale='';f.classList.remove('hot')}hot.clear()}}else ly=scrollY;
@@ -1836,13 +1979,14 @@ document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.clo
   (function f(now){const k=ease(Math.min(1,(now-t0)/D)),tt=target();if(!sm)sm={...tt};else for(const q in tt)sm[q]+=(tt[q]-sm[q])*(k>=1?1:.3);const to=sm;put(z,{x:lerp(from.x,to.x,k),y:lerp(from.y,to.y,k),r:lerp(from.r,to.r,k),s:lerp(from.s,to.s,k),o:lerp(from.o,to.o,k)});
    if(k<1||Math.abs(sm.y-tt.y)>.5||Math.abs(sm.x-tt.x)>.5)z.raf=requestAnimationFrame(f);else done&&done()})(t0)}
  function open(img){if(Z)return;const r=img.getBoundingClientRect(),w=img.offsetWidth,h=img.offsetHeight,cx=r.left+r.width/2,cy=r.top+r.height/2,isV=img.tagName==='VIDEO';
-  const bg=document.createElement('div'),c=isV?img:img.cloneNode();let ph=null;bg.className='zm';
+  const bg=document.createElement('div'),c=isV?img:img.cloneNode();let ph=null;bg.className='zm';if(!isV&&img.dataset.full){c.removeAttribute('loading');c.src=img.dataset.full}
   if(isV){ph=document.createElement('div');ph.style.cssText=`width:${w}px;height:${h}px`;img.before(ph)}
   const a=ang(ph||img);c.classList.add('zmi');c.style.cssText=`left:${cx-w/2}px;top:${cy-h/2}px;width:${w}px;height:${h}px`;bg.appendChild(c);document.body.appendChild(bg);
   if(isV){c.muted=false;c.play().catch(()=>{c.muted=true;c.play()})}else img.style.visibility='hidden';
-  const z=Z={img,c,bg,ph,w,h,cx,cy,raf:0,closing:false};put(z,{x:0,y:0,r:a,s:1,o:0});run(z,()=>big(z),620);
+  const fg=img.closest('figure');if(fg)fg.classList.add('zq');/* FIX-ZOOM: al ampliar, el marco naranja y el pie del original no se quedan vacíos */
+  const z=Z={img,fg,c,bg,ph,w,h,cx,cy,raf:0,closing:false};put(z,{x:0,y:0,r:a,s:1,o:0});run(z,()=>big(z),620);
   bg.addEventListener('click',close);addEventListener('resize',z.rs=()=>{if(!z.closing)run(z,()=>big(z),250)})}
- function finish(z){removeEventListener('resize',z.rs);if(z.ph){const v=z.img;v.classList.remove('zmi');v.style.cssText='';v.muted=true;z.ph.replaceWith(v);v.play().catch(()=>{})}else z.img.style.visibility='';z.bg.remove();if(Z===z)Z=null}
+ function finish(z){removeEventListener('resize',z.rs);if(z.ph){const v=z.img;v.classList.remove('zmi');v.style.cssText='';v.muted=true;z.ph.replaceWith(v);v.play().catch(()=>{})}else z.img.style.visibility='';if(z.fg)z.fg.classList.remove('zq');z.bg.remove();if(Z===z)Z=null}
  function close(){if(!Z||Z.closing)return;const z=Z;z.closing=true;run(z,()=>home(z),620,()=>finish(z))}
  document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('.pj figure:not(.lg)>img,.V .reel video');if(im){e.preventDefault();e.stopPropagation();open(im)}},true);
  addEventListener('keydown',e=>{if(e.key==='Escape')close()});addEventListener('hashchange',()=>{if(Z){cancelAnimationFrame(Z.raf);finish(Z)}})})();
@@ -1872,7 +2016,7 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
   new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(T);if(document.fonts)document.fonts.ready.then(()=>T&&measure())}
  const PER=8000,RUN=4200,T0=performance.now();
  function draw(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-  const d=scrollY-ly;ly=scrollY;v+=(d-v)*(Math.abs(d)>Math.abs(v)?.35:.06);const boost=1+Math.min(2,Math.abs(v)*.1);
+  const d=SCY-ly;ly=SCY;v+=(d-v)*(Math.abs(d)>Math.abs(v)?.35:.06);const boost=1+Math.min(2,Math.abs(v)*.1);
   if(!RM)off+=71*boost*dt;
   const nsk=-Math.round(Math.min(8,Math.abs(v)*.25));if(nsk!==sk){sk=nsk;T.style.setProperty('--sk',sk+'deg')}rt+=(Math.min(6,Math.abs(v)*.25)-rt)*.2;
   g.setTransform(D,0,0,D,0,0);
@@ -1895,7 +2039,8 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
 /* lucecita con alas que sigue al cursor */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const c=document.getElementById('fae'),g=c.getContext('2d');let W,H,D=1;
- const rs=()=>{W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;g.setTransform(D,0,0,D,0,0)};rs();addEventListener('resize',rs);
+ /* lienzo pequeño que viaja con el hada (no uno de pantalla completa): mucho menos trabajo por fotograma, el scroll va más suelto */
+ const FW=560;const rs=()=>{W=FW;H=FW;c.width=FW;c.height=FW};rs();let OX=0,OY=0;
  let x=innerWidth/2,y=innerHeight/2,vx=0,vy=0,tx=x,ty=y,t=0;const P=[];
  let cs=0,lx=0,ly=0,lm=performance.now(),idle=0;const sp2=document.createElement('canvas'),q=sp2.getContext('2d'),S=24,K=2;sp2.width=sp2.height=S;
  /* en táctil el hada sigue al último sitio donde se puso el dedo */
@@ -1909,7 +2054,8 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
   const ch=(.02+idle*.012)/(1+cs*.06),dm=cs>20?.9:.86;const px=x,py=y;vx+=(lx+18-18*idle+ox-x)*ch;vy+=(ly-16+16*idle+oy-y)*ch;vx*=dm;vy*=dm;x+=vx;y+=vy;
   const sp=Math.hypot(x-px,y-py);
   if(Math.random()<.35+idle*.25+Math.min(.6,sp/18))P.push({x:x+(Math.random()-.5)*6,y:y+(Math.random()-.5)*6,s:Math.random()<.5?2:3,l:1,c:Math.random()<.7?O:Wt,vy:.2+Math.random()*.3});
-  g.clearRect(0,0,W,H);
+  OX=Math.round(x-FW/2);OY=Math.round(y-FW/2);c.style.transform=`translate3d(${OX}px,${OY}px,0)`;g.setTransform(1,0,0,1,-OX,-OY);
+  g.clearRect(OX,OY,FW,FW);
   for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=.022;p.y+=p.vy;if(p.l<=0){P.splice(i,1);continue}
    g.fillStyle=`rgba(${p.c},${(p.l*.55).toFixed(3)})`;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
   if(P.length>90)P.splice(0,P.length-90);
@@ -1948,10 +2094,24 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
  const hit=e=>Math.abs(e.clientX-innerWidth/2)<(fine?48:80)&&Math.abs(e.clientY-innerHeight/2)<(fine?48:80);
  const hov=e=>{const n=hit(e);it.classList.toggle('near',n);if(EYE)EYE.near(n)};it.addEventListener('pointermove',hov,{passive:true});
  const go=e=>{if(e&&e.type==='pointerdown'&&!hit(e))return;if(e)e.preventDefault();it.removeEventListener('pointermove',hov);if(EYE){EYE.kill();EYE=null}document.documentElement.classList.remove('iw');if(e&&e.clientX!=null){mx=e.clientX;my=e.clientY}if(e&&e.type==='pointerdown'){const sw=ev=>{ev.preventDefault();ev.stopPropagation()};addEventListener('click',sw,{capture:true,once:true});setTimeout(()=>removeEventListener('click',sw,{capture:true}),700)}it.removeEventListener('pointerdown',go);removeEventListener('keydown',kd);/* el blanco del cuadrado se disuelve a cuadraditos dejando ver la web, y luego la ventana se abre */
-  {const q=document.createElement('span');q.className='ws';it.querySelector('i').appendChild(q);const P2=[...PXM].reverse();
-   q.animate(P2.map((m,k)=>({maskImage:m,webkitMaskImage:m,opacity:k<P2.length-1?1:0})),{duration:520,easing:'linear',fill:'forwards'})}
-  it.classList.remove('wait');it.classList.add('go');
-  setTimeout(()=>{it.remove();document.documentElement.classList.remove('intro');document.documentElement.style.overflow=''},1150)};
+  /* se pinta en un lienzo ya listo (nada que descodificar), así no hay ni un fotograma en blanco o vacío.
+     El marco negro es un recorte exacto en píxeles enteros (no una sombra escalada): bordes nítidos y esquinas cerradas */
+  {const sq=it.querySelector('i'),m=new DOMMatrix(getComputedStyle(sq).transform),sx0=Math.hypot(m.a,m.b)||1,sy0=Math.hypot(m.c,m.d)||1,q=document.createElement('canvas'),N=10;q.width=q.height=N;q.className='wsc';const g=q.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,N,N);sq.appendChild(q);
+   const cells=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)cells.push([x,y,Math.random()]);cells.sort((a,b)=>a[2]-b[2]);let done=0;
+   const bz=(p1x,p1y,p2x,p2y)=>t=>{let a=t;for(let k=0;k<8;k++){const x=3*(1-a)*(1-a)*a*p1x+3*(1-a)*a*a*p2x+a*a*a-t,dx=3*(1-a)*(1-a)*p1x+6*(1-a)*a*(p2x-p1x)+3*a*a*(1-p2x);if(Math.abs(dx)<1e-6)break;a=Math.max(0,Math.min(1,a-x/dx))}return 3*(1-a)*(1-a)*a*p1y+3*(1-a)*a*a*p2y+a*a*a};
+   const eo=bz(.2,.8,.2,1),eg=bz(.7,0,.2,1),D=1150,big=Math.hypot(innerWidth,innerHeight)*1.1;
+   it.classList.remove('wait');it.classList.add('go');document.documentElement.classList.add('iopen');it.style.background='transparent';/* FIX-MARGENES: el marco negro son 4 rectángulos sólidos alrededor del hueco (sin clip-path: el recorte gigante fallaba al pintarse en pantallas grandes y dejaba ver la interfaz por los bordes) */const RB=[];sq.style.animation='none';sq.style.boxShadow='none';sq.style.willChange='auto';
+   /* FIX-MARGENES 5: además del negro, la propia web (menú, páginas, capas) se recorta al tamaño del hueco: lo de fuera no se pinta, así no puede asomar por los bordes en ningún equipo */const BC=[document.body];/* se recorta el body entero: incluye sus fondos, texturas y todas las capas */window.__BC=BC;
+   const t0=performance.now();let acc=0,lt=t0;
+   (function fr(now){acc+=Math.min(34,Math.max(0,now-lt));lt=now;const u=Math.min(1,acc/D);
+    const n=Math.min(cells.length,Math.floor(acc/520*cells.length));for(;done<n;done++)g.clearRect(cells[done][0],cells[done][1],1,1);
+    let w,h;if(u<.12){const e=eo(u/.12);w=30*(sx0+(1-sx0)*e);h=30*(sy0+(1-sy0)*e)}else if(u<.42){w=h=30}else{w=h=30+(big-30)*eg((u-.42)/.58)}
+    w=Math.round(w/2)*2;h=Math.round(h/2)*2;const cx=Math.round(it.clientWidth/2),cy=Math.round(it.clientHeight/2),x0=cx-w/2,x1=cx+w/2,y0=cy-h/2,y1=cy+h/2;
+    /* FIX-MARGENES 6: sin capas negras: los márgenes son el fondo negro de la página y la web se recorta al hueco */
+    sq.style.transform=`scale(${w/30},${h/30})`;
+    {const ir=it.getBoundingClientRect(),vx0=x0+ir.left,vx1=x1+ir.left,vy0=y0+ir.top,vy1=y1+ir.top;for(const e of BC){const r=e.getBoundingClientRect();e.style.clipPath=`inset(${Math.max(0,vy0-r.top)}px ${Math.max(0,r.right-vx1)}px ${Math.max(0,r.bottom-vy1)}px ${Math.max(0,vx0-r.left)}px)`}}
+    if(u<1)requestAnimationFrame(fr);else{it.style.visibility='hidden';FIN()}})(t0)}
+  setTimeout(()=>FIN(),4000);function FIN(){if(!it.isConnected)return;(window.__BC||[]).forEach(e=>e.style.clipPath='');it.remove();document.documentElement.classList.remove('intro','iopen');document.documentElement.style.overflow=''}};
  const kd=e=>{if(e.key==='Enter'||e.key===' ')go(e)};it.addEventListener('pointerdown',go);addEventListener('keydown',kd)})();
 </script>
 </body>
