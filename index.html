@@ -891,7 +891,7 @@ const P=[
 {id:'hollander',sec:'carteleria',t:'Sala Holländer',cat:'cartel',L:'P',img:['img/hollander.webp'],sub:['Cartel'],
  fecha:'14 Nov, 21:00',line:[['Policia','noise rock'],['Seco seco seco','no wave'],['Filipendulae','pop']],
  d:'Diseñé el cartel de Über Alles en la Sala Holländer: noise rock, no wave y pop en una misma noche.'},
-{id:'chispa-02',sec:'carteleria',t:'Chispa! 02',cat:'cartel',L:'V',img:['img/chispa-02-cartel.webp'],vid:'video/chispa-02-reel.mp4',vposter:'video/chispa-02-reel.webp',
+{id:'chispa-02',sec:'carteleria',t:'Chispa! 02',cat:'cartel',L:'V',img:['img/chispa-02-cartel.webp'],hi:{0:'img/chispa-02-cartel-hi.webp'},vid:'video/chispa-02-reel.mp4',vposter:'video/chispa-02-reel.webp',
  fecha:'11.12.2026, de 17:00 a 22:00',line:[['Monocultivo','Francisco Alguacil'],['Zalau','nuevo show'],['La JAM','kolectivo']],
  d:'Hice el cartel y el reel de la segunda edición de Chispa!, con Monocultivo, Zalau y La JAM. Trabajé con collage fotográfico, un rótulo de pegatina y un destello que cambia con cada artista.'},
 {id:'grune-woche',sec:'carteleria',t:'Grüne Woche',cat:'cartel',L:'P',img:['img/grune-negro.webp','img/grune-color.webp'],home:'img/grune-color.webp',sub:['Versión negra','Versión color'],
@@ -899,11 +899,11 @@ const P=[
 {id:'buen-tiempo',sec:'carteleria',t:'Buen Tiempo',cat:'cartel',L:'P',img:['img/buen-verde.webp','img/buen-naranja.webp'],home:'img/buen-naranja.webp',sub:['Versión verde','Versión naranja'],
  fecha:'Propuesta de cartel',d:'Mi propuesta de cartel para Buen Tiempo, el encuentro de música independiente que impulsamos desde El Alminar en Granada. La hice en dos variantes de color: verde y naranja.'},
 {id:'chispa-01',sec:'carteleria',t:'Chispa! 01',cat:'cartel',L:'G',grp:true,
- img:['img/chispa-01-cartel.webp','img/chispa-01-reel.webp','img/chispa-01-ccuj.webp','img/chispa-01-forzaporca.webp','img/chispa-01-kurata.webp'],
+ img:['img/chispa-01-cartel.webp','img/chispa-01-reel.webp','img/chispa-01-ccuj.webp','img/chispa-01-forzaporca.webp','img/chispa-01-kurata.webp'],hi:{2:'img/chispa-01-ccuj-hi.webp',3:'img/chispa-01-forzaporca-hi.webp',4:'img/chispa-01-kurata-hi.webp'},
  sub:['Cartel principal','Reel','ComoCuidarUnJardín','Forza Porca','Kurata'],
  fecha:'09.10.2026',line:[['ComoCuidarUnJardín','USERO & Jorge Martínez'],['Forza Porca','Julia de Arco & Sofía Filomena'],['Kurata','Aurora Reguera']],
  d:'Para la primera edición de Chispa! diseñé el cartel principal, el reel y un cartel por artista: ComoCuidarUnJardín, Forza Porca y Kurata. Papel rasgado, fotografía en duotono y rótulo de pegatina.'},
-{id:'teteria',sec:'carteleria',t:'La Tetería',cat:'cartel',L:'P',img:['img/teteria.webp'],sub:['Cartel'],
+{id:'teteria',sec:'carteleria',t:'La Tetería',cat:'cartel',L:'P',img:['img/teteria.webp'],hi:{0:'img/teteria-hi.webp'},sub:['Cartel'],
  fecha:'12 de diciembre, 16:00 a 23:00',d:'Diseñé el cartel de una jornada en La Tetería bajo el lema «El poder está en tus manos».'},
 {id:'ruido-blanco',sec:'editorial',t:'Ruido blanco',cat:'editorial',y:2025,seed:8,L:'B',d:'Publicación de ensayo visual. Columnas que se pisan y márgenes en guerra. Pieza de muestra.'},
 {id:'tinta-sur',sec:'editorial',t:'Tinta Sur',cat:'editorial',y:2025,seed:5,L:'C',d:'Fanzine impreso en una sola tinta. Pieza de muestra.'},
@@ -997,7 +997,7 @@ function art(p,i=0,wide=false){
  }
  return`<svg ${wide?'preserveAspectRatio="xMidYMid slice" ':''}viewBox="0 0 400 500" role="img" aria-label="${p.t}">${s}</svg>`;
 }
-const media=(p,i,wide)=>p.img&&p.img.length&&(i=Math.min(i,p.img.length-1),p.img[i])?`<img src="${p.img[i]}" alt="${p.t}"${wide?' style="width:100%;height:100%;object-fit:cover"':''}>`:art(p,i,wide);
+const media=(p,i,wide)=>p.img&&p.img.length&&(i=Math.min(i,p.img.length-1),p.img[i])?`<img src="${p.img[i]}"${p.hi&&p.hi[i]?` data-full="${p.hi[i]}"`:''} alt="${p.t}"${wide?' style="width:100%;height:100%;object-fit:cover"':''}>`:art(p,i,wide);
 const fig=(p,i,st='')=>`<figure class="rv clip" style="${st}">${media(p,i)}<figcaption>${p.t}, ${i+1}</figcaption></figure>`;
 
 function home(){
@@ -1302,7 +1302,7 @@ const ORD=['','carteleria','video','musica','proyectos','yo'];let lastH=location
 if('scrollRestoration' in history)history.scrollRestoration='manual';/* altura real del fotograma anterior: así da igual si el navegador salta de scroll al ir atrás */
 (function samp(){if(!busy)SY=SCY;requestAnimationFrame(samp)})();
 function rank(h){const[,r,a]=(h||'#/').split('/');if(r==='p'){const i=P.findIndex(p=>p.id===a);return i<0?0:ORD.indexOf(P[i].sec)+.5+i*.001}const i=ORD.indexOf(r||'');return i<0?0:i+(a?.5:0)}
-function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){const from=lastH,dir=rank(h)>=rank(from)?1:-1;
+function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){window.__YR=Date.now()+4000;const from=lastH,dir=rank(h)>=rank(from)?1:-1;
  if(/^#\/p\//.test(from)&&/^#\/p\//.test(h)&&from!==h&&!matchMedia('(prefers-reduced-motion:reduce)').matches){funnel(h,setHash,dir);return}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){if(setHash)location.hash=h;render();lastH=location.hash||'#/';busy=false;return}
  const ar=app.getBoundingClientRect(),sy0=setHash?scrollY:SY,gh=document.createElement('div'),cl=app.cloneNode(true);
@@ -1671,12 +1671,12 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
   if(!d.info)return;const inf=d.info;
   if(inf.duration)dur=inf.duration;
   if(inf.playerState===1){if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}}
-  else if((inf.playerState===2||inf.playerState===0)&&f===ext){playing=false;sy()}
+  else if((inf.playerState===2||inf.playerState===0)&&f===ext){/* FIX-VIDEO-SIGUE: si el vídeo se pausa solo justo al cambiar de sección (sin que lo hayas pausado tú), se reanuda */if(inf.playerState===2&&Date.now()<(window.__YR||0)&&Date.now()-(window.__UP||0)>3000){cmd(f,'playVideo');return}playing=false;sy()}
   if(f===ext&&inf.currentTime!=null&&dur)$('#mpf').style.width=(inf.currentTime/dur*100)+'%'});
  au.addEventListener('play',()=>{if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext');load(ti)}});
  document.addEventListener('click',e=>{if(!ext)return;const c=e.target.closest&&e.target.closest('[data-mp]'),b=e.target.closest&&e.target.closest('#mpb');if(!c&&!b)return;e.preventDefault();e.stopPropagation();
   if(b){const r=b.getBoundingClientRect();if(dur)cmd(ext,'seekTo',[(e.clientX-r.left)/r.width*dur,true]);return}
-  const k=c.dataset.mp;if(k==='toggle')cmd(ext,playing?'pauseVideo':'playVideo');else if(k==='prev'){MPREV()}
+  const k=c.dataset.mp;window.__UP=Date.now();if(k==='toggle')cmd(ext,playing?'pauseVideo':'playVideo');else if(k==='prev'){MPREV()}
   else if(k==='next'){MNEXT()}
   else if(k==='close'){cmd(ext,'pauseVideo');playing=false;sy();if(!YTD.anchor()||!YTD.anchor().isConnected){YTD.stop();ext=null;mp.classList.remove('ext')}mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}},true);
  return{get vid(){return ext?vid:''},get playing(){return !!ext&&playing},pause(){if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext')}}}})();
