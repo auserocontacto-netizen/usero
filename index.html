@@ -401,7 +401,7 @@ html.playing nav .m img{animation-play-state:running}
 .amb{position:absolute!important;pointer-events:none;z-index:0;transform:scale(1.14);filter:blur(34px) saturate(1.7) brightness(1.1);opacity:.8;border-radius:12%}
 .circ .amb{border-radius:50%;transform:scale(1.05);filter:blur(30px) saturate(1.8);opacity:.75}
 html{scrollbar-gutter:stable}html.intro{background:#000}#intro{position:fixed;inset:-4px;z-index:98;/* FIX-MARGENES 4: 4px de sobra por cada lado, fuera de pantalla, para que con escalado de Windows (125/150%) no quede un hueco de medio píxel en el borde */background:rgba(0,0,0,.996);/* FIX-MARGENES 3: negro casi opaco (99,6%), no opaco del todo: así Chrome pinta ya la web que hay debajo y al abrirse no enseña teselas sin pintar (la cuña del borde) */pointer-events:none;overflow:hidden}
-/* FIX-INTRO: mientras dura la intro todo es negro y la interfaz no asoma hasta que el cuadrado empieza a abrirse (también dentro del visor de enlaces) */html.intro,html.intro body,html:has(#intro),html:has(#intro) body{background:#000!important}body:has(>#intro) :is(.cur,.lupc,#fae,.peek){visibility:hidden!important}#intro i{left:50%!important;top:50%!important}
+/* FIX-INTRO: mientras dura la intro todo es negro y la interfaz no asoma hasta que el cuadrado empieza a abrirse (también dentro del visor de enlaces) */html.intro,html:has(#intro){background:#000!important}/* FIX-TRANSICION: el negro forzado al body solo antes de abrir; al abrirse, la ventana ya enseña el gris real de la página y no hay salto de color al terminar */html:not(.iopen).intro body,html:not(.iopen):has(#intro) body{background:#000!important}body:has(>#intro) :is(.cur,.lupc,#fae,.peek){visibility:hidden!important}#intro i{left:50%!important;top:50%!important}
 #intro.go{background:transparent}
 #intro.wait{pointer-events:auto;cursor:none}#intro.wait i{transform:scale(1);background:#fff;box-shadow:0 0 0 300vmax rgba(0,0,0,.996);animation:sqP 1.6s steps(10) infinite}
 /* solo el cuadrado: se achata y se estira como si respirara, a saltos de píxel */
@@ -844,7 +844,7 @@ main{margin:0 0 52px}
 /* FIX-MARGENES 2: la barra lateral era justo lo que asomaba por el borde; mientras dura la intro está invisible y aparece suave al terminar */nav{transition:opacity .5s ease}body:has(>#intro) nav{opacity:0!important}
 </style>
 </head>
-<body>
+<body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) */try{if(localStorage.getItem('usero-modo')==='claro')document.body.classList.add('nb')}catch(e){}</script>
 <div id="intro" aria-hidden="true"><i></i></div>
 <div class="cur"></div>
 <canvas id="fae" aria-hidden="true"></canvas>
@@ -1113,7 +1113,7 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
    rock(g,edge(W,H,'left',W*.06,W*.03,17,0),'#0f0b09','rgba(255,110,40,.1)');rock(g,edge(W,H,'right',W*.07,W*.035,19,0),'#0f0b09','rgba(255,110,40,.12)')}
   {const g=CV[1].g;rock(g,edge(W,H,'top',-H*.02,H*.06,23,5),'#040303',null);rock(g,edge(W,H,'left',-W*.02,W*.05,29,0),'#040303','rgba(255,90,20,.18)');rock(g,edge(W,H,'right',-W*.03,W*.05,31,0),'#040303','rgba(255,90,20,.15)');rock(g,edge(W,H,'bottom',-H*.03,H*.05,37,4),'#030303','rgba(255,90,20,.2)')}}
  let SH=0;function size(){const r=host.getBoundingClientRect();W=r.width;H=innerHeight;SH=Math.max(H,(host.closest('.cavebg')||host).offsetHeight);const mob=W<800?1:0;paintCave();
-  if(BX){/* el desenfoque lleva el mismo margen de 60px que las rocas: al mover el ratón nunca se le ve el borde */BX.a.width=Math.max(8,Math.round((W+120)/4));BX.a.height=Math.max(8,Math.round((H+120)/4));BX.b.width=Math.max(4,Math.round((W+120)/14));BX.b.height=Math.max(4,Math.round((H+120)/14))}for(const L of LAY){L.M=NSD?Math.round(H*.6):0;L.cv.width=Math.round(W*L.res);L.cv.height=Math.round((H+2*L.M)*L.res);if(NSD){L.cv.style.top=-L.M+'px';L.cv.style.height=(H+2*L.M)+'px';L.cv.style.setProperty('--f',{far:.12,mid:.32,near:.9,front:.6}[L.n]||.3);L.cv.classList.add('sdr');L.ref=scrollY;L.cv.style.setProperty('--sr',Math.max(0,document.documentElement.scrollHeight-innerHeight))}const reps=Math.min(3,Math.max(1,(H+(SH-H)*L.f)/H));L.span=H;L.B=Array.from({length:L.cnt[mob]},()=>{const b=make(L,false);b.y=Math.random()*L.span;return b})}P=[]}
+  if(BX){/* el desenfoque lleva el mismo margen de 60px que las rocas: al mover el ratón nunca se le ve el borde */BX.a.width=Math.max(8,Math.round((W+120)/4));BX.a.height=Math.max(8,Math.round((H+120)/4));BX.b.width=Math.max(4,Math.round((W+120)/14));BX.b.height=Math.max(4,Math.round((H+120)/14))}for(const L of LAY){L.M=NSD?Math.round(H*.6):0;/* FIX-BICHOS 3: tope de píxeles de los lienzos grandes: en pantallas muy grandes se repintaban millones de píxeles por fotograma y todo iba a tirones */L.crisp=L.res===1;L.r=L.crisp?Math.min(1,Math.sqrt(2.9e6/(W*(H+2*L.M)))):L.res;L.cv.width=Math.round(W*L.r);L.cv.height=Math.round((H+2*L.M)*L.r);if(NSD){L.cv.style.top=-L.M+'px';L.cv.style.height=(H+2*L.M)+'px';L.cv.style.setProperty('--f',{far:.12,mid:.32,near:.9,front:.6}[L.n]||.3);L.cv.classList.add('sdr');L.ref=scrollY;L.cv.style.setProperty('--sr',Math.max(0,document.documentElement.scrollHeight-innerHeight))}const reps=Math.min(3,Math.max(1,(H+(SH-H)*L.f)/H));L.span=H;L.B=Array.from({length:L.cnt[mob]},()=>{const b=make(L,false);b.y=Math.random()*L.span;return b})}P=[]}
  function drawBug(g,b,t,L){const fl=Math.sin(t*({moth:14,beetle:30,butterfly:8,ladybug:28}[b.k]||24)+b.ph)*.5+.5,Lt=b.lit*(b.blink?(.3+.7*Math.max(0,Math.sin(t*b.blink+b.ph))):1),O=INV?(b.ti||(b.ti=b.tint.split(',').map(v=>255-v).join(','))):b.tint,WC=INV?'18,16,14':Wt;
   q.clearRect(0,0,S,S);q.save();q.translate(S/2,S/2);const sc=Math.min(1.3,b.z)/K*1.3;q.scale(sc,sc);q.rotate(Math.max(-.6,Math.min(.6,b.d*.15+Math.sin(t*b.fq+b.ph)*.18)));
   const R=b.k==='gnat'?8:b.k==='spore'?10:15+Lt*6,gr=q.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,`rgba(${O},${(.48*Lt).toFixed(3)})`);gr.addColorStop(1,`rgba(${O},0)`);q.fillStyle=gr;q.beginPath();q.arc(0,0,R,0,7);q.fill();
@@ -1150,8 +1150,8 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
   fr2=!fr2;
   /* al subir o bajar por la página los bichos se desplazan de verdad con ella, cada plano a su velocidad (los de delante más):
      así no parecen pegados a la pantalla. Un salto grande (cambio de página) no se cuenta */
-  for(const L of LAY){const g=L.g;const sh=L.acc||0;L.acc=0;if(NSD)L.ref=MUSFX_LS==null?scrollY:MUSFX_LS;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,L.cv.width,L.cv.height);g.setTransform(L.res,0,0,L.res,0,(L.M||0)*L.res);g.imageSmoothingEnabled=L.res<1;
-   const P=L.P||(L.P=[]);if(L.res===1)for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=.022;p.y+=p.vy;if(p.l<=0){P.splice(i,1);continue}g.fillStyle=`rgba(${p.c},${(p.l*p.a).toFixed(3)})`;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
+  for(const L of LAY){const g=L.g;const sh=L.acc||0;L.acc=0;if(NSD)L.ref=MUSFX_LS==null?scrollY:MUSFX_LS;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,L.cv.width,L.cv.height);g.setTransform(L.r,0,0,L.r,0,(L.M||0)*L.r);g.imageSmoothingEnabled=L.r<1;
+   const P=L.P||(L.P=[]);if(L.crisp)for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=.022;p.y+=p.vy;if(p.l<=0){P.splice(i,1);continue}g.fillStyle=`rgba(${p.c},${(p.l*p.a).toFixed(3)})`;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
    if(sh){for(const b of L.B)b.y-=sh;for(const p of P)p.y-=sh}
    {for(const b of L.B){const px=b.x,py=b.y;
     if(b.k==='dragonfly'){b.dart-=dt;const m=b.dart>0?2.6:.15;if(b.dart<-1.2-Math.random()*.5)b.dart=.35+Math.random()*.3;b.x+=b.d*b.sp*m*dt;b.y+=Math.sin(t*3+b.ph)*.6}
@@ -1159,7 +1159,7 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
     else{b.x+=b.d*b.sp*dt;b.y+=Math.sin(t*b.fq+b.ph)*b.amp*b.fq*dt+b.vy*dt}
     if(b.y<-60)b.y=L.span+50;if(b.y>L.span+60)b.y=-50;if(b.x<-120||b.x>W+120){const ny=Math.random()*L.span;Object.assign(b,make(L,true));b.y=ny;continue}
     const Lt=drawBug(g,b,t,L);
-    if(L.res===1&&!LITE&&Lt>.3&&Math.random()<(.2+Math.min(.5,Math.hypot(b.x-px,b.y-py)/14))*Lt)P.push({x:b.x+(Math.random()-.5)*6*b.z,y:b.y+(Math.random()-.5)*6*b.z,s:b.z>.8?(Math.random()<.5?2:3):2,l:1,c:Math.random()<.7?b.tint:Wt,vy:.2+Math.random()*.3,a:.55*Lt})}}}
+    if(L.crisp&&!LITE&&Lt>.3&&Math.random()<(.2+Math.min(.5,Math.hypot(b.x-px,b.y-py)/14))*Lt)P.push({x:b.x+(Math.random()-.5)*6*b.z,y:b.y+(Math.random()-.5)*6*b.z,s:b.z>.8?(Math.random()<.5?2:3):2,l:1,c:Math.random()<.7?b.tint:Wt,vy:.2+Math.random()*.3,a:.55*Lt})}}}
   /* destellos del agua que corren por el riachuelo */
   if(ST.length){const g=LAY[1].g,n=W<800?14:26;for(let i=0;i<n;i++){const u=((t*.045*(1+(i%5)*.12)+i/n)%1),f=u*(ST.length-1),j=Math.floor(f),a=ST[j],b=ST[j+1]||a,k=f-j,x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k+Math.sin(i*7.1)*a[2]*.5,al=.12+.3*Math.abs(Math.sin(t*3+i));g.fillStyle=`rgba(${i%3?'170,225,255':'255,255,255'},${al.toFixed(2)})`;g.fillRect(Math.round(x),Math.round(y),i%4?2:3,1.5)}}
   /* gotas que caen del techo */
@@ -1595,7 +1595,8 @@ function playO(o){RNDL=o.key;CURO=o;try{SCX.pause()}catch(_){}
  if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}
  YTD.play(o.id);VPEND(true);
  /* si el navegador no deja arrancarlo solo (pasa en algunos móviles), te lleva a su página para darle al play allí */
- setTimeout(()=>{if(YTD.id===o.id&&YTX.vid!==o.id){VPEND(false);if((location.hash||'#/')!==o.h)go(o.h)}},4500)}
+ /* FIX-SIN-SALTO: ya no te lleva solo a la página del vídeo si tarda en arrancar; solo se va allí al pulsar su portada. Si no arranca en un rato, el botón vuelve a mostrar «play» */
+ setTimeout(()=>{if(YTD.id===o.id&&YTX.vid!==o.id)VPEND(false)},12000)}
 /* mientras el vídeo arranca, los botones ya muestran pausa */
 function VPEND(on){document.documentElement.classList.toggle('playing',on);mp.classList.toggle('on',on);$('.mpp').setAttribute('aria-label',on?'Pausar':'Reproducir');PLBUI(on)}
 function MNEXT(){const n=rnow();if(n&&(!HIST.length||HIST[HIST.length-1].key!==n.key))HIST.push(n);const o=rpick();HIST.push(o);if(HIST.length>40)HIST.shift();playO(o)}
