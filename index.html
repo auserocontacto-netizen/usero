@@ -889,53 +889,16 @@ main{margin:0 0 52px}
 .pj .pb .pbr .bcb img{width:clamp(130px,14vw,210px)!important;height:clamp(130px,14vw,210px)!important}.pj .pb .pbr .bcb b{font-size:clamp(20px,2.4vw,34px)}
 .pj .pb .pbr .bcb{border:0!important;padding:0!important;gap:20px}.pj .pb .pbr .bcb:hover,.pj .pb .pbr .bcb:focus-visible{background:none;color:var(--o)}.pj .pb .pbr .bcb .cvw{flex:none;display:block;overflow:hidden;width:clamp(150px,17vw,260px);height:clamp(150px,17vw,260px);background:#111}.pj .pb .pbr .bcb .cvw img{width:100%!important;height:100%!important;object-fit:cover;transform:scale(1.34);display:block;transition:transform .3s}.pj .pb .pbr .bcb .cvw img[data-nz="1"]{transform:none!important}.pj .pb .pbr .bcb:hover .cvw img{transform:scale(1.42)}.pj .pb .pbb{gap:2.5vh 1.6vw!important}.pj .pb .pbr.alb{gap:6px}.pj .pb .trl button{padding:5px 4px 5px 10px}
 .pj .pb .pbr[data-bc]{align-self:start}.pj .pb .pbr[data-bc] .bcb{min-height:0;padding:14px 0!important}.pj .pb .pbr.on{grid-column:1/-1}.pj .pb .pbr.on iframe{width:100%;min-height:470px;border:0;display:block}.pj .pb .pbr.on h3{display:flex;gap:16px;align-items:baseline;margin:0 0 12px;font:700 clamp(20px,2.4vw,34px)/1.1 Tektur,sans-serif}
-/* PIP-VIDEO: al salir de la página de un vídeo que suena (o al alejarlo con el scroll), el vídeo sigue visible en una ventana flotante, en tiempo real */
-.ytw.dock{width:320px!important;height:180px!important;transform:translate(calc(100vw - 338px),calc(100vh - 198px))!important;opacity:1!important;pointer-events:auto!important;z-index:60;outline:2px solid var(--o);box-shadow:0 14px 34px rgba(0,0,0,.65);transition:opacity .25s}
-.ytw.dock .ifs{pointer-events:none}
-.ytw .pipx{display:none;position:absolute;top:0;right:0;z-index:6;width:30px;height:30px;border:0;background:var(--o);color:#0d0d0d;font:700 20px/1 Tektur,sans-serif;cursor:pointer}
+/* PIP-VIDEO v2: ventana flotante que se agarra y se mueve, se adapta a la forma del vídeo y se ve durante las transiciones */
+.ytw.dock{position:fixed;width:var(--dw,320px)!important;height:var(--dh,180px)!important;transform-origin:50% 50%!important;transform:translate(var(--px,calc(100vw - var(--dw,320px) - 18px)),var(--py,calc(100vh - var(--dh,180px) - 18px))) rotate(var(--rot,0deg)) scale(var(--sc,1))!important;opacity:0!important;pointer-events:none!important;transition:opacity .6s ease;z-index:60;outline:2px solid var(--o);box-shadow:0 14px 34px rgba(0,0,0,.65);will-change:transform;touch-action:none}
+.ytw.dock.show{opacity:1!important;pointer-events:auto!important}
+.ytw.dock .ifs{pointer-events:auto;cursor:grab}
+.ytw.dock.grab .ifs{cursor:grabbing}
+.ytw.dock.grab{box-shadow:0 28px 54px rgba(0,0,0,.75);--sc:1.05}
+.ytw .pipx{display:none;position:absolute;top:0;right:0;z-index:7;width:30px;height:30px;border:0;background:var(--o);color:#0d0d0d;font:700 20px/1 Tektur,sans-serif;cursor:pointer}
 .ytw.dock .pipx{display:block}
-html:has(#dd.on) .ytw.dock,html.tr .ytw.dock{opacity:.01!important;pointer-events:none!important}
-@media(max-width:700px){.ytw.dock{width:200px!important;height:113px!important;transform:translate(calc(100vw - 212px),calc(100vh - 220px))!important}}
-.mus .pbb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vh 3vw;width:100%}
-.mus .pbr h3{font:700 min(1.6vw,22px)/1.2 Tektur,sans-serif;margin:0 0 10px}
-.mus .pbr h3 small{font:11px var(--m);opacity:.6;margin-left:6px}
-.mus .pbr iframe{display:block;width:100%;height:120px;border:0;background:#0d0d0d}
-.mus .pbb{grid-template-columns:1fr}
-.mus .pbr h3{font-size:18px}
-.mus .pbb{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
-.mus .pbr .bcb{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:16px;width:100%;padding:18px 20px;border:2px solid currentColor;cursor:pointer;font-family:Tektur,sans-serif}
-.mus .pbr .bcb:hover,.mus .pbr .bcb:focus-visible{background:var(--o);color:#0d0d0d;border-color:var(--o)}
-.mus .pbr .bcb .pl{position:static;flex:none;width:44px;height:44px;display:block}
-.mus .pbr .bcb b{display:block;font:700 min(1.7vw,22px)/1.15 Tektur,sans-serif}
-.mus .pbr .bcb small{display:block;font:11px/1.4 var(--m);margin-top:5px;opacity:.75}
-.mus .pbr.on{grid-column:1/-1}
-.mus .pbr.on iframe{height:min(60vh,472px)}
-.mus .pbr .bcx{all:unset;cursor:pointer;margin-left:16px;font:12px var(--m);text-decoration:underline}
-.mus .pbr .bcx:hover{color:var(--o)}
-.mus .pbr.alb{display:flex;flex-direction:column;gap:8px}
-.mus .pbr .bcb img{flex:none;width:72px;height:72px;object-fit:cover;display:block}
-.mus .trl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.mus .trl li{margin:0}
-.mus .trl button{all:unset;box-sizing:border-box;display:block;width:100%;padding:7px 4px 7px 12px;font:13px/1.35 var(--m);cursor:pointer;border-left:2px solid transparent}
-.mus .trl button:hover{color:var(--o);border-left-color:var(--o)}
-.mus .trl button.on{color:var(--o);border-left-color:var(--o);font-weight:700}
-.mus .pbr .bcb img{width:clamp(130px,14vw,210px)!important;height:clamp(130px,14vw,210px)!important}
-.mus .pbr .bcb b{font-size:clamp(20px,2.4vw,34px)}
-.mus .pbr .bcb{border:0!important;padding:0!important;gap:20px}
-.mus .pbr .bcb:hover,.mus .pbr .bcb:focus-visible{background:none;color:var(--o)}
-.mus .pbr .bcb .cvw{flex:none;display:block;overflow:hidden;width:clamp(150px,17vw,260px);height:clamp(150px,17vw,260px);background:#111}
-.mus .pbr .bcb .cvw img{width:100%!important;height:100%!important;object-fit:cover;transform:scale(1.34);display:block;transition:transform .3s}
-.mus .pbr .bcb .cvw img[data-nz="1"]{transform:none!important}
-.mus .pbr .bcb:hover .cvw img{transform:scale(1.42)}
-.mus .pbb{gap:2.5vh 1.6vw!important}
-.mus .pbr.alb{gap:6px}
-.mus .trl button{padding:5px 4px 5px 10px}
-.mus .pbr[data-bc]{align-self:start}
-.mus .pbr[data-bc] .bcb{min-height:0;padding:14px 0!important}
-.mus .pbr.on{grid-column:1/-1}
-.mus .pbr.on iframe{width:100%;min-height:470px;border:0;display:block}
-.mus .pbr.on h3{display:flex;gap:16px;align-items:baseline;margin:0 0 12px;font:700 clamp(20px,2.4vw,34px)/1.1 Tektur,sans-serif}
-.mus .pbb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.5vh 1.6vw;width:100%;align-items:start;margin:4vh 0}
+#ytl:has(.ytw.dock){z-index:100000}
+html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;pointer-events:auto!important}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -1661,6 +1624,33 @@ document.addEventListener('click',e=>{const tk=e.target.closest('[data-pl]');if(
 /* RELEASES-MINI: pulsar un disco o una canción la reproduce en el minirreproductor (con cola del disco) */
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-alb],[data-trk]');if(!t)return;e.preventDefault();e.stopPropagation();
  const o=t.dataset.trk?ALBT.find(x=>x.id===t.dataset.trk):ALBT.find(x=>x.alb===t.dataset.alb);if(o){if(typeof NOYT!=='undefined'&&NOYT&&false)return;playO(o)}},true);
+/* PIP-VIDEO v3: la ventana flotante solo aparece (con fundido) al ir hacia atrás; al navegar hacia delante no sale */
+var PIPB=0;function PIPON(){return PIPB>0}
+(function(){const back=()=>{PIPB=Date.now()};
+ const rg=rewindGen;rewindGen=function(){back();return rg.apply(this,arguments)};
+ const rs=rewindSec;rewindSec=function(){back();return rs.apply(this,arguments)};
+ const g=go;go=function(){if(PIPB&&Date.now()-PIPB>8000)PIPB=0;if(PIPB&&!window.__rwBusy&&Date.now()-PIPB>8000)PIPB=0;return g.apply(this,arguments)};
+ try{if(window.navigation)navigation.addEventListener('navigate',e=>{if(e.navigationType==='traverse')back()});else addEventListener('popstate',back)}catch(_){addEventListener('popstate',back)}
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.nxt.back,[data-backsec]'))back()},true);
+ /* al ir hacia delante (menú, enlaces) se oculta; al volver atrás se muestra */
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]:not(.back),nav a');if(a&&!a.closest('.back'))PIPB=0},true)})();
+/* PIP-VIDEO v2: tamaño según la forma del vídeo; se agarra, se mueve con inercia y se agita como queriendo soltarse */
+function DKSZ(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1;let dw=ar>=1.5?320:ar>=1.05?280:ar>=.9?240:180;dw*=k;w.style.setProperty('--dw',dw+'px');w.style.setProperty('--dh',(dw/ar)+'px')}
+(function(){let D=null,X=null,Y=null,raf=0;
+ const el=()=>document.querySelector('.ytw.dock');
+ const dim=w=>[parseFloat(w.style.getPropertyValue('--dw'))||320,parseFloat(w.style.getPropertyValue('--dh'))||180];
+ const clamp=(w)=>{const[dw,dh]=dim(w);if(X===null)return;X=Math.max(6,Math.min(innerWidth-dw-6,X));Y=Math.max(6,Math.min(innerHeight-dh-6,Y))};
+ const apply=(w,rot)=>{if(X===null)return;w.style.setProperty('--px',X+'px');w.style.setProperty('--py',Y+'px');w.style.setProperty('--rot',rot+'deg')};
+ function loop(t){const w=el();if(!w||!D&&!D2){raf=0;return}
+  if(D){/* agarrado: se inclina según la velocidad y tiembla, como queriendo escapar */D.vx*=.85;D.vy*=.85;const rot=Math.max(-16,Math.min(16,D.vx*.45))+Math.sin(t*.045)*2.6;apply(w,rot)}
+  else if(D2){/* suelto: sigue con inercia, rebota en los bordes y se endereza */D2.x+=D2.vx;D2.y+=D2.vy;D2.vx*=.93;D2.vy*=.93;X=D2.x;Y=D2.y;const[dw,dh]=dim(w);if(X<6||X>innerWidth-dw-6){D2.vx*=-.6}if(Y<6||Y>innerHeight-dh-6){D2.vy*=-.6}clamp(w);D2.x=X;D2.y=Y;D2.r*=.88;apply(w,D2.r+Math.sin(t*.05)*D2.r*.2);if(Math.abs(D2.vx)+Math.abs(D2.vy)<.3&&Math.abs(D2.r)<.3){apply(w,0);D2=null}}
+  raf=requestAnimationFrame(loop)}
+ let D2=null;
+ document.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('.ytw.dock .ifs');if(!f||e.button>0)return;const w=f.closest('.ytw');e.preventDefault();const r=w.getBoundingClientRect();if(X===null){X=r.left;Y=r.top}const[dw,dh]=dim(w);D={ox:e.clientX-X,oy:e.clientY-Y,lx:e.clientX,ly:e.clientY,vx:0,vy:0,moved:0,id:e.pointerId};D2=null;w.classList.add('grab');try{f.setPointerCapture(e.pointerId)}catch(_){}if(!raf)raf=requestAnimationFrame(loop)},true);
+ document.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.id)return;const w=el();if(!w)return;D.moved+=Math.abs(e.clientX-D.lx)+Math.abs(e.clientY-D.ly);D.vx=e.clientX-D.lx;D.vy=e.clientY-D.ly;D.lx=e.clientX;D.ly=e.clientY;X=e.clientX-D.ox;Y=e.clientY-D.oy;clamp(w);apply(w,parseFloat(w.style.getPropertyValue('--rot'))||0)},true);
+ const up=e=>{if(!D||e.pointerId!==D.id)return;const w=el(),d=D;D=null;if(w){w.classList.remove('grab');if(d.moved<6){const t=document.querySelector('[data-mp=toggle]');if(t)t.click();apply(w,0)}else{D2={x:X,y:Y,vx:d.vx*1.4,vy:d.vy*1.4,r:Math.max(-16,Math.min(16,d.vx*.45))};if(!raf)raf=requestAnimationFrame(loop)}}};
+ document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
+ addEventListener('resize',()=>{const w=el();if(w){DKSZ(w);clamp(w);apply(w,0)}})})();
 /* cerrar la ventana flotante del vídeo */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ytw .pipx');if(!b)return;e.preventDefault();e.stopPropagation();const c=document.querySelector('[data-mp=close]');if(c)c.click();else{try{YTD.stop();VPEND(false)}catch(_){}}},true);
 /* canción que suena resaltada en naranja también al volver a la página */
@@ -1693,11 +1683,11 @@ const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.a
  const marks=a=>{if(a._mk&&a._mk[0].isConnected)return a._mk;a._mk=['tl','tr','bl'].map(k=>{const s=document.createElement('i');s.className='ytk '+k;s.setAttribute('aria-hidden','true');a.appendChild(s);return s});return a._mk};
  const findA=id=>document.querySelector(`#app .scr.yt[data-yt="${CSS.escape(id)}"]`);
  function place(){raf=requestAnimationFrame(place);if(!cur)return;let a=cur.a;if(!a||!a.isConnected){a=cur.a=findA(cur.id);if(a)a.classList.add('on')}
-  const w=cur.w;if(!a||(!a.offsetWidth&&!a.getClientRects().length)){if(!w.classList.contains('dock'))w.classList.add('dock');w.style.transform='';return}
-  const W=a.offsetWidth,H=a.offsetHeight;if(!W||!H){w.classList.add('dock');return}
+  const w=cur.w;if(!a||(!a.offsetWidth&&!a.getClientRects().length)){if(!w.classList.contains('dock'))w.classList.add('dock');w.classList.toggle('show',PIPON());w.style.transform='';w._m='';return}
+  const W=a.offsetWidth,H=a.offsetHeight;if(W&&H){const ar=W/H;if(ar>.5&&ar<3&&Math.abs((w._ar||0)-ar)>.01){w._ar=ar;DKSZ(w)}}if(!W||!H){w.classList.add('dock');w.classList.toggle('show',PIPON());return}
   const [p0,p1,p2]=marks(a).map(s=>s.getBoundingClientRect());
   /* fuera de pantalla o tapado por una transición: se queda sonando sin verse */
-  const vis=p0.top<innerHeight+H&&p2.top>-H&&a.closest('#app');w.classList.toggle('dock',!vis);if(!vis)return;
+  const vis=p0.top<innerHeight+H&&p2.top>-H&&a.closest('#app');w.classList.toggle('dock',!vis);w.classList.toggle('show',!vis&&PIPON());if(!vis)return;
   /* la capa va con la página (no fija a la pantalla): al hacer scroll se mueve a la vez que el marco, sin retraso */
   /* un píxel de más por cada lado (el borde transparente): el vídeo cubre el marco entero, sin rendijas */
   const o=L.getBoundingClientRect(),ax=(p1.left-p0.left)/W,ay=(p1.top-p0.top)/W,bx=(p2.left-p0.left)/H,by=(p2.top-p0.top)/H,m=`matrix(${ax},${ay},${bx},${by},${p0.left-o.left-ax-bx},${p0.top-o.top-ay-by})`;
@@ -1706,7 +1696,7 @@ const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.a
  function play(yv){if(typeof yv==='string')yv=findA(yv)||{dataset:{yt:yv},classList:{add(){}},isConnected:false};const id=yv.dataset.yt;if(cur&&cur.id===id){if(yv.isConnected){cur.a=yv;yv.classList.add('on')}return}stop();yv.classList.add('on');
   const w=document.createElement('div');w.className='ytw';w.dataset.yt=id;
   w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''}" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="ifs" title="Clic para usar el reproductor"></div><button type="button" class="pipx" aria-label="Cerrar vídeo">×</button>`;
-  L.appendChild(w);cur={id,w,a:yv.isConnected?yv:null};if(!raf)raf=requestAnimationFrame(place);place()}
+  L.appendChild(w);DKSZ(w);cur={id,w,a:yv.isConnected?yv:null};if(!raf)raf=requestAnimationFrame(place);place()}
  /* al volver a una página con ese vídeo, su marco queda marcado como en reproducción */
  new MutationObserver(()=>{if(cur&&(!cur.a||!cur.a.isConnected)){const a=findA(cur.id);if(a){cur.a=a;a.classList.add('on')}}}).observe(document.getElementById('app'),{childList:true});
  return{play,stop,get id(){return cur&&cur.id},anchor(){return cur&&cur.a}}})();
