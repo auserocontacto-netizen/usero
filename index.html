@@ -955,7 +955,7 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 .trl li.bct small{opacity:.6;font-size:.8em}.trl li.bct iframe.bcte{display:block;border:0;width:100%;max-width:560px;height:42px;margin:6px 0 4px;background:#0d0d0d}
 
 /* DEBAJO-DE-LA-IMAGEN: con un cartel/vídeo a tamaño completo, reproductores y muñecos quedan por debajo de la imagen (ella los tapa) */
-html:has(.zm) #mp{z-index:60!important}html:has(.zm) #ytl,html:has(.zm) #ytl:has(.ytw.dock),html:has(.zm) #ytl:has(.ytw.fly){z-index:60!important}html:has(.zm) .mate,html:has(.zm) .mate.walk{z-index:61!important}
+html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),html.zmo #ytl:has(.ytw.fly){z-index:60!important}html.zmo .mate,html.zmo .mate.walk{z-index:61!important}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -2392,12 +2392,13 @@ const MATES=(()=>{
  new MutationObserver(()=>{if(mp.hidden)tog(false)}).observe(mp,{attributes:true,attributeFilter:['hidden']})})();
 
 /* REPRODUCTORES-BAJO-IMAGEN: al ver un cartel/vídeo a tamaño completo, los reproductores (minirreproductor y ventana de vídeo) solo se desvanecen en la parte que la imagen les pasa por encima; si no se solapan se quedan como están */
-(()=>{const hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;let on=false;
- function frame(){const z=document.querySelector('.zm');if(!z){if(on){on=false;document.querySelectorAll('.zfade').forEach(e=>e.classList.remove('zfade'))}return requestAnimationFrame(frame)}
-  on=true;const m=z.querySelector('.zmi,img,video');if(m){const r=m.getBoundingClientRect();
+(()=>{const hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top,H=document.documentElement;let on=false,raf=0;
+ /* OPTIMIZADO: solo gasta un cálculo por fotograma mientras hay un cartel ampliado; el resto del tiempo duerme y se despierta al abrirse */
+ function frame(){const z=document.querySelector('.zm');if(!z){if(on){on=false;H.classList.remove('zmo');document.querySelectorAll('.zfade').forEach(e=>e.classList.remove('zfade'))}raf=0;return}
+  if(!on){on=true;H.classList.add('zmo')}const m=z.querySelector('.zmi,img,video');if(m){const r=m.getBoundingClientRect();
    document.querySelectorAll('#mp:not([hidden]),.ytw.dock.show').forEach(e=>{e.classList.toggle('zfade',hit(r,e.getBoundingClientRect()))})}
-  requestAnimationFrame(frame)}
- requestAnimationFrame(frame)})();
+  raf=requestAnimationFrame(frame)}
+ new MutationObserver(()=>{if(!raf&&document.querySelector('.zm'))raf=requestAnimationFrame(frame)}).observe(document.body,{childList:true})})();
 
 /* DO IT (Dantz Records) dentro del disco GAMMA: se escucha con el reproductor de Bandcamp, debajo de la canción; al abrirlo se pausa lo demás */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bct]');if(!b)return;e.preventDefault();e.stopPropagation();const li=b.closest('li'),f=li.querySelector('iframe');if(f){f.remove();li.classList.remove('on');return}
