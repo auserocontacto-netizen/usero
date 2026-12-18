@@ -945,9 +945,9 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 .mpvp[hidden]{display:none}
 .mpvp output{display:none}
 .mpvp input{-webkit-appearance:none;appearance:none;width:min(170px,40vw);height:6px;background:linear-gradient(90deg,var(--o) var(--p,45%),#2c2c2c var(--p,45%));outline:none;cursor:none;margin:0}
-.mpvp input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
-.mpvp input::-moz-range-thumb{width:14px;height:14px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
-@media(pointer:coarse){.mpvp input{height:10px}.mpvp input::-webkit-slider-thumb{width:26px;height:26px}.mpvb{width:44px;height:44px}}
+.mpvp input::-webkit-slider-thumb{-webkit-appearance:none;width:0;height:0;background:transparent;border:0;border-radius:0;cursor:none}
+.mpvp input::-moz-range-thumb{width:0;height:0;background:transparent;border:0;border-radius:0;cursor:none}
+@media(pointer:coarse){.mpvp input{height:10px}.mpvb{width:44px;height:44px}}
 
 .zfade{opacity:0!important;pointer-events:none!important;transition:opacity .4s ease!important}
 #mp{transition:opacity .4s ease}
@@ -967,7 +967,7 @@ html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),htm
 /* VOLUMEN-A-LA-DERECHA: en pantallas anchas la barra sale a la derecha del minirreproductor y más ancha; en móvil sigue arriba */
 @media(min-width:900px){.mpvp{right:auto;left:calc(100% + 16px);bottom:0;top:0;height:auto;width:62px;padding:12px 0;justify-content:center;box-shadow:5px 5px 0 var(--o)}
  .mpvp input{writing-mode:vertical-lr;direction:rtl;width:34px;height:100%;min-height:60px;background:linear-gradient(0deg,var(--o) var(--p,45%),#2c2c2c var(--p,45%))}
- .mpvp input::-webkit-slider-thumb{width:34px;height:14px}.mpvp input::-moz-range-thumb{width:32px;height:12px}}
+ }
 @media(max-width:899px){.mpvp input{width:min(230px,58vw)}}
 
 #mfx{position:fixed;inset:0;pointer-events:none;z-index:99998;overflow:hidden}html.zmo #mfx{display:none}
