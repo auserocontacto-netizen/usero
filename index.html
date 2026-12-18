@@ -2307,7 +2307,7 @@ const MATES=(()=>{
  SP.forEach(p=>{const im=new Image();im.src=p.u});
  const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],K=()=>innerWidth<700?.72:1;
  const act=new Set();let last=null,lastEdge='';
- const hosts=()=>{const o=[],w=document.querySelector('.ytw.dock.show');if(w&&!w.classList.contains('grab'))o.push({k:'pip',el:w,cont:document.body});const m=document.querySelector('.ytm .ytmb');if(m)o.push({k:'modal',el:m,cont:m.parentNode,before:m});return o};
+ const hosts=()=>{const o=[],w=document.querySelector('.ytw.dock.show');if(w&&!w.classList.contains('grab'))o.push({k:'pip',el:w,cont:document.body});const m=document.querySelector('.ytm .ytmb');if(m)o.push({k:'modal',el:m,cont:m.parentNode,before:m});const mp=document.getElementById('mp');if(mp&&!mp.hidden)o.push({k:'mp',el:mp,cont:document.body,z:299},{k:'mp',el:mp,cont:document.body,z:299});return o};
  function mk(sp,k,cont,before){const e=document.createElement('img');e.className='mate';e.src=sp.u;e.alt='';e.draggable=false;e.style.width=sp.w*k+'px';e.style.height=sp.h*k+'px';cont.insertBefore(e,before||null);return e}
  function peek(H){
   const r=H.el.getBoundingClientRect();if(r.width<60||r.height<40)return;
@@ -2318,7 +2318,7 @@ const MATES=(()=>{
   const len=horiz?r.width:r.height,span=Math.max(0,len-w*.9),off=w*.45+R(0,span);
   const P=horiz?[r.left+off,nm==='top'?r.top:r.bottom]:[nm==='left'?r.left:r.right,r.top+off];
   const T=(d,wob)=>{const c=[P[0]+e.n[0]*(d-h/2),P[1]+e.n[1]*(d-h/2)];return `translate(${(c[0]-w/2).toFixed(1)}px,${(c[1]-h/2).toFixed(1)}px) rotate(${e.a+(wob||0)}deg)`};
-  const el=mk(sp,k,H.cont,H.before);if(H.k==='modal'){const cr=H.cont.getBoundingClientRect();el.style.left=-cr.left+'px';el.style.top=-cr.top+'px'}
+  const el=mk(sp,k,H.cont,H.before);if(H.z)el.style.zIndex=H.z;if(H.k==='modal'){const cr=H.cont.getBoundingClientRect();el.style.left=-cr.left+'px';el.style.top=-cr.top+'px'}
   const hold=R(1500,2700),tot=500+hold+520,o1=500/tot,o2=(500+hold)/tot;
   const a=el.animate([{transform:T(-2),opacity:1},{transform:T(v+4),opacity:1,offset:o1*.8},{transform:T(v),opacity:1,offset:o1},{transform:T(v,3),opacity:1,offset:o1+(o2-o1)*.35},{transform:T(v,-3),opacity:1,offset:o1+(o2-o1)*.7},{transform:T(v),opacity:1,offset:o2},{transform:T(-2),opacity:1}],{duration:tot,easing:'ease-in-out',fill:'forwards'});
   const rec={el,a,H,r0:{x:r.left,y:r.top,w:r.width,h:r.height},done:false};act.add(rec);
@@ -2326,14 +2326,14 @@ const MATES=(()=>{
   if(!watch.on)watch.start()}
  function walk(){
   const mp=document.getElementById('mp');if(!mp||mp.hidden)return;const r=mp.getBoundingClientRect();if(r.width<120||r.top<0)return;
-  const sp=pick(SP.slice(1)),k=K()*.62,w=sp.w*k,h=sp.h*k,ltr=Math.random()<.5,y=r.bottom-h-8,dur=R(6500,9500),bob=3.2;
+  const sp=pick(SP.slice(1)),k=K()*.85,w=sp.w*k,h=sp.h*k,ltr=Math.random()<.5,y=r.bottom-h-8,dur=R(6500,9500),bob=3.2;
   const el=mk(sp,1,document.body);el.classList.add('walk');el.style.width=w+'px';el.style.height=h+'px';
   const x0=ltr?r.left+6:r.right-w-6,x1=ltr?r.right-w-6:r.left+6,fl=ltr?1:-1,F=[];
   for(let i=0;i<=12;i++){const t=i/12;F.push({transform:`translate(${(x0+(x1-x0)*t).toFixed(1)}px,${(y-(i%2?bob:0)).toFixed(1)}px) scaleX(${fl}) rotate(${(i%2?-3:3)}deg)`,opacity:t<.06?t/.06:t>.94?(1-t)/.06:1,offset:t})}
   const a=el.animate(F,{duration:dur,easing:'linear',fill:'forwards'});a.finished.then(()=>el.remove(),()=>{})}
  const fade=rec=>{if(rec.fading)return;rec.fading=true;try{rec.a.pause()}catch(_){}const f=rec.el.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out',fill:'forwards'});f.finished.then(()=>{rec.el.remove();act.delete(rec)},()=>{})};
  const watch={on:false,raf:0,start(){this.on=true;const f=()=>{for(const rec of act){if(rec.fading)continue;const H=rec.H;if(!H.el.isConnected||H.el.classList.contains('grab')||(H.k==='pip'&&!H.el.classList.contains('show'))){fade(rec);continue}const r=H.el.getBoundingClientRect(),o=rec.r0;if(Math.abs(r.left-o.x)+Math.abs(r.top-o.y)+Math.abs(r.width-o.w)>5)fade(rec)}if(act.size)this.raf=requestAnimationFrame(f);else this.on=false};this.raf=requestAnimationFrame(f)}};
- let n=0;(function loop(){setTimeout(()=>{try{if(!document.hidden){const hs=hosts();if(hs.length&&act.size<2){peek(pick(hs));n++}const mp=document.getElementById('mp');if((hs.length||(mp&&mp.classList.contains('ext')))&&mp&&!mp.hidden&&n%3===2&&!document.querySelector('.mate.walk'))walk()}}catch(e){}loop()},R(2200,4200))})();
+ let n=0;(function loop(){setTimeout(()=>{try{if(!document.hidden){const hs=hosts();if(hs.length&&act.size<3){peek(pick(hs));n++}const mp=document.getElementById('mp');if(mp&&!mp.hidden&&Math.random()<.4&&!document.querySelector('.mate.walk'))walk()}}catch(e){}loop()},R(2200,4200))})();
  return{peek,walk,act}})();
 </script>
 </body>
