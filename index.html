@@ -2320,7 +2320,7 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
    Si mueves la ventana, los que están asomados se quedan donde estaban y se desvanecen. Quitar este bloque lo desactiva. */
 const MATES=(()=>{
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return{};
- const SP=[{u:'img/mate-kid.webp?v=3',w:172,h:116},{u:'img/mate-print.webp?v=4',w:150,h:87},{u:'img/mate-pad.webp?v=3',w:118,h:107},{u:'img/mate-mouse.webp?v=3',w:100,h:91}];
+ const SP=[{u:'img/mate-kid.webp?v=3',w:172,h:116},{u:'img/mate-print.webp?v=4',w:150,h:81},{u:'img/mate-pad.webp?v=3',w:118,h:107},{u:'img/mate-mouse.webp?v=3',w:100,h:91}];
  const st=document.createElement('style');st.textContent='.mate{position:fixed;left:0;top:0;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform,opacity;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));z-index:99999;opacity:0}.ytm>.mate{position:absolute;z-index:auto}.mate.walk{z-index:350}';document.head.appendChild(st);
  SP.forEach(p=>{const im=new Image();im.src=p.u});
  const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],K=()=>innerWidth<700?.72:1;
