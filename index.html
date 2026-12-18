@@ -948,6 +948,9 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 .mpvp input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
 .mpvp input::-moz-range-thumb{width:14px;height:14px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
 @media(pointer:coarse){.mpvp input{height:10px}.mpvp input::-webkit-slider-thumb{width:26px;height:26px}.mpvb{width:44px;height:44px}}
+
+.zfade{opacity:0!important;pointer-events:none!important;transition:opacity .4s ease!important}
+#mp{transition:opacity .4s ease}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -2316,38 +2319,55 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
    Si mueves la ventana, los que están asomados se quedan donde estaban y se desvanecen. Quitar este bloque lo desactiva. */
 const MATES=(()=>{
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return{};
- const SP=[{u:'img/mate-kid.webp',w:118,h:81},{u:'img/mate-print.webp',w:108,h:49},{u:'img/mate-pad.webp',w:84,h:69},{u:'img/mate-mouse.webp',w:70,h:64}];
+ const SP=[{u:'img/mate-kid.webp',w:172,h:116},{u:'img/mate-print.webp',w:150,h:68},{u:'img/mate-pad.webp',w:118,h:97},{u:'img/mate-mouse.webp',w:100,h:91}];
  const st=document.createElement('style');st.textContent='.mate{position:fixed;left:0;top:0;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform,opacity;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));z-index:99999;opacity:0}.ytm>.mate{position:absolute;z-index:auto}.mate.walk{z-index:350}';document.head.appendChild(st);
  SP.forEach(p=>{const im=new Image();im.src=p.u});
  const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],K=()=>innerWidth<700?.72:1;
- const act=new Set();let last=null,lastEdge='';
+ const act=new Set();let last=null,lastEdge='',recent=[],lastAnim='',lastWalk='';
+ const nextSp=L=>{const f=L.filter(x=>!recent.includes(x.u));const sp=pick(f.length?f:L);recent.push(sp.u);if(recent.length>2)recent.shift();return sp};
  const hosts=()=>{const o=[],w=document.querySelector('.ytw.dock.show');if(w&&!w.classList.contains('grab'))o.push({k:'pip',el:w,cont:document.body});const m=document.querySelector('.ytm .ytmb');if(m)o.push({k:'modal',el:m,cont:m.parentNode,before:m});const mp=document.getElementById('mp');if(mp&&!mp.hidden)o.push({k:'mp',el:mp,cont:document.body,z:299},{k:'mp',el:mp,cont:document.body,z:299});return o};
  function mk(sp,k,cont,before){const e=document.createElement('img');e.className='mate';e.src=sp.u;e.alt='';e.draggable=false;e.style.width=sp.w*k+'px';e.style.height=sp.h*k+'px';cont.insertBefore(e,before||null);return e}
  function peek(H){
   const r=H.el.getBoundingClientRect();if(r.width<60||r.height<40)return;
-  let sp=pick(SP);for(let t=0;t<4&&sp===last;t++)sp=pick(SP);last=sp;const k=K(),w=sp.w*k,h=sp.h*k,v=h*R(.5,.78);
-  const E={top:{n:[0,-1],a:0,ok:r.top>v+6},bottom:{n:[0,1],a:180,ok:innerHeight-r.bottom>v+6},left:{n:[-1,0],a:-90,ok:r.left>v+6},right:{n:[1,0],a:90,ok:innerWidth-r.right>v+6}};
-  let names=Object.keys(E).filter(n=>E[n].ok&&n!==lastEdge);if(!names.length)names=Object.keys(E).filter(n=>E[n].ok);if(!names.length)return;
+  let sp=nextSp(SP);const k=K(),w=sp.w*k,h=sp.h*k,v=h*R(.5,.78);
+  const E={top:{n:[0,-1],a:0,ok:r.top>v+6},bottom:{n:[0,1],a:180,ok:innerHeight-r.bottom>v+6&&H.k!=='mp'}};
+  let names=Object.keys(E).filter(n=>E[n].ok);if(names.includes('top')&&Math.random()<.75)names=['top'];if(!names.length)return;
   const nm=pick(names);lastEdge=nm;const e=E[nm],horiz=nm==='top'||nm==='bottom';
   const len=horiz?r.width:r.height,span=Math.max(0,len-w*.9),off=w*.45+R(0,span);
   const P=horiz?[r.left+off,nm==='top'?r.top:r.bottom]:[nm==='left'?r.left:r.right,r.top+off];
-  const T=(d,wob)=>{const c=[P[0]+e.n[0]*(d-h/2),P[1]+e.n[1]*(d-h/2)];return `translate(${(c[0]-w/2).toFixed(1)}px,${(c[1]-h/2).toFixed(1)}px) rotate(${e.a+(wob||0)}deg)`};
+  const T=(d,wob,sx,sy)=>{const c=[P[0]+e.n[0]*(d-h/2),P[1]+e.n[1]*(d-h/2)];return `translate(${(c[0]-w/2).toFixed(1)}px,${(c[1]-h/2).toFixed(1)}px) rotate(${e.a+(wob||0)}deg) scale(${sx||1},${sy||1})`};
   const el=mk(sp,k,H.cont,H.before);if(H.z)el.style.zIndex=H.z;if(H.k==='modal'){const cr=H.cont.getBoundingClientRect();el.style.left=-cr.left+'px';el.style.top=-cr.top+'px'}
-  const hold=R(1500,2700),tot=500+hold+520,o1=500/tot,o2=(500+hold)/tot;
-  const a=el.animate([{transform:T(-2),opacity:1},{transform:T(v+4),opacity:1,offset:o1*.8},{transform:T(v),opacity:1,offset:o1},{transform:T(v,3),opacity:1,offset:o1+(o2-o1)*.35},{transform:T(v,-3),opacity:1,offset:o1+(o2-o1)*.7},{transform:T(v),opacity:1,offset:o2},{transform:T(-2),opacity:1}],{duration:tot,easing:'ease-in-out',fill:'forwards'});
+  /* varias coreografías para que no se repita siempre lo mismo: salto con rebote, mirar alrededor, bailar, o asomarse con sigilo */
+  const kinds=['boing','look','dance','sneak'].filter(x=>x!==lastAnim);const kind=pick(kinds);lastAnim=kind;
+  const F=[],add=(t,d,wob,sx,sy,o)=>F.push({transform:T(d,wob,sx,sy),opacity:o==null?1:o,offset:t});let tot;
+  if(kind==='boing'){tot=R(2300,3000);add(0,-2);add(.12,v*1.22,0,.9,1.16);add(.2,v*.9,0,1.08,.9);add(.27,v,0,1,1);add(.5,v,2,1.02,.98);add(.66,v,-2,.98,1.02);add(.8,v,0);add(.88,v*1.06,0,.94,1.1);add(1,-2)}
+  else if(kind==='look'){tot=R(3200,4200);add(0,-2);add(.16,v);add(.26,v,-9);add(.4,v,-9);add(.52,v,9);add(.66,v,9);add(.76,v,0);add(.82,v*.96,0,1.04,.94);add(1,-2)}
+  else if(kind==='dance'){tot=R(2800,3600);add(0,-2);add(.14,v);for(let i=0;i<6;i++){const t=.14+i*.1;add(t+.025,v+(i%2?0:6),i%2?-7:7,1,i%2?1:1.06);add(t+.075,v,i%2?-7:7)}add(.82,v);add(1,-2)}
+  else{tot=R(3400,4400);const v2=v*.5;add(0,-2);add(.1,v2);add(.3,v2,-2);add(.38,v2*.4,0,1,1,1);add(.46,v2*.4);add(.56,v2*1.15,3);add(.7,v*1.05,0,1,1.05);add(.78,v,-3);add(.86,v*1.05,0);add(1,-2)}
+  const a=el.animate(F,{duration:tot,easing:'ease-in-out',fill:'forwards'});
   const rec={el,a,H,r0:{x:r.left,y:r.top,w:r.width,h:r.height},done:false};act.add(rec);
   a.finished.then(()=>{rec.done=true;el.remove();act.delete(rec)},()=>{});
   if(!watch.on)watch.start()}
  function walk(){
   const mp=document.getElementById('mp');if(!mp||mp.hidden)return;const r=mp.getBoundingClientRect();if(r.width<120||r.top<0)return;
-  const sp=pick(SP.slice(1)),k=K()*.85,w=sp.w*k,h=sp.h*k,ltr=Math.random()<.5,y=r.bottom-h-8,dur=R(6500,9500),bob=3.2;
-  const el=mk(sp,1,document.body);el.classList.add('walk');el.style.width=w+'px';el.style.height=h+'px';
-  const x0=ltr?r.left+6:r.right-w-6,x1=ltr?r.right-w-6:r.left+6,fl=ltr?1:-1,F=[];
-  for(let i=0;i<=12;i++){const t=i/12;F.push({transform:`translate(${(x0+(x1-x0)*t).toFixed(1)}px,${(y-(i%2?bob:0)).toFixed(1)}px) scaleX(${fl}) rotate(${(i%2?-3:3)}deg)`,opacity:t<.06?t/.06:t>.94?(1-t)/.06:1,offset:t})}
+  const sp=nextSp(SP.slice(1)),k=K()*.62,w=sp.w*k,h=sp.h*k,ltr=Math.random()<.5,y=r.bottom-h-6;
+  const kinds=['walk','run','stroll','turn'].filter(x=>x!==lastWalk);const kind=pick(kinds);lastWalk=kind;
+  const dur=kind==='run'?R(3600,4800):kind==='turn'?R(8500,11000):R(7500,10500);
+  const el=mk(sp,1,document.body);el.classList.add('walk');el.style.width=w+'px';el.style.height=h+'px';el.style.transformOrigin='50% 100%';
+  const x0=ltr?r.left+8:r.right-w-8,x1=ltr?r.right-w-8:r.left+8,F=[],N=Math.round(dur/45),SD=kind==='run'?250:430,HOP=kind==='run'?15:9,SW=kind==='run'?9:7;
+  const ee=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,seg=(t,a,b)=>Math.min(1,Math.max(0,(t-a)/(b-a)));
+  /* p = posición (0..1), mv = cuánto está andando (0 parado). Cada paso: contoneo, salto y aplastamiento; parado respira y mira */
+  const P=t=>kind==='stroll'?.46*ee(seg(t,0,.45))+.54*ee(seg(t,.62,1)):kind==='turn'?.62*ee(seg(t,0,.5))*(1-0)+(t>.5?-.62*ee(seg(t,.58,1)):0):ee(t)*.65+t*.35;
+  let ph=0,pp=0,idle=0;
+  for(let i=0;i<=N;i++){const t=i/N,p=P(t),dp=p-pp;pp=p;const mv=Math.min(1,Math.abs(dp)*N*1.4);ph+=mv*(dur/N)/SD;idle+=(1-mv)*(dur/N)/1000;
+   const hop=mv*Math.abs(Math.sin(ph*Math.PI)),sw=mv*Math.sin(ph*Math.PI*1)*SW*(Math.sin(ph*Math.PI*2)>0?1:-1)*.0+mv*SW*Math.sin(ph*Math.PI),breath=(1-mv)*Math.sin(idle*5),look=(1-mv)*Math.sin(idle*2.2)*9;
+   const sq=1-.09*mv*Math.pow(1-Math.abs(Math.sin(ph*Math.PI)),3)+.04*hop/ (HOP/9)*.0+breath*.025;
+   const dir=kind==='turn'&&t>.54?-1:1,fl=(ltr?1:-1)*dir,lean=mv*(kind==='run'?5:0)*fl*(dir>0?1:1);
+   F.push({transform:`translate(${(x0+(x1-x0)*p).toFixed(1)}px,${(y-hop*HOP).toFixed(1)}px) scaleX(${fl}) rotate(${(sw+look+lean).toFixed(2)}deg) scale(${(2-sq).toFixed(3)},${sq.toFixed(3)})`,opacity:t<.04?t/.04:t>.96?(1-t)/.04:1,offset:t})}
   const a=el.animate(F,{duration:dur,easing:'linear',fill:'forwards'});a.finished.then(()=>el.remove(),()=>{})}
  const fade=rec=>{if(rec.fading)return;rec.fading=true;try{rec.a.pause()}catch(_){}const f=rec.el.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out',fill:'forwards'});f.finished.then(()=>{rec.el.remove();act.delete(rec)},()=>{})};
  const watch={on:false,raf:0,start(){this.on=true;const f=()=>{for(const rec of act){if(rec.fading)continue;const H=rec.H;if(!H.el.isConnected||H.el.classList.contains('grab')||(H.k==='pip'&&!H.el.classList.contains('show'))){fade(rec);continue}const r=H.el.getBoundingClientRect(),o=rec.r0;if(Math.abs(r.left-o.x)+Math.abs(r.top-o.y)+Math.abs(r.width-o.w)>5)fade(rec)}if(act.size)this.raf=requestAnimationFrame(f);else this.on=false};this.raf=requestAnimationFrame(f)}};
- let n=0;(function loop(){setTimeout(()=>{try{if(!document.hidden){const hs=hosts();if(hs.length&&act.size<3){peek(pick(hs));n++}const mp=document.getElementById('mp');if(mp&&!mp.hidden&&Math.random()<.4&&!document.querySelector('.mate.walk'))walk()}}catch(e){}loop()},R(2200,4200))})();
+ let n=0;(function loop(){setTimeout(()=>{try{if(!document.hidden){const hs=hosts();if(hs.length&&act.size<3){peek(pick(hs));n++}const mp=document.getElementById('mp');if(mp&&!mp.hidden&&Math.random()<.35&&!document.querySelector('.mate.walk'))walk()}}catch(e){}loop()},R(5200,9500))})();
  return{peek,walk,act}})();
 
 /* VOLUMEN: botón de altavoz en el minireproductor; al pulsarlo sale una barra. Sirve para el audio de la web, YouTube y SoundCloud, y se recuerda */
@@ -2362,6 +2382,14 @@ const MATES=(()=>{
  document.addEventListener('pointerdown',e=>{if(!p.hidden&&!e.target.closest('#mpvp,#mpvb'))tog(false)},true);
  mp.addEventListener('mouseleave',()=>{});
  new MutationObserver(()=>{if(mp.hidden)tog(false)}).observe(mp,{attributes:true,attributeFilter:['hidden']})})();
+
+/* REPRODUCTORES-BAJO-IMAGEN: al ver un cartel/vídeo a tamaño completo, los reproductores (minirreproductor y ventana de vídeo) solo se desvanecen en la parte que la imagen les pasa por encima; si no se solapan se quedan como están */
+(()=>{const hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top;let on=false;
+ function frame(){const z=document.querySelector('.zm');if(!z){if(on){on=false;document.querySelectorAll('.zfade').forEach(e=>e.classList.remove('zfade'))}return requestAnimationFrame(frame)}
+  on=true;const m=z.querySelector('.zmi,img,video');if(m){const r=m.getBoundingClientRect();
+   document.querySelectorAll('#mp:not([hidden]),.ytw.dock.show').forEach(e=>{e.classList.toggle('zfade',hit(r,e.getBoundingClientRect()))})}
+  requestAnimationFrame(frame)}
+ requestAnimationFrame(frame)})();
 </script>
 </body>
 </html>
