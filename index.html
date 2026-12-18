@@ -899,6 +899,8 @@ main{margin:0 0 52px}
 .ytw.dock .pipx{display:block}
 #ytl:has(.ytw.dock){z-index:100000}
 html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;pointer-events:auto!important}
+/* MP-SIEMPRE-VISIBLE: el minirreproductor queda por encima de todas las transiciones (rebobinado, fundidos, lupa, etc.) */
+.mp{z-index:300!important}.cur{z-index:400!important}.eye{z-index:401!important}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
