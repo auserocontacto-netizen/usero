@@ -1727,7 +1727,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
 var PIPB=0,PIPAUTO='',PIPFLAG=false;/* la ventana flotante aparece siempre que estés en una página distinta a la del vídeo que suena */
 function PIPON(c){if(!c)return false;if(c._own===undefined){let q=null;try{q=rpool().find(x=>x.key===c.id)}catch(_){}c._own=(q&&q.h&&!q.alb)||'';/* los vídeos de los discos no tienen marco en la página del disco: allí también se ve la ventana flotante *//* las canciones de los releases suelen ser solo la portada: ya se ve en el minirreproductor, no hace falta la ventana (salvo videoclips reales) */c._sq=!!(q&&q.alb==='alm01');c._cov=!!(q&&q.alb&&!c._sq&&!['wAr3xpmVfAY','52eC7DzZxYE','nfGQ7ag5EAo','NBTsYDNX6I0','s1-ryu7itAM'].includes(c.id))}if(c._cov)return false;const h=location.hash||'#/';return !c._own||h!==c._own}
 (function(){const back=()=>{PIPB=Date.now()};
- const po_=playO;playO=function(o){if(!PIPFLAG)RND_K='';return po_.apply(this,arguments)};
+ const po_=playO;playO=function(o){if(!PIPFLAG){RND_K='';RNDS.clear()}return po_.apply(this,arguments)};
   const mn=MNEXT;MNEXT=function(){PIPFLAG=true;try{return mn.apply(this,arguments)}finally{PIPFLAG=false}};
  const mpv=MPREV;MPREV=function(){PIPFLAG=true;try{return mpv.apply(this,arguments)}finally{PIPFLAG=false}};
  const rg=rewindGen;rewindGen=function(){back();return rg.apply(this,arguments)};
@@ -1838,8 +1838,8 @@ function playO(o){RNDL=o.key;CURO=o;if(o.k==='v')PIPAUTO=PIPFLAG?o.id:'';try{con
  setTimeout(()=>{if(YTD.id===o.id&&YTX.vid!==o.id)VPEND(false)},12000)}
 /* mientras el vídeo arranca, los botones ya muestran pausa */
 function VPEND(on){document.documentElement.classList.toggle('playing',on);mp.classList.toggle('on',on);$('.mpp').setAttribute('aria-label',on?'Pausar':'Reproducir');PLBUI(on)}
-let RND_K='';function MNEXT(){const n=rnow();if(n&&n.q&&n.key!==RND_K){const i=n.q.indexOf(n);if(i>=0&&i<n.q.length-1){HIST.push(n);playO(n.q[i+1]);return}}if(n&&(!HIST.length||HIST[HIST.length-1].key!==n.key))HIST.push(n);const o=rpick();RND_K=o.key;HIST.push(o);if(HIST.length>40)HIST.shift();playO(o)}
-function MPREV(){const n=rnow();if(n&&n.q&&n.key!==RND_K){const i=n.q.indexOf(n);if(i>0){playO(n.q[i-1]);return}}if(n&&(!HIST.length||HIST[HIST.length-1].key!==n.key))HIST.push(n);
+let RND_K='';const RNDS=new Set();function MNEXT(){const n=rnow();if(n&&n.q&&!RNDS.has(n.key)){const i=n.q.indexOf(n);if(i>=0&&i<n.q.length-1){HIST.push(n);playO(n.q[i+1]);return}}if(n&&(!HIST.length||HIST[HIST.length-1].key!==n.key))HIST.push(n);if(n)RNDS.add(n.key);const o=rpick();RND_K=o.key;RNDS.add(o.key);HIST.push(o);if(HIST.length>40)HIST.shift();playO(o)}
+function MPREV(){const n=rnow();if(n&&n.q&&!RNDS.has(n.key)){const i=n.q.indexOf(n);if(i>0){playO(n.q[i-1]);return}}if(n&&(!HIST.length||HIST[HIST.length-1].key!==n.key))HIST.push(n);
  if(HIST.length>1){HIST.pop();playO(HIST[HIST.length-1])}else if(HIST.length)playO(HIST[0]);else{load(ti-1);playT()}}
 /* si ya hay algo en el minirreproductor, el botón pausa o reanuda eso mismo; solo elige al azar cuando no hay nada */
 function RND(){if(YTD.id&&!YTX.vid){YTD.stop();VPEND(false);return}if(!mp.hidden&&(document.documentElement.classList.contains('playing')||(au.src&&!aerr)||YTD.id||SCX.on)){$('.mpp').click();return}MNEXT()}
