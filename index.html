@@ -931,6 +931,11 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 .pj .pb .pbt p:not(:first-of-type),.pj .pb .pbt ul,.pj .pb ul.lu,.pj .pb .pbt .cap,.pj .pb figcaption,.pj .pstage figure>figcaption.long{display:none!important}
 .pj .pb .pbt p,.pj .vinfo>p.rv:not(.meta):not(.date):not(.vtc):not(.ytx),.pj .pb .cols p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 .pj .pb .cols p:not(:first-of-type){display:none!important}
+
+/* MOVIL-PLAY: ventana visible y tocable mientras el vídeo no ha arrancado */
+.ytw.dock.stuck{opacity:1!important;pointer-events:auto!important}
+.ytw.stuck .ifs{display:none!important}
+.ytw.stuck::after{content:'Toca el ▶ del vídeo para que suene';position:absolute;left:0;right:0;bottom:0;background:var(--o);color:#0d0d0d;font:700 11px/1.3 Tektur,sans-serif;padding:5px 6px;text-align:center;pointer-events:none;z-index:6}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -1765,6 +1770,8 @@ function playO(o){RNDL=o.key;CURO=o;if(o.k==='v')PIPAUTO=PIPFLAG?o.id:'';try{con
  YTD.play(o.id);VPEND(true);
  /* si el navegador no deja arrancarlo solo (pasa en algunos móviles), te lleva a su página para darle al play allí */
  /* FIX-SIN-SALTO: ya no te lleva solo a la página del vídeo si tarda en arrancar; solo se va allí al pulsar su portada. Si no arranca en un rato, el botón vuelve a mostrar «play» */
+ /* MOVIL-PLAY: en el móvil el navegador a veces no deja arrancar el vídeo solo (y la ventana de las canciones sueltas es invisible): si a los 3,5 s no ha arrancado, la ventana se muestra con un aviso y sin la capa que tapa, para tocar el play de YouTube directamente */
+ if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>{try{if(YTD.id===o.id&&YTX.vid!==o.id){const w=document.querySelector('.ytw[data-yt="'+o.id+'"]');if(w){w.classList.add('stuck');if(w.classList.contains('dock')&&window.DKINIT)DKINIT(w)}}}catch(_){}},3500);
  setTimeout(()=>{if(YTD.id===o.id&&YTX.vid!==o.id)VPEND(false)},12000)}
 /* mientras el vídeo arranca, los botones ya muestran pausa */
 function VPEND(on){document.documentElement.classList.toggle('playing',on);mp.classList.toggle('on',on);$('.mpp').setAttribute('aria-label',on?'Pausar':'Reproducir');PLBUI(on)}
@@ -1844,7 +1851,7 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
   if(!d.info)return;const inf=d.info;if(inf.playerState!=null)REAL=inf.playerState===1;
   if(inf.duration)dur=inf.duration;
   if(f===ext&&(inf.playerState===-1||inf.playerState===5||inf.playerState===3)&&playing){clearTimeout(WD);WD=setTimeout(()=>{if(ext===f&&playing&&!REAL){playing=false;sy()}},7000)}
-  if(inf.playerState===1){clearTimeout(WD);if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}}
+  if(inf.playerState===1){clearTimeout(WD);document.querySelectorAll('.ytw.stuck').forEach(x=>x.classList.remove('stuck'));if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}}
   else if((inf.playerState===2||inf.playerState===0)&&f===ext){/* FIX-VIDEO-SIGUE: si el vídeo se pausa solo justo al cambiar de sección (sin que lo hayas pausado tú), se reanuda */if(inf.playerState===2&&Date.now()<(window.__YR||0)&&Date.now()-(window.__UP||0)>3000){cmd(f,'playVideo');return}playing=false;sy()}
   if(f===ext&&inf.currentTime!=null&&dur)$('#mpf').style.width=(inf.currentTime/dur*100)+'%'});
  au.addEventListener('play',()=>{if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext');load(ti)}});
