@@ -869,6 +869,44 @@ main{margin:0 0 52px}
 @media(max-width:800px){.ab .ylw{width:116%;margin:0 0 0 -8%}.ab .abt{margin-left:0}}
 .pj figure.zq{box-shadow:none!important}.pj figure.zq figcaption{opacity:0}
 /* FIX-MARGENES 2: la barra lateral era justo lo que asomaba por el borde; mientras dura la intro está invisible y aparece suave al terminar */nav{transition:opacity .5s ease}body:has(>#intro) nav{opacity:0!important}
+
+/* YO-EXPERIMENTAL: vuelta de 180º. Tonos sólidos (naranja, crema, negro), sin fondo de cueva, y todos los efectos al revés:
+   las cosas entran desde arriba, la flor gira al otro lado, el bloque de contacto se inclina al otro lado, el texto va a la derecha,
+   el título de cada fila pasa a la derecha y el resalte al pasar el cursor es negro sobre naranja */
+.ab.yo{background:var(--o);color:#121212;padding:8vh 0 0;overflow:hidden}
+.ab.yo>*:not(.fl2){position:relative;z-index:1}
+.ab.yo h1,.ab.yo h1 *{color:#121212}
+.ab.yo h1{text-align:right;padding:0 4vw}
+.ab.yo .fl2{position:absolute;left:50%;right:auto;top:auto;bottom:-14vw;width:min(165vw,2100px);margin-left:calc(min(165vw,2100px)/-2);opacity:1;filter:brightness(0) invert(.93) sepia(.12);animation:spinr 70s linear infinite;z-index:0}
+@keyframes spinr{to{transform:rotate(-360deg)}}
+.ab.yo .rv{transform:translateY(-60px) rotate(var(--r,0deg))}
+.ab.yo .rv.in{transform:rotate(var(--r,0deg))}
+.ab.yo .ylw{margin:-3vw 0 0 0;padding-bottom:4vw;width:100%}
+.ab.yo .ylw .lt{width:min(104%,1500px);margin-left:-3vw}
+.ab.yo .lt i{animation-name:linr;animation-delay:calc((47 - var(--i))*22ms + .15s)}
+@keyframes linr{from{translate:0 -45%;opacity:0}to{translate:0 0;opacity:1}}
+.ab.yo .ylw .tcap{right:auto;left:4vw;color:#121212}
+.ab.yo .abg,.ab.yo .abt{display:block}
+.ab.yo .abt{max-width:none;margin:0;background:#efe9dc;padding:10vh 4vw 11vh 38vw;position:relative}
+.ab.yo .abt::before{content:'USERO\A Sevilla\A manchego\A andaluz';white-space:pre;position:absolute;left:4vw;top:10vh;bottom:11vh;width:26vw;background:#121212;color:var(--o);font:900 min(4.2vw,64px)/1 Tektur,sans-serif;padding:2vw;box-sizing:border-box;display:flex;align-items:flex-end;text-transform:uppercase}
+.ab.yo .abt p{color:#121212;max-width:none;margin:3.2vh 0 0;text-align:left}
+.ab.yo .abt p:first-of-type{color:#121212;margin-top:0}
+.ab.yo .abt p:first-of-type::first-letter{color:var(--o)}
+.ab.yo ul{margin:0;padding:9vh 4vw 12vh;font-size:min(6.4vw,92px)}
+.ab.yo li{border-top:4px solid #121212;color:#121212;flex-direction:row-reverse;padding:8px 0 8px 2vw!important}
+.ab.yo li a{flex-direction:row-reverse;text-align:right;padding-right:0;padding-left:2vw}
+.ab.yo li i{color:#121212;text-align:left;max-width:260px;font-size:14px}
+.ab.yo li:hover,.nb .ab.yo li:hover{background:#121212;color:var(--o);padding-left:2vw;padding-right:3vw!important}
+.ab.yo li:hover i,.ab.yo li:hover *{color:var(--o)!important}
+.ab.yo .mbx{margin:4vh 4vw 0;background:#121212;background-image:none;color:var(--o);transform:rotate(2deg) scale(1.03)}
+.ab.yo .mbl{border-bottom-color:var(--o)}.ab.yo .mbr{border-top-color:var(--o)}
+.ab.yo .mbx .mail,.ab.yo .mbx .tel{color:var(--o)}
+.ab.yo .mbx .mail:hover,.ab.yo .mbx .tel:hover,.ab.yo .mbx a:hover .mf{color:#efe9dc}
+.ab.yo~.nxt.back,.nb .ab.yo~.nxt.back{background:#efe9dc;color:#121212;margin-top:-6vh;position:relative;z-index:0;text-align:right}
+.ab.yo~.nxt.back small,.nb .ab.yo~.nxt.back small{color:#121212;opacity:.7}
+.ab.yo~.nxt.back:hover{background:#121212;color:var(--o)}
+@media(max-width:1100px){.ab.yo .abt{padding:8vh 5vw}.ab.yo .abt::before{display:none}}
+@media(max-width:800px){.ab.yo ul{font-size:9vw}.ab.yo li i{display:none}.ab.yo .mbx{margin:4vh 2vw 0}}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) */try{if(localStorage.getItem('usero-modo')==='claro')document.body.classList.add('nb')}catch(e){}</script>
@@ -1283,7 +1321,7 @@ function proyecto(id){
  if(h.includes('<!--NB-->'))return h.replace('<!--NB-->',nb);const k=`<p class="rv">${p.d}</p>`,ix=h.indexOf(k);return ix<0?h+nb:h.slice(0,ix+k.length)+nb+h.slice(ix+k.length);
 }
 function sobre(){
- return`<section class="ab"><img class="fl2" src="img/logo.webp" alt=""><h1 class="rv">Yo</h1><div class="ylw"><div class="lt" role="img" aria-label="Lettering USERO relleno con fotos de Ángel Usero"><div class="L g">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="L w">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></div><span class="tcap">Ángel Usero, manchego - andaluz</span></div>
+ return`<section class="ab yo"><img class="fl2" src="img/logo.webp" alt=""><h1 class="rv">Yo</h1><div class="ylw"><div class="lt" role="img" aria-label="Lettering USERO relleno con fotos de Ángel Usero"><div class="L g">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="L w">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></div><span class="tcap">Ángel Usero, manchego - andaluz</span></div>
  <div class="abg"><div class="abt"> <p class="rv">Soy Ángel Usero, diseñador gráfico y músico. Nací en Villanueva del Arzobispo (Jaén) y vivo en Sevilla, donde trabajo bajo el nombre de USERO.</p>
  <p class="rv">Con 15 años entré en El Alminar, sello y colectivo musical independiente andaluz que ha sido clave en mi desarrollo artístico, y con 16 empecé a pinchar en salas y espacios de toda Andalucía. Ese recorrido me ha permitido conocer de cerca distintas escenas musicales y culturales.</p>
  <p class="rv">Con el tiempo, mi actividad se ha extendido a la producción musical, la organización de eventos y la creación de proyectos culturales como Chispa!. En paralelo trabajo como diseñador gráfico, sobre todo en cartelería, tipografía, imagen y diseño editorial.</p>
@@ -1302,7 +1340,7 @@ function render(){
  document.querySelectorAll('nav a[data-k]').forEach(n=>n.classList.toggle('on',n.dataset.k===key));
  window.scrollTo(0,0);app.querySelectorAll('img').forEach(im=>{im.decoding='async'});bind();splitIx();splitMbx();
  {/* al final de cada sección: volver */if(r&&r!=='p'&&SEC[r]){const sub=r==='musica'&&a;app.insertAdjacentHTML('beforeend',sub?`<a class="nxt back" data-go href="#/musica"><small>fin de ${a==='releases'?'Releases':'DJ sets'}</small>Volver a Música ←</a>`:`<a class="nxt back" href="#/" data-backsec="${r}"><small>fin de ${SEC[r].t}</small>Volver al índice ←</a>`)}}
- {/* fondo de cueva en todas las secciones (no en la portada) */const sec=r?app.firstElementChild:null;if(sec){sec.classList.add('cavebg');if(!sec.querySelector(':scope>.mbg'))sec.insertAdjacentHTML('afterbegin',MBG());
+ {/* fondo de cueva en todas las secciones (no en la portada ni en Yo: allí van tonos sólidos) */const sec=r&&r!=='yo'?app.firstElementChild:null;if(sec){sec.classList.add('cavebg');if(!sec.querySelector(':scope>.mbg'))sec.insertAdjacentHTML('afterbegin',MBG());
   /* el bloque blanco final entra dentro del fondo: la cueva sigue viva detrás mientras sube, sin quedarse pegada a la página */
   {for(const n of [...app.children])if(n!==sec&&n.classList.contains('nxt')){const R=sec.getBoundingClientRect(),q=n.getBoundingClientRect(),H0=document.documentElement.scrollHeight,cs=getComputedStyle(sec);
     n.style.marginLeft=(q.left-R.left-parseFloat(cs.borderLeftWidth)-parseFloat(cs.paddingLeft))+'px';n.style.marginRight=(R.right-q.right-parseFloat(cs.borderRightWidth)-parseFloat(cs.paddingRight))+'px';sec.appendChild(n);
