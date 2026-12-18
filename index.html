@@ -926,6 +926,11 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 .pj .meta.rv:has(>a[data-go]){display:none}
 .pj.pro>h1.ti{display:none}
 .pj.pro .pstage{margin-top:7vh}
+
+/* TEXTO-MINIMO: en toda la web solo lo esencial: primer párrafo (3 líneas), sin listas ni pies de foto largos */
+.pj .pb .pbt p:not(:first-of-type),.pj .pb .pbt ul,.pj .pb ul.lu,.pj .pb .pbt .cap,.pj .pb figcaption,.pj .pstage figure>figcaption.long{display:none!important}
+.pj .pb .pbt p,.pj .vinfo>p.rv:not(.meta):not(.date):not(.vtc):not(.ytx),.pj .pb .cols p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.pj .pb .cols p:not(:first-of-type){display:none!important}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -1653,7 +1658,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  const o=t.dataset.trk?ALBT.find(x=>x.id===t.dataset.trk):ALBT.find(x=>x.alb===t.dataset.alb);if(o){if(typeof NOYT!=='undefined'&&NOYT&&false)return;playO(o)}},true);
 /* PIP-VIDEO v3: la ventana flotante solo aparece (con fundido) al ir hacia atrás; al navegar hacia delante no sale */
 var PIPB=0,PIPAUTO='',PIPFLAG=false;/* la ventana flotante aparece siempre que estés en una página distinta a la del vídeo que suena */
-function PIPON(c){if(!c)return false;if(c._own===undefined){let q=null;try{q=rpool().find(x=>x.key===c.id)}catch(_){}c._own=(q&&q.h)||'';/* las canciones de los releases suelen ser solo la portada: ya se ve en el minirreproductor, no hace falta la ventana (salvo videoclips reales) */c._sq=!!(q&&q.alb==='alm01');c._cov=!!(q&&q.alb&&!c._sq&&!['wAr3xpmVfAY','52eC7DzZxYE','nfGQ7ag5EAo','NBTsYDNX6I0'].includes(c.id))}if(c._cov)return false;const h=location.hash||'#/';return !c._own||h!==c._own}
+function PIPON(c){if(!c)return false;if(c._own===undefined){let q=null;try{q=rpool().find(x=>x.key===c.id)}catch(_){}c._own=(q&&q.h&&!q.alb)||'';/* los vídeos de los discos no tienen marco en la página del disco: allí también se ve la ventana flotante *//* las canciones de los releases suelen ser solo la portada: ya se ve en el minirreproductor, no hace falta la ventana (salvo videoclips reales) */c._sq=!!(q&&q.alb==='alm01');c._cov=!!(q&&q.alb&&!c._sq&&!['wAr3xpmVfAY','52eC7DzZxYE','nfGQ7ag5EAo','NBTsYDNX6I0'].includes(c.id))}if(c._cov)return false;const h=location.hash||'#/';return !c._own||h!==c._own}
 (function(){const back=()=>{PIPB=Date.now()};
  const mn=MNEXT;MNEXT=function(){PIPFLAG=true;try{return mn.apply(this,arguments)}finally{PIPFLAG=false}};
  const mpv=MPREV;MPREV=function(){PIPFLAG=true;try{return mpv.apply(this,arguments)}finally{PIPFLAG=false}};
@@ -1717,7 +1722,7 @@ new MutationObserver(()=>HLTRK()).observe(document.getElementById('app'),{childL
 const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.appendChild(L);let cur=null,raf=0;
  const marks=a=>{if(a._mk&&a._mk[0].isConnected)return a._mk;a._mk=['tl','tr','bl'].map(k=>{const s=document.createElement('i');s.className='ytk '+k;s.setAttribute('aria-hidden','true');a.appendChild(s);return s});return a._mk};
  const findA=id=>document.querySelector(`#app .scr.yt[data-yt="${CSS.escape(id)}"]`);
- const SHOWN=w=>{const on=PIPON(cur),n=performance.now();if(on)w._hold=0;else if(w.classList.contains('show')&&!w._hold&&!w._fly)w._hold=n+3000;return on||!!(w._hold&&n<w._hold)};
+ const SHOWN=w=>{const on=PIPON(cur),n=performance.now();if(on)w._hold=0;else if(w.classList.contains('show')&&!w._hold&&!w._fly)w._hold=n+1800;return on||!!(w._hold&&n<w._hold)};
  function place(){raf=requestAnimationFrame(place);if(!cur)return;if(cur._sq&&!cur.w._ar){const w=cur.w;w._ar=1;DKSZ(w)}let a=cur.a;if(!a||!a.isConnected){a=cur.a=findA(cur.id);if(a)a.classList.add('on')}
   const w=cur.w;if(!a||(!a.offsetWidth&&!a.getClientRects().length)){if(!w.classList.contains('dock'))w.classList.add('dock');w.classList.toggle('show',SHOWN(w));if(window.DKINIT)DKINIT(w);w.style.transform='';w._m='';return}
   const W=a.offsetWidth,H=a.offsetHeight;if(W&&H){const ar=W/H;if(ar>.5&&ar<3&&Math.abs((w._ar||0)-ar)>.01){w._ar=ar;DKSZ(w)}}if(!W||!H){w.classList.add('dock');w.classList.toggle('show',SHOWN(w));if(window.DKINIT)DKINIT(w);return}
@@ -2285,6 +2290,44 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
 
 /* nombre del colectivo: siempre «laespadayelclavel», también en los títulos que llegan de YouTube */
 (()=>{const re=/la\s+espada\s+y\s+(?:el\s+)?clavel/gi,t=document.getElementById('mpt');if(!t)return;const fx=()=>{const x=t.textContent;if(/la\s+espada\s+y\s+(?:el\s+)?clavel/i.test(x))t.textContent=x.replace(re,'laespadayelclavel')};new MutationObserver(fx).observe(t,{childList:true,characterData:true,subtree:true});fx()})();
+
+/* MATES: muñecos que se asoman por los bordes del reproductor de vídeo (la ventana flotante y el visor grande); alguno cruza el minirreproductor.
+   Si mueves la ventana, los que están asomados se quedan donde estaban y se desvanecen. Quitar este bloque lo desactiva. */
+const MATES=(()=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return{};
+ const SP=[{u:'img/mate-kid.webp',w:118,h:81},{u:'img/mate-print.webp',w:108,h:49},{u:'img/mate-pad.webp',w:84,h:69},{u:'img/mate-mouse.webp',w:70,h:64}];
+ const st=document.createElement('style');st.textContent='.mate{position:fixed;left:0;top:0;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform,opacity;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));z-index:99999;opacity:0}.ytm>.mate{position:absolute;z-index:auto}.mate.walk{z-index:350}';document.head.appendChild(st);
+ SP.forEach(p=>{const im=new Image();im.src=p.u});
+ const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],K=()=>innerWidth<700?.72:1;
+ const act=new Set();let last=null,lastEdge='';
+ const hosts=()=>{const o=[],w=document.querySelector('.ytw.dock.show');if(w&&!w.classList.contains('grab'))o.push({k:'pip',el:w,cont:document.body});const m=document.querySelector('.ytm .ytmb');if(m)o.push({k:'modal',el:m,cont:m.parentNode,before:m});return o};
+ function mk(sp,k,cont,before){const e=document.createElement('img');e.className='mate';e.src=sp.u;e.alt='';e.draggable=false;e.style.width=sp.w*k+'px';e.style.height=sp.h*k+'px';cont.insertBefore(e,before||null);return e}
+ function peek(H){
+  const r=H.el.getBoundingClientRect();if(r.width<60||r.height<40)return;
+  let sp=pick(SP);for(let t=0;t<4&&sp===last;t++)sp=pick(SP);last=sp;const k=K(),w=sp.w*k,h=sp.h*k,v=h*R(.5,.78);
+  const E={top:{n:[0,-1],a:0,ok:r.top>v+6},bottom:{n:[0,1],a:180,ok:innerHeight-r.bottom>v+6},left:{n:[-1,0],a:-90,ok:r.left>v+6},right:{n:[1,0],a:90,ok:innerWidth-r.right>v+6}};
+  let names=Object.keys(E).filter(n=>E[n].ok&&n!==lastEdge);if(!names.length)names=Object.keys(E).filter(n=>E[n].ok);if(!names.length)return;
+  const nm=pick(names);lastEdge=nm;const e=E[nm],horiz=nm==='top'||nm==='bottom';
+  const len=horiz?r.width:r.height,span=Math.max(0,len-w*.9),off=w*.45+R(0,span);
+  const P=horiz?[r.left+off,nm==='top'?r.top:r.bottom]:[nm==='left'?r.left:r.right,r.top+off];
+  const T=(d,wob)=>{const c=[P[0]+e.n[0]*(d-h/2),P[1]+e.n[1]*(d-h/2)];return `translate(${(c[0]-w/2).toFixed(1)}px,${(c[1]-h/2).toFixed(1)}px) rotate(${e.a+(wob||0)}deg)`};
+  const el=mk(sp,k,H.cont,H.before);if(H.k==='modal'){const cr=H.cont.getBoundingClientRect();el.style.left=-cr.left+'px';el.style.top=-cr.top+'px'}
+  const hold=R(1500,2700),tot=500+hold+520,o1=500/tot,o2=(500+hold)/tot;
+  const a=el.animate([{transform:T(-2),opacity:1},{transform:T(v+4),opacity:1,offset:o1*.8},{transform:T(v),opacity:1,offset:o1},{transform:T(v,3),opacity:1,offset:o1+(o2-o1)*.35},{transform:T(v,-3),opacity:1,offset:o1+(o2-o1)*.7},{transform:T(v),opacity:1,offset:o2},{transform:T(-2),opacity:1}],{duration:tot,easing:'ease-in-out',fill:'forwards'});
+  const rec={el,a,H,r0:{x:r.left,y:r.top,w:r.width,h:r.height},done:false};act.add(rec);
+  a.finished.then(()=>{rec.done=true;el.remove();act.delete(rec)},()=>{});
+  if(!watch.on)watch.start()}
+ function walk(){
+  const mp=document.getElementById('mp');if(!mp||mp.hidden)return;const r=mp.getBoundingClientRect();if(r.width<120||r.top<0)return;
+  const sp=pick(SP.slice(1)),k=K()*.62,w=sp.w*k,h=sp.h*k,ltr=Math.random()<.5,y=r.bottom-h-8,dur=R(6500,9500),bob=3.2;
+  const el=mk(sp,1,document.body);el.classList.add('walk');el.style.width=w+'px';el.style.height=h+'px';
+  const x0=ltr?r.left+6:r.right-w-6,x1=ltr?r.right-w-6:r.left+6,fl=ltr?1:-1,F=[];
+  for(let i=0;i<=12;i++){const t=i/12;F.push({transform:`translate(${(x0+(x1-x0)*t).toFixed(1)}px,${(y-(i%2?bob:0)).toFixed(1)}px) scaleX(${fl}) rotate(${(i%2?-3:3)}deg)`,opacity:t<.06?t/.06:t>.94?(1-t)/.06:1,offset:t})}
+  const a=el.animate(F,{duration:dur,easing:'linear',fill:'forwards'});a.finished.then(()=>el.remove(),()=>{})}
+ const fade=rec=>{if(rec.fading)return;rec.fading=true;try{rec.a.pause()}catch(_){}const f=rec.el.animate([{opacity:1},{opacity:0}],{duration:650,easing:'ease-out',fill:'forwards'});f.finished.then(()=>{rec.el.remove();act.delete(rec)},()=>{})};
+ const watch={on:false,raf:0,start(){this.on=true;const f=()=>{for(const rec of act){if(rec.fading)continue;const H=rec.H;if(!H.el.isConnected||H.el.classList.contains('grab')||(H.k==='pip'&&!H.el.classList.contains('show'))){fade(rec);continue}const r=H.el.getBoundingClientRect(),o=rec.r0;if(Math.abs(r.left-o.x)+Math.abs(r.top-o.y)+Math.abs(r.width-o.w)>5)fade(rec)}if(act.size)this.raf=requestAnimationFrame(f);else this.on=false};this.raf=requestAnimationFrame(f)}};
+ let n=0;(function loop(){setTimeout(()=>{try{if(!document.hidden){const hs=hosts();if(hs.length&&act.size<2){peek(pick(hs));n++}const mp=document.getElementById('mp');if((hs.length||(mp&&mp.classList.contains('ext')))&&mp&&!mp.hidden&&n%3===2&&!document.querySelector('.mate.walk'))walk()}}catch(e){}loop()},R(2200,4200))})();
+ return{peek,walk,act}})();
 </script>
 </body>
 </html>
