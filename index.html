@@ -967,6 +967,9 @@ html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),htm
 @media(max-width:899px){.mpvp input{width:min(230px,58vw)}}
 
 #mfx{position:fixed;inset:0;pointer-events:none;z-index:99998;overflow:hidden}html.zmo #mfx{display:none}
+
+/* TOQUE-YT (arreglo): la capa de la ventana flotante tenía más prioridad que .off y nunca se quitaba; ahora un toque la deja pasar al ratón de YouTube */
+.ytw.dock .ifs.off,.ytw.dock.grab .ifs.off{pointer-events:none}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
