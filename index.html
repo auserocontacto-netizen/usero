@@ -1687,7 +1687,9 @@ document.querySelector('nav .m').addEventListener('pointerdown',e=>{const m=e.cu
 /* la portada del minirreproductor lleva a la sección de lo que está sonando */
 $('#mpc').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();let h='#/p/releases';/* FIX-PORTADA: si el vídeo aún está arrancando o en pausa, YTX.vid está vacío: se usa el vídeo en curso o el último de la lista */const rn=rnow(),v=YTX.vid||YTD.id||(rn&&rn.k==='v'?rn.key:'');
  if(v){const q=P.find(x=>x.yt===v);h=q?'#/p/'+q.id:DJ.some(x=>x.yt===v)?'#/p/djsets':(typeof ALBT!=='undefined'&&ALBT.some(x=>x.id===v))?'#/p/el-alminar':(typeof BTT!=='undefined'&&BTT.some(x=>x.id===v))?'#/p/buen-tiempo-p':h}else if(SCX.on)h='#/p/djsets';
- if((location.hash||'#/')!==h)go(h)});
+ if((location.hash||'#/')!==h)go(h);
+ /* en El Alminar / Buen Tiempo la portada lleva a la zona de escucha: el disco (o el set) que está sonando, no al principio de la página */
+ if(v&&(h==='#/p/el-alminar'||h==='#/p/buen-tiempo-p')){let n=0;const t=setInterval(()=>{const b=document.querySelector('[data-trk="'+v+'"]'),el=b?b.closest('.pbr'):document.querySelector('.pbg [data-yt="'+v+'"],.pbg [data-yv="'+v+'"],.pbg [data-ytv="'+v+'"]');if(el){clearInterval(t);setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),350)}else if(++n>30)clearInterval(t)},150)}});
 /* sesiones de SoundCloud que siguen sonando al cambiar de página: como los vídeos, el reproductor vive en la capa aparte,
    encima de su marco; si está sonando al salir, se queda sonando (invisible) y se controla desde el minirreproductor */
 const SCD=(()=>{const L=document.getElementById('ytl'),F=new Map();let raf=0;
