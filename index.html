@@ -956,6 +956,9 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 
 /* DEBAJO-DE-LA-IMAGEN: con un cartel/vídeo a tamaño completo, reproductores y muñecos quedan por debajo de la imagen (ella los tapa) */
 html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),html.zmo #ytl:has(.ytw.fly){z-index:60!important}html.zmo .mate,html.zmo .mate.walk{z-index:61!important}
+
+/* APARICION-SUAVE: la ventana de vídeo entra con un fundido más largo y de curva suave (1,8 s); al irse sigue siendo 1,1 s */
+.ytw.dock.show:not(.fly){transition:opacity 1.8s cubic-bezier(.3,0,.2,1)}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
