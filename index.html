@@ -2380,7 +2380,7 @@ const MATES=(()=>{
  function mk(sp,k,cont,before){const e=document.createElement('img');e.className='mate';e.src=sp.u;e.alt='';e.draggable=false;e.style.width=sp.w*k+'px';e.style.height=sp.h*k+'px';cont.insertBefore(e,before||null);return e}
  function peek(H){
   const r=H.el.getBoundingClientRect();if(r.width<60||r.height<40)return;
-  let sp=nextSp(SP);const k=K(),w=sp.w*k,h=sp.h*k,v0=h*R(.5,.78);
+  let sp=nextSp(SP);const k=K(),w=sp.w*k,h=sp.h*k,v0=h*R(.86,1.04);
   const at=r.top-4,ab=innerHeight-r.bottom-4,E={top:{n:[0,-1],a:0,ok:at>=34},bottom:{n:[0,1],a:180,ok:ab>=34&&H.k!=='mp'}};
   let names=Object.keys(E).filter(n=>E[n].ok);if(names.includes('top')&&Math.random()<.75)names=['top'];if(!names.length)return;
   const nm=pick(names);lastEdge=nm;const e=E[nm],v=Math.min(v0,(nm==='top'?at:ab)),horiz=nm==='top'||nm==='bottom';
