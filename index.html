@@ -936,6 +936,18 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 .ytw.dock.stuck{opacity:1!important;pointer-events:auto!important}
 .ytw.stuck .ifs{display:none!important}
 .ytw.stuck::after{content:'Toca el ▶ del vídeo para que suene';position:absolute;left:0;right:0;bottom:0;background:var(--o);color:#0d0d0d;font:700 11px/1.3 Tektur,sans-serif;padding:5px 6px;text-align:center;pointer-events:none;z-index:6}
+
+/* VOLUMEN */
+.mpvb{background:none;border:0;color:var(--fg);width:34px;height:34px;display:grid;place-items:center;cursor:none;padding:0;transition:color .15s,background .15s}
+.mpvb svg{width:18px;height:18px;fill:currentColor}.mpvb .vx{display:none}.mpvb.mute .vw{display:none}.mpvb.mute .vx{display:block}.mpvb.low .vw:last-of-type{display:none}
+.mpvb:hover,.mpvb:focus-visible{color:var(--bg);background:var(--fg);outline:none}
+.mpvp{position:absolute;right:8px;bottom:calc(100% + 10px);display:flex;align-items:center;gap:10px;background:#0a0a0a;border:2px solid var(--fg);padding:10px 12px;box-shadow:5px 5px 0 var(--o);z-index:5}
+.mpvp[hidden]{display:none}
+.mpvp output{font:12px/1 var(--m);color:var(--fg);min-width:2.2em;text-align:right}
+.mpvp input{-webkit-appearance:none;appearance:none;width:min(170px,40vw);height:6px;background:linear-gradient(90deg,var(--o) var(--p,45%),#2c2c2c var(--p,45%));outline:none;cursor:none;margin:0}
+.mpvp input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
+.mpvp input::-moz-range-thumb{width:14px;height:14px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
+@media(pointer:coarse){.mpvp input{height:10px}.mpvp input::-webkit-slider-thumb{width:26px;height:26px}.mpvb{width:44px;height:44px}}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -959,8 +971,10 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
   <button type="button" data-mp="prev" aria-label="Canción anterior"><svg viewBox="0 0 20 20"><path d="M4 3h2.5v14H4zM17 3v14L7.5 10z"/></svg></button>
   <button type="button" data-mp="toggle" class="mpp" aria-label="Pausar"><svg viewBox="0 0 20 20"><path class="ip" d="M5 3l13 7-13 7z"/><path class="ipa" d="M4.5 3h4v14h-4zM11.5 3h4v14h-4z"/></svg></button>
   <button type="button" data-mp="next" aria-label="Canción siguiente"><svg viewBox="0 0 20 20"><path d="M13.5 3H16v14h-2.5zM3 3l9.5 7L3 17z"/></svg></button>
+  <button type="button" class="mpvb" id="mpvb" aria-label="Volumen" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M3 7.5h3.2L10.5 4v12L6.2 12.5H3z"/><path class="vw" d="M13 7a4 4 0 010 6M15.3 4.8a7.2 7.2 0 010 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="vx" d="M13 7.5l5 5M18 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <button type="button" data-mp="close" class="mpx" aria-label="Cerrar reproductor"><svg viewBox="0 0 20 20"><path d="M4 5.4L5.4 4 10 8.6 14.6 4 16 5.4 11.4 10 16 14.6 14.6 16 10 11.4 5.4 16 4 14.6 8.6 10z"/></svg></button>
  </div>
+ <div class="mpvp" id="mpvp" hidden><input type="range" id="mpv" min="0" max="100" step="1" value="45" aria-label="Volumen"><output id="mpvo">45</output></div>
 </div>
 
 <script>
@@ -1637,7 +1651,7 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-rewind]');if(!a)return;e.preventDefault();e.stopPropagation();rewind(a.dataset.rewind.split(','))},true);
 
 
-const au=new Audio(),mp=$('#mp');au.volume=.45;let ti=0,aerr=false;au.preload='none';
+let VOL=.45;try{const v=parseFloat(localStorage.getItem('usero-vol'));if(v>=0&&v<=1)VOL=v}catch(_){}window.__VOL=VOL;const au=new Audio(),mp=$('#mp');au.volume=VOL;let ti=0,aerr=false;au.preload='none';
 function load(i){ti=(i+PL.length)%PL.length;const t=PL[ti];aerr=false;au.src=BLOB(t.src);/* el audio se prepara solo cuando se va a escuchar */if(t.cover)$('#mpc').src=t.cover;$('#mpt').textContent=t.t;const a=$('#mpa');a.textContent=t.a;const al=$('#mpl');al.textContent=t.al?`Disco: ${t.al}`:'';al.title=al.textContent;a.className='';$('#mpf').style.width='0'}
 function sync(){if(typeof YTD!=='undefined'&&YTD.id&&!YTX.vid&&au.paused){document.querySelectorAll('.tk,.rcv').forEach(b=>b.classList.remove('on'));return}/* un vídeo arrancando: los botones siguen en pausa */const on=!au.paused&&!aerr;document.querySelectorAll('.tk,.rcv').forEach(b=>b.classList.toggle('on',on&&+b.dataset.pl===ti));/* si suena un vídeo o una sesión (y no una canción), los botones y el logo siguen en «sonando» al cambiar de página */const any=on||(typeof YTX!=='undefined'&&YTX.playing)||(typeof SCX!=='undefined'&&SCX.playing);document.documentElement.classList.toggle('playing',any);mp.classList.toggle('on',any);const b=$('.mpp');b.setAttribute('aria-label',any?'Pausar':'Reproducir');PLBUI(any)}
 /* el botón «¡Escuchar!» refleja cualquier cosa que suene (canción, vídeo o sesión): icono de pausa y «¡Sonando!» */
@@ -1690,7 +1704,7 @@ var PIPZ=1;function DKSZ(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1;let dw=(
  document.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('.ytw.dock .ifs');if(!f||e.button>0)return;const w=f.closest('.ytw');e.preventDefault();PT.set(e.pointerId,[e.clientX,e.clientY]);try{f.setPointerCapture(e.pointerId)}catch(_){}
   if(PT.size===2){/* dos dedos: zoom del reproductor */D=null;D2=null;w.classList.remove('grab');w.classList.add('pz');P2={d0:pd(),z0:PIPZ};if(!raf)raf=requestAnimationFrame(loop);return}if(PT.size>2)return;const r=w.getBoundingClientRect();if(X===null){X=r.left;Y=r.top}const[dw,dh]=dim(w);D={ox:e.clientX-X,oy:e.clientY-Y,lx:e.clientX,ly:e.clientY,vx:0,vy:0,moved:0,id:e.pointerId,t0:performance.now()};D2=null;w.classList.add('grab');try{f.setPointerCapture(e.pointerId)}catch(_){}if(!raf)raf=requestAnimationFrame(loop)},true);
  document.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,[e.clientX,e.clientY]);if(P2&&PT.size>=2){const w=el();if(!w)return;const[dw0,dh0]=dim(w);PIPZ=Math.max(.5,Math.min(2.4,P2.z0*pd()/P2.d0));DKSZ(w);const[dw1,dh1]=dim(w);if(X===null){const r=w.getBoundingClientRect();X=r.left;Y=r.top}X+=(dw0-dw1)/2;Y+=(dh0-dh1)/2;clamp(w);apply(w,0);return}if(!D||e.pointerId!==D.id)return;const w=el();if(!w)return;D.moved+=Math.abs(e.clientX-D.lx)+Math.abs(e.clientY-D.ly);D.vx=e.clientX-D.lx;D.vy=e.clientY-D.ly;D.lx=e.clientX;D.ly=e.clientY;X=e.clientX-D.ox;Y=e.clientY-D.oy;clamp(w);apply(w,parseFloat(w.style.getPropertyValue('--rot'))||0)},true);
- const up=e=>{PT.delete(e.pointerId);if(P2){if(PT.size<2){P2=null;const w=el();if(w)w.classList.remove('pz')}return}if(!D||e.pointerId!==D.id)return;const w=el(),d=D;D=null;if(w){w.classList.remove('grab');w.style.removeProperty('--sc');if(d.moved<6){const t=document.querySelector('[data-mp=toggle]');if(t)t.click();apply(w,0)}else{D2={x:X,y:Y,vx:d.vx*1.2,vy:d.vy*1.2,r:d.r||0,rv:d.rv||0};if(!raf)raf=requestAnimationFrame(loop)}}};
+ const up=e=>{PT.delete(e.pointerId);if(P2){if(PT.size<2){P2=null;const w=el();if(w)w.classList.remove('pz')}return}if(!D||e.pointerId!==D.id)return;const w=el(),d=D;D=null;if(w){w.classList.remove('grab');w.style.removeProperty('--sc');if(d.moved<6){/* TOQUE-YT: un toque en la ventana del vídeo pasa a controlar YouTube con el ratón normal (igual que en los desplegables); al salir de la ventana vuelve la capa y el cuadradito */const f=w.querySelector('.ifs');if(f)f.classList.add('off');document.documentElement.classList.add('ifr');apply(w,0)}else{D2={x:X,y:Y,vx:d.vx*1.2,vy:d.vy*1.2,r:d.r||0,rv:d.rv||0};if(!raf)raf=requestAnimationFrame(loop)}}};
  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
  /* primera aparición: esquina inferior derecha; las siguientes, donde se cerró la anterior */
  window.DKINIT=w=>{if(w.style.getPropertyValue('--px'))return;const[dw,dh]=dim(w);if(X===null){X=innerWidth-dw-18;Y=innerHeight-dh-(innerWidth<700?150:18)}clamp(w);apply(w,0)};
@@ -1823,7 +1837,7 @@ const SCX=(()=>{let ext=null,dur=0,playing=false;const O='https://w.soundcloud.c
   PLBUI(playing)}
  addEventListener('message',e=>{if(e.origin!==O)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(!d||!d.method)return;const f=frameOf(e.source);if(!f)return;
   if(d.method==='ready'){SCD.ready(f);for(const ev of['play','pause','finish','playProgress'])post(f,'addEventListener',ev);return}
-  if(d.method==='play'){if(!au.paused)au.pause();try{YTX.pause()}catch(_){}ext=f;playing=true;ui();post(f,'getDuration');if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}
+  if(d.method==='play'){if(!au.paused)au.pause();try{YTX.pause()}catch(_){}ext=f;playing=true;try{post(f,'setVolume',Math.round((window.__VOL||0)*100))}catch(_){}ui();post(f,'getDuration');if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}
   else if(d.method==='pause'||d.method==='finish'){if(f===ext){playing=false;sy()}}
   else if(d.method==='getDuration'){dur=+d.value||0}
   else if(d.method==='playProgress'&&f===ext&&d.value){$('#mpf').style.width=((d.value.relativePosition||0)*100)+'%';if(!dur&&d.value.currentPosition&&d.value.relativePosition)dur=d.value.currentPosition/d.value.relativePosition}});
@@ -1834,7 +1848,7 @@ const SCX=(()=>{let ext=null,dur=0,playing=false;const O='https://w.soundcloud.c
   const k=c.dataset.mp;if(k==='toggle')post(ext,'toggle');else if(k==='prev'){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext');MPREV()}
   else if(k==='next'){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext');MNEXT()}
   else if(k==='close'){post(ext,'pause');playing=false;sy();mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}},true);
- return{get frame(){return ext},get on(){return !!ext},get playing(){return !!ext&&playing},pause(){if(ext){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext')}}}})();
+ return{vol(v){if(ext)post(ext,'setVolume',Math.round(v*100))},get frame(){return ext},get on(){return !!ext},get playing(){return !!ext&&playing},pause(){if(ext){post(ext,'pause');ext=null;playing=false;mp.classList.remove('ext')}}}})();
 /* lo mismo con los vídeos de YouTube incrustados: al darle al play se reflejan en el minirreproductor */
 const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(o);
  const cmd=(f,fn,args)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func:fn,args:args||[]}),'*')}catch(e){}};
@@ -1851,7 +1865,7 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
   if(!d.info)return;const inf=d.info;if(inf.playerState!=null)REAL=inf.playerState===1;
   if(inf.duration)dur=inf.duration;
   if(f===ext&&(inf.playerState===-1||inf.playerState===5||inf.playerState===3)&&playing){clearTimeout(WD);WD=setTimeout(()=>{if(ext===f&&playing&&!REAL){playing=false;sy()}},7000)}
-  if(inf.playerState===1){clearTimeout(WD);document.querySelectorAll('.ytw.stuck').forEach(x=>x.classList.remove('stuck'));if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}}
+  if(inf.playerState===1){try{cmd(f,'setVolume',[Math.round((window.__VOL||0)*100)]);cmd(f,window.__VOL?'unMute':'mute')}catch(_){}clearTimeout(WD);document.querySelectorAll('.ytw.stuck').forEach(x=>x.classList.remove('stuck'));if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}}
   else if((inf.playerState===2||inf.playerState===0)&&f===ext){/* FIX-VIDEO-SIGUE: si el vídeo se pausa solo justo al cambiar de sección (sin que lo hayas pausado tú), se reanuda */if(inf.playerState===2&&Date.now()<(window.__YR||0)&&Date.now()-(window.__UP||0)>3000){cmd(f,'playVideo');return}playing=false;sy()}
   if(f===ext&&inf.currentTime!=null&&dur)$('#mpf').style.width=(inf.currentTime/dur*100)+'%'});
  au.addEventListener('play',()=>{if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext');load(ti)}});
@@ -1860,7 +1874,7 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
   const k=c.dataset.mp;window.__UP=Date.now();if(k==='toggle')cmd(ext,playing?'pauseVideo':'playVideo');else if(k==='prev'){MPREV()}
   else if(k==='next'){MNEXT()}
   else if(k==='close'){cmd(ext,'pauseVideo');playing=false;sy();if(!YTD.anchor()||!YTD.anchor().isConnected){YTD.stop();ext=null;mp.classList.remove('ext')}mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}},true);
- return{get vid(){return ext?vid:''},get playing(){return !!ext&&playing},pause(){if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext')}}}})();
+ return{vol(v){if(ext){cmd(ext,'setVolume',[Math.round(v*100)]);cmd(ext,v?'unMute':'mute')}},get vid(){return ext?vid:''},get playing(){return !!ext&&playing},pause(){if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext')}}}})();
 addEventListener('hashchange',()=>{const nh=location.hash||'#/';if(!busy&&nh!==lastH){busy=true;push(nh,false)}});
 
 let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,sy=0,io;
@@ -2335,6 +2349,19 @@ const MATES=(()=>{
  const watch={on:false,raf:0,start(){this.on=true;const f=()=>{for(const rec of act){if(rec.fading)continue;const H=rec.H;if(!H.el.isConnected||H.el.classList.contains('grab')||(H.k==='pip'&&!H.el.classList.contains('show'))){fade(rec);continue}const r=H.el.getBoundingClientRect(),o=rec.r0;if(Math.abs(r.left-o.x)+Math.abs(r.top-o.y)+Math.abs(r.width-o.w)>5)fade(rec)}if(act.size)this.raf=requestAnimationFrame(f);else this.on=false};this.raf=requestAnimationFrame(f)}};
  let n=0;(function loop(){setTimeout(()=>{try{if(!document.hidden){const hs=hosts();if(hs.length&&act.size<3){peek(pick(hs));n++}const mp=document.getElementById('mp');if(mp&&!mp.hidden&&Math.random()<.4&&!document.querySelector('.mate.walk'))walk()}}catch(e){}loop()},R(2200,4200))})();
  return{peek,walk,act}})();
+
+/* VOLUMEN: botón de altavoz en el minireproductor; al pulsarlo sale una barra. Sirve para el audio de la web, YouTube y SoundCloud, y se recuerda */
+(()=>{const b=document.getElementById('mpvb'),p=document.getElementById('mpvp'),r=document.getElementById('mpv'),o=document.getElementById('mpvo');if(!b||!p||!r)return;let pre=.45;
+ const apply=(v,save)=>{v=Math.max(0,Math.min(1,v));window.__VOL=v;try{au.volume=v}catch(_){}try{YTX.vol(v)}catch(_){}try{SCX.vol(v)}catch(_){}r.value=Math.round(v*100);o.textContent=Math.round(v*100);b.classList.toggle('mute',v===0);b.classList.toggle('low',v>0&&v<.4);r.style.setProperty('--p',Math.round(v*100)+'%');if(save)try{localStorage.setItem('usero-vol',String(v))}catch(_){}};
+ apply(window.__VOL,false);
+ const tog=on=>{const open=on==null?p.hidden:on;p.hidden=!open;b.setAttribute('aria-expanded',String(open))};
+ b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();tog()},true);
+ b.addEventListener('contextmenu',e=>{e.preventDefault();if(window.__VOL>0){pre=window.__VOL;apply(0,true)}else apply(pre||.45,true)});
+ r.addEventListener('input',()=>apply(r.value/100,true));
+ ['pointerdown','click'].forEach(t=>p.addEventListener(t,e=>e.stopPropagation(),true));
+ document.addEventListener('pointerdown',e=>{if(!p.hidden&&!e.target.closest('#mpvp,#mpvb'))tog(false)},true);
+ mp.addEventListener('mouseleave',()=>{});
+ new MutationObserver(()=>{if(mp.hidden)tog(false)}).observe(mp,{attributes:true,attributeFilter:['hidden']})})();
 </script>
 </body>
 </html>
