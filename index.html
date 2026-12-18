@@ -962,7 +962,7 @@ html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),htm
 @property --sc{syntax:'<number>';inherits:true;initial-value:1}
 @keyframes pipPop{0%{--sc:.55}60%{--sc:1.07}80%{--sc:.985}100%{--sc:1}}
 @keyframes pipFade{0%{filter:opacity(0)}100%{filter:opacity(1)}}
-.ytw.dock.show:not(.fly):not(.grab){animation:pipPop 1.3s cubic-bezier(.3,0,.2,1) both,pipFade 2.2s cubic-bezier(.3,0,.2,1) both}
+.ytw.dock.show.enter:not(.fly):not(.grab){animation:pipPop 1.3s cubic-bezier(.3,0,.2,1) both,pipFade 2.2s cubic-bezier(.3,0,.2,1) both}
 
 /* VOLUMEN-A-LA-DERECHA: en pantallas anchas la barra sale a la derecha del minirreproductor y más ancha; en móvil sigue arriba */
 @media(min-width:900px){.mpvp{right:auto;left:calc(100% + 16px);bottom:0;top:0;height:auto;width:62px;padding:12px 0;justify-content:center;box-shadow:5px 5px 0 var(--o)}
@@ -976,6 +976,22 @@ html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),htm
 .ytw.dock .ifs.off,.ytw.dock.grab .ifs.off{pointer-events:none}
 
 .trl li.bct .dzi{display:inline-block;vertical-align:middle;width:26px;height:26px;object-fit:cover;margin-right:8px;border:1px solid currentColor}b.dzi{width:auto!important;height:auto!important;padding:2px 5px;font:700 11px/1 var(--m);background:#111;color:#f0f0ec;border:0!important}
+
+/* JERARQUIA-BLOQUES: kicker con filete, titular y texto guia; discos en rejilla portada | titulo + canciones */
+.pj .pb .pbk{padding-top:12px;border-top:1px solid currentColor;margin:0 0 2.2vh;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.pj .pb .pbt>p:first-child{text-align:left!important;font-size:clamp(18px,1.55vw,23px);line-height:1.5;color:var(--fg);max-width:46ch;margin-bottom:1.3em}
+.pj .pb .pbt>p+p{font-size:15.5px;opacity:.85}
+@media(min-width:801px){
+ .pj .pb .pbb{gap:7vh 4vw!important}
+ .pj .pb .pbr.alb{display:grid!important;grid-template-columns:clamp(140px,15vw,230px) minmax(0,1fr);column-gap:clamp(16px,1.8vw,28px);row-gap:0;align-items:start;border-top:1px solid rgba(128,128,128,.4);padding-top:20px}
+ .pj .pb .pbr.alb .bcb{display:contents!important}
+ .pj .pb .pbr.alb .bcb .cvw{grid-column:1;grid-row:1/4;width:100%!important;height:auto!important;aspect-ratio:1}
+ .pj .pb .pbr.alb .bcb>span:not(.cvw){grid-column:2;grid-row:1;align-self:start;display:block;padding-bottom:14px;cursor:pointer}
+ .pj .pb .pbr.alb .bcb b{display:block;font-size:clamp(20px,2vw,30px)!important;line-height:1.05;margin-bottom:8px}
+ .pj .pb .pbr.alb .bcb small{display:block;font-size:11.5px;letter-spacing:.06em;opacity:.7}
+ .pj .pb .pbr.alb .trl{grid-column:2;grid-row:2;border-left:2px solid var(--o);padding-left:2px}
+ .pj .pb .pbr.alb .trl button{font-size:13.5px;padding:6px 8px 6px 12px}
+}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -2433,6 +2449,11 @@ const MATES=(()=>{
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-bct]');if(!b)return;e.preventDefault();e.stopPropagation();const li=b.closest('li'),f=li.querySelector('iframe');if(f){f.remove();li.classList.remove('on');return}
  try{if(!au.paused)au.pause()}catch(_){}try{YTD.stop();VPEND(false)}catch(_){}try{SCX.pause()}catch(_){}
  const i=document.createElement('iframe');i.src='https://bandcamp.com/EmbeddedPlayer/v=2/track='+b.dataset.bct+'/size=large/bgcol=0d0d0d/linkcol=ff5500/tracklist=false/artwork=small/transparent=true/';i.title=b.textContent;i.setAttribute('seamless','');i.loading='lazy';i.className='bcte';li.appendChild(i);li.classList.add('on')},true);
+
+/* PIP-ENTRADA: el pop-up + desvanecido solo al aparecer o al cerrar y volver a abrir, no al agarrarlo */
+(function(){const was=new WeakMap();const chk=w=>{const on=w.classList.contains('show')&&w.classList.contains('dock');const p=was.get(w)||false;was.set(w,on);if(on&&!p&&!w.classList.contains('enter')&&!w.classList.contains('grab')&&!w.classList.contains('fly')){w.classList.add('enter');clearTimeout(w._en);w._en=setTimeout(()=>w.classList.remove('enter'),2600)}if(!on&&p){w.classList.remove('enter')}};
+ const go=()=>document.querySelectorAll('.ytw').forEach(chk);
+ new MutationObserver(m=>{for(const r of m){const t=r.target;if(t.classList&&t.classList.contains('ytw'))chk(t);else if(r.addedNodes)r.addedNodes.forEach(n=>{if(n.classList&&n.classList.contains('ytw'))chk(n)})}}).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});go()})();
 </script>
 </body>
 </html>
