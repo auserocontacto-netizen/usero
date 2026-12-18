@@ -1846,6 +1846,7 @@ const SCX=(()=>{let ext=null,dur=0,playing=false;const O='https://w.soundcloud.c
   PLBUI(playing)}
  addEventListener('message',e=>{if(e.origin!==O)return;let d;try{d=typeof e.data==='string'?JSON.parse(e.data):e.data}catch(_){return}if(!d||!d.method)return;const f=frameOf(e.source);if(!f)return;
   if(d.method==='ready'){SCD.ready(f);for(const ev of['play','pause','finish','playProgress'])post(f,'addEventListener',ev);return}
+  if(d.method==='finish'&&f===ext){playing=false;sy();if(Date.now()-(window.__AN||0)>2500){window.__AN=Date.now();setTimeout(()=>{try{MNEXT()}catch(_){}},450)}return}
   if(d.method==='play'){if(!au.paused)au.pause();try{YTX.pause()}catch(_){}ext=f;playing=true;try{post(f,'setVolume',Math.round((window.__VOL||0)*100))}catch(_){}ui();post(f,'getDuration');if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}
   else if(d.method==='pause'||d.method==='finish'){if(f===ext){playing=false;sy()}}
   else if(d.method==='getDuration'){dur=+d.value||0}
@@ -1875,7 +1876,7 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
   if(inf.duration)dur=inf.duration;
   if(f===ext&&(inf.playerState===-1||inf.playerState===5||inf.playerState===3)&&playing){clearTimeout(WD);WD=setTimeout(()=>{if(ext===f&&playing&&!REAL){playing=false;sy()}},7000)}
   if(inf.playerState===1){try{cmd(f,'setVolume',[Math.round((window.__VOL||0)*100)]);cmd(f,window.__VOL?'unMute':'mute')}catch(_){}clearTimeout(WD);document.querySelectorAll('.ytw.stuck').forEach(x=>x.classList.remove('stuck'));if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}sy()}}
-  else if((inf.playerState===2||inf.playerState===0)&&f===ext){/* FIX-VIDEO-SIGUE: si el vídeo se pausa solo justo al cambiar de sección (sin que lo hayas pausado tú), se reanuda */if(inf.playerState===2&&Date.now()<(window.__YR||0)&&Date.now()-(window.__UP||0)>3000){cmd(f,'playVideo');return}playing=false;sy()}
+  else if((inf.playerState===2||inf.playerState===0)&&f===ext){/* FIX-VIDEO-SIGUE: si el vídeo se pausa solo justo al cambiar de sección (sin que lo hayas pausado tú), se reanuda */if(inf.playerState===2&&Date.now()<(window.__YR||0)&&Date.now()-(window.__UP||0)>3000){cmd(f,'playVideo');return}playing=false;sy();/* AL-ACABAR: al terminar el vídeo/canción suena la siguiente */if(inf.playerState===0&&Date.now()-(window.__AN||0)>2500){window.__AN=Date.now();setTimeout(()=>{try{if(!playing&&!REAL)MNEXT()}catch(_){}},450)}}
   if(f===ext&&inf.currentTime!=null&&dur)$('#mpf').style.width=(inf.currentTime/dur*100)+'%'});
  au.addEventListener('play',()=>{if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext');load(ti)}});
  document.addEventListener('click',e=>{if(!ext)return;const c=e.target.closest&&e.target.closest('[data-mp]'),b=e.target.closest&&e.target.closest('#mpb');if(!c&&!b)return;e.preventDefault();e.stopPropagation();
