@@ -943,7 +943,7 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 .mpvb:hover,.mpvb:focus-visible{color:var(--bg);background:var(--fg);outline:none}
 .mpvp{position:absolute;right:8px;bottom:calc(100% + 10px);display:flex;align-items:center;gap:10px;background:#0a0a0a;border:2px solid var(--fg);padding:10px 12px;box-shadow:5px 5px 0 var(--o);z-index:5}
 .mpvp[hidden]{display:none}
-.mpvp output{font:12px/1 var(--m);color:var(--fg);min-width:2.2em;text-align:right}
+.mpvp output{display:none}
 .mpvp input{-webkit-appearance:none;appearance:none;width:min(170px,40vw);height:6px;background:linear-gradient(90deg,var(--o) var(--p,45%),#2c2c2c var(--p,45%));outline:none;cursor:none;margin:0}
 .mpvp input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
 .mpvp input::-moz-range-thumb{width:14px;height:14px;background:var(--o);border:2px solid #0a0a0a;border-radius:0;cursor:none}
@@ -953,6 +953,9 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 #mp{transition:opacity .4s ease}
 
 .trl li.bct small{opacity:.6;font-size:.8em}.trl li.bct iframe.bcte{display:block;border:0;width:100%;max-width:560px;height:42px;margin:6px 0 4px;background:#0d0d0d}
+
+/* DEBAJO-DE-LA-IMAGEN: con un cartel/vídeo a tamaño completo, reproductores y muñecos quedan por debajo de la imagen (ella los tapa) */
+html:has(.zm) #mp{z-index:60!important}html:has(.zm) #ytl,html:has(.zm) #ytl:has(.ytw.dock),html:has(.zm) #ytl:has(.ytw.fly){z-index:60!important}html:has(.zm) .mate,html:has(.zm) .mate.walk{z-index:61!important}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -2322,7 +2325,7 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
    Si mueves la ventana, los que están asomados se quedan donde estaban y se desvanecen. Quitar este bloque lo desactiva. */
 const MATES=(()=>{
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return{};
- const SP=[{u:'img/mate-kid.webp?v=3',w:172,h:116},{u:'img/mate-print.webp?v=4',w:150,h:81,lg:{n:'print',u:{b:'img/mate-print-b.webp',l:'img/mate-print-l.webp',r:'img/mate-print-r.webp'},W:556,H:301,t:180,L:[100,225],R:[330,450],y:192}},{u:'img/mate-pad.webp?v=3',w:118,h:107,lg:{n:'pad',u:{b:'img/mate-pad-b.webp',l:'img/mate-pad-l.webp',r:'img/mate-pad-r.webp'},W:370,H:335,t:226,L:[80,205],R:[228,352],y:238}},{u:'img/mate-mouse.webp?v=3',w:100,h:91,lg:{n:'mouse',u:{b:'img/mate-mouse-b.webp',l:'img/mate-mouse-l.webp',r:'img/mate-mouse-r.webp'},W:305,H:279,t:186,L:[50,185],R:[185,300],y:198}}];
+ const SP=[{u:'img/mate-kid.webp?v=3',w:172,h:116},{u:'img/mate-print.webp?v=4',w:150,h:81,lg:{n:'print',u:{b:'img/mate-print-b.webp',l:'img/mate-print-l.webp',r:'img/mate-print-r.webp'},W:556,H:301,t:158,L:[100,225],R:[330,450],y:192}},{u:'img/mate-pad.webp?v=3',w:118,h:107,lg:{n:'pad',u:{b:'img/mate-pad-b.webp',l:'img/mate-pad-l.webp',r:'img/mate-pad-r.webp'},W:370,H:335,t:204,L:[80,205],R:[228,352],y:238}},{u:'img/mate-mouse.webp?v=3',w:100,h:91,lg:{n:'mouse',u:{b:'img/mate-mouse-b.webp',l:'img/mate-mouse-l.webp',r:'img/mate-mouse-r.webp'},W:305,H:279,t:164,L:[50,185],R:[185,300],y:198}}];
  const st=document.createElement('style');st.textContent='.mate{position:fixed;left:0;top:0;pointer-events:none;user-select:none;-webkit-user-drag:none;will-change:transform,opacity;filter:drop-shadow(0 3px 5px rgba(0,0,0,.4));z-index:99999;opacity:0}.ytm>.mate{position:absolute;z-index:auto}.mate.walk{z-index:350}';document.head.appendChild(st);
  SP.forEach(p=>{const im=new Image();im.src=p.u;if(p.lg)['b','l','r'].forEach(k=>{new Image().src=p.lg.u[k]})});
  const mkWalker=(sp,w,h)=>{const g=sp.lg,d=document.createElement('div');d.className='mate walk';d.style.width=w+'px';d.style.height=h+'px';d.style.transformOrigin='50% 100%';const P=v=>v+'%',im=(k,css)=>{const i=new Image();i.src=g.u[k];i.alt='';i.draggable=false;i.style.cssText='position:absolute;display:block;pointer-events:none;'+css;return i},ph=(x0,x1)=>`left:${P(x0/g.W*100)};top:${P(g.t/g.H*100)};width:${P((x1-x0)/g.W*100)};height:${P((g.H-g.t)/g.H*100)};transform-origin:50% ${P((g.y-4-g.t)/(g.H-g.t)*100)};`;const l=im('l',ph(g.L[0],g.L[1])),r=im('r',ph(g.R[0],g.R[1])),b=im('b','left:0;top:0;width:100%;height:100%;');d.append(l,r,b);document.body.appendChild(d);return{el:d,l,r}};
