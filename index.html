@@ -1621,6 +1621,9 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  const o=t.dataset.trk?ALBT.find(x=>x.id===t.dataset.trk):ALBT.find(x=>x.alb===t.dataset.alb);if(o){if(typeof NOYT!=='undefined'&&NOYT&&false)return;playO(o)}},true);
 /* cerrar la ventana flotante del vídeo */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ytw .pipx');if(!b)return;e.preventDefault();e.stopPropagation();const c=document.querySelector('[data-mp=close]');if(c)c.click();else{try{YTD.stop();VPEND(false)}catch(_){}}},true);
+/* canción que suena resaltada en naranja también al volver a la página */
+function HLTRK(){const v=(typeof YTX!=='undefined'&&YTX.vid)||(typeof YTD!=='undefined'&&YTD.id)||'';document.querySelectorAll('[data-trk]').forEach(b=>b.classList.toggle('on',!!v&&b.dataset.trk===v))}
+new MutationObserver(()=>HLTRK()).observe(document.getElementById('app'),{childList:true,subtree:true});setInterval(HLTRK,1000);
 /* ESCUCHA-ALMINAR: un solo release abierto a la vez; al abrir otro (o dar play a otra cosa) el anterior se cierra y deja de sonar */
 (function(){const close=el=>{if(!el)return;el.classList.remove('on');el.innerHTML=el.dataset.f||''};
  const open=()=>document.querySelector('.pbr.on');
