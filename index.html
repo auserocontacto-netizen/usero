@@ -1661,9 +1661,7 @@ let RNDL='';const HIST=[];
 /* dentro de la vista previa de Claude YouTube no puede cargar: ahí el azar elige solo entre canciones */
 const NOYT=/claudeusercontent|claude\.ai|frame\.localhost/.test(location.hostname);
 function rpool(){return[...PL.map((t,i)=>({k:'a',i,key:'a'+i})),...(false?[]:[...P.filter(p=>p.yt&&/^[\w-]{11}$/.test(p.yt)).map(p=>({k:'v',id:p.yt,t:p.t,h:'#/p/'+p.id,key:p.yt})),...DJ.filter(d=>d.yt).map(d=>({k:'v',id:d.yt,t:d.t,h:'#/p/djsets',key:d.yt})),...ALBT,...BTT.filter(b=>!DJ.some(d=>d.yt===b.id))])]}
-function rpick(){const pool=rpool();/* mitad de las veces una canción, mitad un vídeo */const half=pool.filter(x=>x.k===(Math.random()<.5?'a':'v')),src=half.length?half:pool;
- let o;do{o=src[Math.random()*src.length|0]}while(src.length>1&&o.key===RNDL);return o}
-/* lo que suena ahora, aunque no lo haya elegido el azar (p. ej. un tema pulsado en Releases) */
+let RGL='';function rpick(){/* el azar elige primero el TIPO (canciones propias, releases del Alminar, otros vídeos/sets) sin repetir el anterior, y dentro del tipo: en releases primero un disco y luego una de sus canciones, para que los discos largos no se coman el sorteo */const pool=rpool(),au_=pool.filter(x=>x.k==='a'),rel=pool.filter(x=>x.alb),oth=pool.filter(x=>x.k==='v'&&!x.alb),G={a:au_,r:rel,o:oth};let ks=Object.keys(G).filter(k=>G[k].length&&k!==RGL);if(!ks.length)ks=Object.keys(G).filter(k=>G[k].length);const k=ks[Math.random()*ks.length|0];RGL=k;let src=G[k];if(k==='r'){const ids=[...new Set(rel.map(x=>x.alb))],al=ids[Math.random()*ids.length|0];src=rel.filter(x=>x.alb===al)}let o;do{o=src[Math.random()*src.length|0]}while(src.length>1&&o.key===RNDL);return o} /* lo que suena ahora, aunque no lo haya elegido el azar (p. ej. un tema pulsado en Releases) */
 let CURO=null;function rnow(){const v=YTX.vid;if(v){const q=ALBT.find(x=>x.key===v)||rpool().find(x=>x.key===v);if(q)return q}if(au.src&&!aerr&&!au.paused)return{k:'a',i:ti,key:'a'+ti};return CURO||(au.src&&!aerr?{k:'a',i:ti,key:'a'+ti}:null)}
 function playO(o){RNDL=o.key;CURO=o;try{SCX.pause()}catch(_){}
  if(o.k==='a'){try{YTX.pause();YTD.stop()}catch(_){}load(o.i);playT();return}
