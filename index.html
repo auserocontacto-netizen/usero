@@ -902,6 +902,24 @@ html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;point
 /* MP-SIEMPRE-VISIBLE: el minirreproductor queda por encima de todas las transiciones (rebobinado, fundidos, lupa, etc.) */
 .mp{z-index:300!important}.cur{z-index:400!important}.eye{z-index:401!important}
 .ytw.dock.pz{--sc:1.03;outline-width:3px;box-shadow:0 0 0 9999px rgba(0,0,0,.0),0 30px 60px rgba(0,0,0,.7)}
+/* MOVIL-LIGERO: menos texto y todo al alcance de un dedo */
+@media(max-width:700px){
+.pj .pb .pbb,.mus .pbb,.pj .pb .pbg{grid-template-columns:1fr!important;gap:30px!important}
+.pj .pb .pbr .bcb,.mus .pbr .bcb{gap:16px;align-items:center}
+.pj .pb .pbr .bcb .cvw,.mus .pbr .bcb .cvw{width:min(42vw,170px)!important;height:min(42vw,170px)!important}
+.pj .pb .pbr .bcb b,.mus .pbr .bcb b{font-size:clamp(20px,6vw,26px)!important;line-height:1.1}
+.pj .pb .pbr .bcb small,.mus .pbr .bcb small{font-size:11px}
+.pj .pb .trl button,.mus .trl button{padding:13px 8px 13px 12px!important;font-size:14px;line-height:1.3;min-height:46px;display:flex;align-items:center}
+.pj .pb .pbr .bcb img{width:100%!important;height:100%!important}
+/* texto: solo lo esencial */
+.pj .pb .pbt p:not(:first-of-type),.pj .pb .pbt ul,.pj .pb ul.lu,.mus .lede,.pj .pb .pbt .cap{display:none!important}
+.pj .pb .pbt p,.pj .vinfo>p.rv:not(.meta):not(.date){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:15px;line-height:1.45;text-align:left;hyphens:none}
+.pj .pb .pbt{margin-bottom:2vh}
+.pj .pb .pbt h2,.pj .pb .pbt h3{font-size:clamp(26px,8vw,36px)}
+.pbd h3 small{display:none}
+.pj .pb .pbr.on iframe{min-height:420px}
+.ytw.dock{--py:calc(100vh - var(--dh,113px) - 150px)}
+}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -1629,7 +1647,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
  const o=t.dataset.trk?ALBT.find(x=>x.id===t.dataset.trk):ALBT.find(x=>x.alb===t.dataset.alb);if(o){if(typeof NOYT!=='undefined'&&NOYT&&false)return;playO(o)}},true);
 /* PIP-VIDEO v3: la ventana flotante solo aparece (con fundido) al ir hacia atrás; al navegar hacia delante no sale */
 var PIPB=0,PIPAUTO='',PIPFLAG=false;/* la ventana flotante aparece siempre que estés en una página distinta a la del vídeo que suena */
-function PIPON(c){if(!c)return false;if(c._own===undefined){let q=null;try{q=rpool().find(x=>x.key===c.id)}catch(_){}c._own=(q&&q.h)||''}const h=location.hash||'#/';return !c._own||h!==c._own}
+function PIPON(c){if(!c)return false;if(c._own===undefined){let q=null;try{q=rpool().find(x=>x.key===c.id)}catch(_){}c._own=(q&&q.h)||'';/* las canciones de los releases suelen ser solo la portada: ya se ve en el minirreproductor, no hace falta la ventana (salvo videoclips reales) */c._cov=!!(q&&q.alb&&!['wAr3xpmVfAY','52eC7DzZxYE','nfGQ7ag5EAo','NBTsYDNX6I0'].includes(c.id))}if(c._cov)return false;const h=location.hash||'#/';return !c._own||h!==c._own}
 (function(){const back=()=>{PIPB=Date.now()};
  const mn=MNEXT;MNEXT=function(){PIPFLAG=true;try{return mn.apply(this,arguments)}finally{PIPFLAG=false}};
  const mpv=MPREV;MPREV=function(){PIPFLAG=true;try{return mpv.apply(this,arguments)}finally{PIPFLAG=false}};
@@ -1648,15 +1666,15 @@ var PIPZ=1;function DKSZ(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1;let dw=(
  const clamp=(w)=>{const[dw,dh]=dim(w);if(X===null)return;X=Math.max(6,Math.min(innerWidth-dw-6,X));Y=Math.max(6,Math.min(innerHeight-dh-6,Y))};
  const apply=(w,rot,jx,jy)=>{if(X===null)return;w.style.setProperty('--px',(X+(jx||0))+'px');w.style.setProperty('--py',(Y+(jy||0))+'px');w.style.setProperty('--rot',rot+'deg')};
  function loop(t){const w=el();if(!w||!D&&!D2&&!P2){raf=0;return}
-  if(D){/* agarrado: se inclina según la velocidad y tiembla, como queriendo escapar */D.vx*=.85;D.vy*=.85;/* cuanto más rato lo sujetas, más rápido y más fuerte se agita */const h=Math.min(1,Math.max(0,(t-D.t0)/6000)),hh=h*h,f=.018+.16*hh,rot=Math.max(-16,Math.min(16,D.vx*.45))+Math.sin(t*f)*(.5+7*hh);apply(w,rot,Math.sin(t*f*1.3)*7*hh,Math.cos(t*f*1.1)*5*hh);w.style.setProperty('--sc',1.04+.04*h)}
-  else if(D2){/* suelto: sigue con inercia, rebota en los bordes y se endereza */D2.x+=D2.vx;D2.y+=D2.vy;D2.vx*=.93;D2.vy*=.93;X=D2.x;Y=D2.y;const[dw,dh]=dim(w);if(X<6||X>innerWidth-dw-6){D2.vx*=-.6}if(Y<6||Y>innerHeight-dh-6){D2.vy*=-.6}clamp(w);D2.x=X;D2.y=Y;D2.r*=.88;apply(w,D2.r+Math.sin(t*.05)*D2.r*.2);if(Math.abs(D2.vx)+Math.abs(D2.vy)<.3&&Math.abs(D2.r)<.3){apply(w,0);D2=null}}
+  if(D){/* agarrado: se inclina según la velocidad y tiembla, como queriendo escapar */D.vx*=.88;D.vy*=.88;/* movimiento de flan: resortes lentos con rebote; cuanto más rato lo sujetas, más se agita (sin prisa) */const h=Math.min(1,Math.max(0,(t-D.t0)/8000)),hh=h*h,f=.0045+.013*hh,tg=Math.max(-12,Math.min(12,D.vx*.35))+Math.sin(t*f)*(.4+3.6*hh);D.rv=((D.rv||0)+(tg-(D.r||0))*.035)*.93;D.r=(D.r||0)+D.rv;D.jx=((D.jx||0)+((Math.sin(t*f*1.2)*4.5*hh)-(D.px||0))*.03)*.94;D.px=(D.px||0)+D.jx;D.jy=((D.jy||0)+((Math.cos(t*f)*3.2*hh)-(D.py||0))*.03)*.94;D.py=(D.py||0)+D.jy;apply(w,D.r,D.px,D.py);w.style.setProperty('--sc',1.04+.025*h+Math.sin(t*f*1.6)*.012*hh)}
+  else if(D2){/* suelto: sigue con inercia, rebota en los bordes y se endereza */D2.x+=D2.vx;D2.y+=D2.vy;D2.vx*=.93;D2.vy*=.93;X=D2.x;Y=D2.y;const[dw,dh]=dim(w);if(X<6||X>innerWidth-dw-6){D2.vx*=-.6}if(Y<6||Y>innerHeight-dh-6){D2.vy*=-.6}clamp(w);D2.x=X;D2.y=Y;D2.rv=((D2.rv||0)-D2.r*.05)*.93;D2.r+=D2.rv;apply(w,D2.r);if(Math.abs(D2.vx)+Math.abs(D2.vy)<.3&&Math.abs(D2.r)<.25&&Math.abs(D2.rv)<.05){apply(w,0);D2=null}}
   raf=requestAnimationFrame(loop)}
  let D2=null;
  const PT=new Map();let P2=null;const pd=()=>{const v=[...PT.values()];return Math.hypot(v[0][0]-v[1][0],v[0][1]-v[1][1])||1};
  document.addEventListener('pointerdown',e=>{const f=e.target.closest&&e.target.closest('.ytw.dock .ifs');if(!f||e.button>0)return;const w=f.closest('.ytw');e.preventDefault();PT.set(e.pointerId,[e.clientX,e.clientY]);try{f.setPointerCapture(e.pointerId)}catch(_){}
   if(PT.size===2){/* dos dedos: zoom del reproductor */D=null;D2=null;w.classList.remove('grab');w.classList.add('pz');P2={d0:pd(),z0:PIPZ};if(!raf)raf=requestAnimationFrame(loop);return}if(PT.size>2)return;const r=w.getBoundingClientRect();if(X===null){X=r.left;Y=r.top}const[dw,dh]=dim(w);D={ox:e.clientX-X,oy:e.clientY-Y,lx:e.clientX,ly:e.clientY,vx:0,vy:0,moved:0,id:e.pointerId,t0:performance.now()};D2=null;w.classList.add('grab');try{f.setPointerCapture(e.pointerId)}catch(_){}if(!raf)raf=requestAnimationFrame(loop)},true);
  document.addEventListener('pointermove',e=>{if(PT.has(e.pointerId))PT.set(e.pointerId,[e.clientX,e.clientY]);if(P2&&PT.size>=2){const w=el();if(!w)return;const[dw0,dh0]=dim(w);PIPZ=Math.max(.5,Math.min(2.4,P2.z0*pd()/P2.d0));DKSZ(w);const[dw1,dh1]=dim(w);if(X===null){const r=w.getBoundingClientRect();X=r.left;Y=r.top}X+=(dw0-dw1)/2;Y+=(dh0-dh1)/2;clamp(w);apply(w,0);return}if(!D||e.pointerId!==D.id)return;const w=el();if(!w)return;D.moved+=Math.abs(e.clientX-D.lx)+Math.abs(e.clientY-D.ly);D.vx=e.clientX-D.lx;D.vy=e.clientY-D.ly;D.lx=e.clientX;D.ly=e.clientY;X=e.clientX-D.ox;Y=e.clientY-D.oy;clamp(w);apply(w,parseFloat(w.style.getPropertyValue('--rot'))||0)},true);
- const up=e=>{PT.delete(e.pointerId);if(P2){if(PT.size<2){P2=null;const w=el();if(w)w.classList.remove('pz')}return}if(!D||e.pointerId!==D.id)return;const w=el(),d=D;D=null;if(w){w.classList.remove('grab');w.style.removeProperty('--sc');if(d.moved<6){const t=document.querySelector('[data-mp=toggle]');if(t)t.click();apply(w,0)}else{D2={x:X,y:Y,vx:d.vx*1.4,vy:d.vy*1.4,r:Math.max(-16,Math.min(16,d.vx*.45))};if(!raf)raf=requestAnimationFrame(loop)}}};
+ const up=e=>{PT.delete(e.pointerId);if(P2){if(PT.size<2){P2=null;const w=el();if(w)w.classList.remove('pz')}return}if(!D||e.pointerId!==D.id)return;const w=el(),d=D;D=null;if(w){w.classList.remove('grab');w.style.removeProperty('--sc');if(d.moved<6){const t=document.querySelector('[data-mp=toggle]');if(t)t.click();apply(w,0)}else{D2={x:X,y:Y,vx:d.vx*1.2,vy:d.vy*1.2,r:d.r||0,rv:d.rv||0};if(!raf)raf=requestAnimationFrame(loop)}}};
  document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',up,true);
  document.addEventListener('wheel',e=>{const f=e.target.closest&&e.target.closest('.ytw.dock .ifs');if(!f)return;e.preventDefault();const w=f.closest('.ytw'),[dw0,dh0]=dim(w);PIPZ=Math.max(.5,Math.min(2.4,PIPZ*Math.exp(-e.deltaY*.0015)));DKSZ(w);const[dw1,dh1]=dim(w);if(X===null){const r=w.getBoundingClientRect();X=r.left;Y=r.top}X+=(dw0-dw1)/2;Y+=(dh0-dh1)/2;clamp(w);apply(w,0)},{passive:false,capture:true});
  addEventListener('resize',()=>{const w=el();if(w){DKSZ(w);clamp(w);apply(w,0)}})})();
