@@ -1021,6 +1021,7 @@ html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),htm
 @media(max-width:800px){.ab.yo .y2{margin:5vh 0 0}.ab.yo .y2g{grid-template-columns:1fr;gap:6vh}.ab.yo .y2r{grid-template-columns:5.5em 1fr}.ab.yo .y2m{font-size:clamp(17px,5.4vw,30px);word-break:normal;overflow-wrap:anywhere}.ab.yo .y2k{flex-direction:column;gap:.5vh 0}.ab.yo .y2k a{font-size:clamp(22px,7vw,30px)}}
 .ab.yo .fl2{opacity:.2!important}
 /* VOLUMEN-BARRA: sin icono ni caja, solo la barra naranja siempre visible */.mpvb{display:none!important}.mpvp{background:none!important;border:0!important;box-shadow:none!important}.mpvp[hidden]{display:flex!important}
+/* YO-FOTOS: tres fotos en lugar del lettering y la flor */.ab.yo .y2p{display:flex;justify-content:center;gap:2vw;margin:3vh 0 0}.ab.yo .y2p img{width:min(30%,420px);height:auto;transform:rotate(var(--r,0deg))}.ab.yo .y2cap{display:block;text-align:right;margin:1vh 0 0}@media(max-width:800px){.ab.yo .y2p{gap:1vw}.ab.yo .y2p img{width:33%}}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -1448,7 +1449,7 @@ function proyecto(id){
  if(h.includes('<!--NB-->'))return h.replace('<!--NB-->',nb);const k=`<p class="rv">${p.d}</p>`,ix=h.indexOf(k);return ix<0?h+nb:h.slice(0,ix+k.length)+nb+h.slice(ix+k.length);
 }
 function sobre(){
- return`<section class="ab yo"><img class="fl2" src="img/logo.webp" alt=""><h1 class="rv">Yo</h1><div class="ylw"><div class="lt" role="img" aria-label="Lettering USERO relleno con fotos de Ángel Usero"><div class="L g">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div><div class="L w">${Array.from({length:48},(_,i)=>`<i style="--i:${i}"></i>`).join('')}</div></div><span class="tcap">Ángel Usero, manchego - andaluz</span></div>
+ return`<section class="ab yo"><h1 class="rv">Yo</h1><div class="y2p rv"><img src="img/yo-1.webp" alt="Ángel Usero" style="--r:-3deg"><img src="img/yo-2.webp" alt="Ángel Usero" style="--r:2deg"><img src="img/yo-3.webp" alt="Ángel Usero" style="--r:-1.5deg"></div><span class="tcap y2cap">Ángel Usero, manchego - andaluz</span>
  <div class="y2">
   <div class="y2l rv">Diseñador gráfico y músico. Nacido en Villanueva del Arzobispo (Jaén), vivo y trabajo en Sevilla bajo el nombre de USERO.</div>
   <div class="y2g">
