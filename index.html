@@ -890,7 +890,7 @@ main{margin:0 0 52px}
 .pj .pb .pbr .bcb{border:0!important;padding:0!important;gap:20px}.pj .pb .pbr .bcb:hover,.pj .pb .pbr .bcb:focus-visible{background:none;color:var(--o)}.pj .pb .pbr .bcb .cvw{flex:none;display:block;overflow:hidden;width:clamp(150px,17vw,260px);height:clamp(150px,17vw,260px);background:#111}.pj .pb .pbr .bcb .cvw img{width:100%!important;height:100%!important;object-fit:cover;transform:scale(1.34);display:block;transition:transform .3s}.pj .pb .pbr .bcb .cvw img[data-nz="1"]{transform:none!important}.pj .pb .pbr .bcb:hover .cvw img{transform:scale(1.42)}.pj .pb .pbb{gap:2.5vh 1.6vw!important}.pj .pb .pbr.alb{gap:6px}.pj .pb .trl button{padding:5px 4px 5px 10px}
 .pj .pb .pbr[data-bc]{align-self:start}.pj .pb .pbr[data-bc] .bcb{min-height:0;padding:14px 0!important}.pj .pb .pbr.on{grid-column:1/-1}.pj .pb .pbr.on iframe{width:100%;min-height:470px;border:0;display:block}.pj .pb .pbr.on h3{display:flex;gap:16px;align-items:baseline;margin:0 0 12px;font:700 clamp(20px,2.4vw,34px)/1.1 Tektur,sans-serif}
 /* PIP-VIDEO v2: ventana flotante que se agarra y se mueve, se adapta a la forma del vídeo y se ve durante las transiciones */
-.ytw.dock{position:fixed;width:var(--dw,320px)!important;height:var(--dh,180px)!important;transform-origin:50% 50%!important;transform:translate(var(--px,calc(100vw - var(--dw,320px) - 18px)),var(--py,calc(100vh - var(--dh,180px) - 18px))) rotate(var(--rot,0deg)) scale(var(--sc,1))!important;opacity:0!important;pointer-events:none!important;transition:opacity 1.1s ease-in-out;z-index:60;outline:2px solid var(--o);box-shadow:0 14px 34px rgba(0,0,0,.65);will-change:transform;touch-action:none}
+.ytw.dock{position:fixed;width:var(--dw,320px)!important;height:var(--dh,180px)!important;transform-origin:50% 50%!important;transform:translate(var(--px,calc(100vw - var(--dw,320px) - 18px)),var(--py,calc(100vh - var(--dh,180px) - 18px))) rotate(var(--rot,0deg)) scale(var(--sc,1))!important;opacity:0!important;pointer-events:none!important;transition:opacity .28s ease-out;z-index:60;outline:2px solid var(--o);box-shadow:0 14px 34px rgba(0,0,0,.65);will-change:transform;touch-action:none}
 .ytw.dock.show{opacity:1!important;pointer-events:auto!important}
 .ytw.dock .ifs{pointer-events:auto;cursor:grab}
 .ytw.dock.grab .ifs{cursor:grabbing}
@@ -1117,7 +1117,7 @@ const DJ=[{yt:'ab_Wzxkgn2I',t:'Despierta y sueña · Centro IMA',by:'El Alminar'
    al salir de él vuelve la capa y el cuadradito */
 (function(){const add=f=>{const p=f.parentElement;if(!p||p.querySelector(':scope>.ifs'))return;if(getComputedStyle(p).position==='static')p.style.position='relative';const d=document.createElement('div');d.className='ifs';d.title='Clic para usar el reproductor';p.appendChild(d)};
  const scan=()=>document.querySelectorAll('#app iframe').forEach(add);new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});scan();
- document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.ifs');if(!d)return;e.preventDefault();e.stopPropagation();d.classList.add('off');document.documentElement.classList.add('ifr')},true);
+ document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.ifs');if(!d)return;e.preventDefault();e.stopPropagation();if(d.closest('.ytw.dock'))return;/* PIP-SIN-INTERFAZ: en la ventana flotante nunca se activa el reproductor de YouTube */d.classList.add('off');document.documentElement.classList.add('ifr')},true);
  document.addEventListener('pointerover',e=>{if(!document.documentElement.classList.contains('ifr'))return;if(e.target.tagName==='IFRAME')return;document.documentElement.classList.remove('ifr');document.querySelectorAll('.ifs.off').forEach(d=>d.classList.remove('off'))},{passive:true})})();
 /* rendimiento: las texturas de ruido (filtros SVG, muy caros de redibujar al hacer scroll) se convierten una vez en imagen fija idéntica */
 (function(){try{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(!r.style)continue;const bg=r.style.backgroundImage||r.style.background;if(!bg||bg.indexOf('feTurbulence')<0)continue;
@@ -1776,7 +1776,7 @@ function PIPON(c){if(!c)return false;if(c._own===undefined){let q=null;try{q=rpo
  /* al ir hacia delante (menú, enlaces) se oculta; al volver atrás se muestra */
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-go]:not(.back),nav a');if(a&&!a.closest('.back'))PIPB=0},true)})();
 /* PIP-VIDEO v2: tamaño según la forma del vídeo; se agarra, se mueve con inercia y se agita como queriendo soltarse */
-var PIPZ=1;function DKSZ(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1;let dw=(ar>=1.5?320:ar>=1.05?280:ar>=.9?240:180)*k*PIPZ;dw=Math.max(120,Math.min(dw,innerWidth-12,(innerHeight-12)*ar));w.style.setProperty('--dw',dw+'px');w.style.setProperty('--dh',(dw/ar)+'px')}
+var PIPZ=1;function PIPMAX(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1,b=(ar>=1.5?320:ar>=1.05?280:ar>=.9?240:180)*k;return Math.max(.5,Math.min(6,Math.min(innerWidth-12,(innerHeight-12)*ar)/b))}/* PIP-EN-PANTALLA: el zoom nunca pasa del tamaño de la pantalla (y no acumula zoom "fantasma") */function DKSZ(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1;PIPZ=Math.min(PIPZ,PIPMAX(w));let dw=(ar>=1.5?320:ar>=1.05?280:ar>=.9?240:180)*k*PIPZ;dw=Math.max(120,Math.min(dw,innerWidth-12,(innerHeight-12)*ar));w.style.setProperty('--dw',dw+'px');w.style.setProperty('--dh',(dw/ar)+'px')}
 (function(){let D=null,X=null,Y=null,raf=0;
  const el=()=>document.querySelector('.ytw.dock');
  const dim=w=>[parseFloat(w.style.getPropertyValue('--dw'))||320,parseFloat(w.style.getPropertyValue('--dh'))||180];
@@ -1798,7 +1798,7 @@ var PIPZ=1;function DKSZ(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1;let dw=(
  /* con un dedo en el video, el segundo dedo no debe desplazar la pagina ni cancelar el gesto */document.addEventListener('touchstart',e=>{if((D||P2)&&!(e.target.closest&&e.target.closest('.ytw.dock .ifs')))e.preventDefault()},{passive:false,capture:true});document.addEventListener('touchmove',e=>{if(D||P2)e.preventDefault()},{passive:false,capture:true});
  /* ZOOM-RUEDA-FLUIDO: el zoom con dos dedos en el trackpad se hace con una escala (sin recalcular el iframe en cada evento) y se fija al terminar el gesto */
  {let WK=1,WW=null,WR=0,WTm=0;const commit=()=>{const w=WW;WW=null;if(!w||!w.isConnected){WK=1;return}const[dw0,dh0]=dim(w);PIPZ=Math.max(.5,Math.min(6,PIPZ*WK));WK=1;DKSZ(w);w.style.removeProperty('--sc');const[dw1,dh1]=dim(w);if(X===null){const r=w.getBoundingClientRect();X=r.left;Y=r.top}X+=(dw0-dw1)/2;Y+=(dh0-dh1)/2;clamp(w);apply(w,0)};
- document.addEventListener('wheel',e=>{const f=e.target.closest&&e.target.closest('.ytw.dock .ifs');if(!f)return;e.preventDefault();const w=f.closest('.ytw');if(WW&&WW!==w)commit();WW=w;const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;WK=Math.max(.5/PIPZ,Math.min(6/PIPZ,WK*Math.exp(-dy*.004)));if(!WR)WR=requestAnimationFrame(()=>{WR=0;if(WW)WW.style.setProperty('--sc',WK.toFixed(4))});clearTimeout(WTm);WTm=setTimeout(commit,140)},{passive:false,capture:true})}
+ document.addEventListener('wheel',e=>{const f=e.target.closest&&e.target.closest('.ytw.dock .ifs');if(!f)return;e.preventDefault();const w=f.closest('.ytw');if(WW&&WW!==w)commit();WW=w;const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;WK=Math.max(.5/PIPZ,Math.min(PIPMAX(w)/PIPZ,WK*Math.exp(-dy*.004)));if(!WR)WR=requestAnimationFrame(()=>{WR=0;if(WW)WW.style.setProperty('--sc',WK.toFixed(4))});clearTimeout(WTm);WTm=setTimeout(commit,140)},{passive:false,capture:true})}
  addEventListener('resize',()=>{const w=el();if(w){DKSZ(w);clamp(w);apply(w,0)}})})();
 /* cerrar la ventana flotante del vídeo */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ytw .pipx');if(!b)return;e.preventDefault();e.stopPropagation();const c=document.querySelector('[data-mp=close]');if(c)c.click();else{try{YTD.stop();VPEND(false)}catch(_){}}},true);
@@ -1837,7 +1837,7 @@ const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.a
   const W=a.offsetWidth,H=a.offsetHeight;if(W&&H){const ar=W/H;if(ar>.5&&ar<3&&Math.abs((w._ar||0)-ar)>.01){w._ar=ar;DKSZ(w)}}if(!W||!H){w.classList.add('dock');w.classList.toggle('show',SHOWN(w));if(window.DKINIT)DKINIT(w);return}
   const [p0,p1,p2]=marks(a).map(s=>s.getBoundingClientRect());
   /* fuera de pantalla o tapado por una transición: se queda sonando sin verse */
-  const vis=p0.top<innerHeight+H&&p2.top>-H&&a.closest('#app');
+  const vis=p0.top<innerHeight-H*.45&&p2.top>H*.45&&a.closest('#app');/* PIP-RELEVO: la ventana flotante toma el relevo cuando el marco ya está casi fuera, sin dejar el vídeo desaparecido */
   /* FLY: si la ventana flotante estaba a la vista y se llega a la página de su vídeo, no se cierra de golpe: viaja (posición, tamaño e inclinación) hasta su marco */
   if(vis&&!w._fly&&w.classList.contains('show')&&w._hold&&performance.now()<w._hold&&!PIPON(cur)){try{const mm=new DOMMatrix(getComputedStyle(w).transform),dw=w.offsetWidth,dh=w.offsetHeight;w._fly={t0:performance.now(),a:mm.a,b:mm.b,c:mm.c,d:mm.d,cx:dw/2+mm.e,cy:dh/2+mm.f,dw,dh};w.classList.add('fly')}catch(_){}w._hold=0}
   w.classList.toggle('dock',!vis&&!w._fly);w.classList.toggle('show',!vis&&SHOWN(w));if(!vis&&window.DKINIT)DKINIT(w);if(!vis)return;
@@ -2499,6 +2499,27 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 (function(){const was=new WeakMap();const chk=w=>{const on=w.classList.contains('show')&&w.classList.contains('dock');const p=was.get(w)||false;was.set(w,on);if(on&&!p&&!w.classList.contains('enter')&&!w.classList.contains('grab')&&!w.classList.contains('fly')){w.classList.add('enter');clearTimeout(w._en);w._en=setTimeout(()=>w.classList.remove('enter'),2600)}if(!on&&p){w.classList.remove('enter')}};
  const go=()=>document.querySelectorAll('.ytw').forEach(chk);
  new MutationObserver(m=>{for(const r of m){const t=r.target;if(t.classList&&t.classList.contains('ytw'))chk(t);else if(r.addedNodes)r.addedNodes.forEach(n=>{if(n.classList&&n.classList.contains('ytw'))chk(n)})}}).observe(document.body,{attributes:true,attributeFilter:['class'],subtree:true,childList:true});go()})();
+
+/* MODO-ANUNCIO: abre la web con #/anuncio, pulsa el cuadrado de la intro y todo corre solo (música, vídeo en ventana flotante, secciones y scroll) para grabarlo en pantalla */
+(function(){if(location.hash!=='#/anuncio')return;try{history.replaceState(null,'','#/')}catch(e){}
+ const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ const scrollTo2=(y,ms)=>new Promise(res=>{const y0=scrollY,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;scrollTo(0,y0+(y-y0)*e);k<1?requestAnimationFrame(f):res()})(t0)});
+ const page=async(h,ms,sc)=>{try{go(h)}catch(e){}await sl(1700);const H=document.documentElement.scrollHeight-innerHeight;const seg=Math.max(1000,ms-1700);if(sc!==0&&H>200){const to=Math.min(H,sc||innerHeight*1.6);await scrollTo2(to,seg*.8);await sl(seg*.2)}else await sl(seg)};
+ const vid=id=>{const o=rpool().find(x=>x.id===id)||{k:'v',id,t:'USERO',key:id,h:'#/'};try{playO(o)}catch(e){}};
+ (async function run(){while(document.getElementById('intro'))await sl(250);await sl(2200);
+  try{window.__VOL=.75;playO({k:'a',i:0,key:'a0'})}catch(e){}
+  await sl(1800);await scrollTo2(innerHeight*.9,2600);await sl(600);
+  await page('#/carteleria',5200);
+  vid('_Z2SmKad2z0');
+  await page('#/p/buen-tiempo',6500);
+  await page('#/p/chispa-01',6000);
+  await page('#/video',6000);
+  await page('#/musica',5500);
+  await page('#/p/el-alminar',6500);
+  await page('#/proyectos',5500);
+  await page('#/yo',6500);
+  go('#/');await sl(1800);scrollTo(0,0);document.title='USERO'})();
+})();
 </script>
 </body>
 </html>
