@@ -1603,6 +1603,8 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
   if(SDA){const mx=Math.max(0,document.documentElement.scrollHeight-innerHeight);stl=document.createElement('style');
    stl.textContent=`@keyframes mdxA{from{transform:translateY(0)}to{transform:translateY(${-mx}px)}}@keyframes mdxB{from{transform:translateY(${-sy0}px)}to{transform:translateY(${mx-sy0}px)}}
    .mdx>main{animation:mdxA linear both;animation-timeline:scroll(root block)}.mdx .cavebg .mbs{animation:mdxB linear both;animation-timeline:scroll(root block)}`;document.head.appendChild(stl);cl.style.transform=''}
+  /* MODO-SIN-SALTO: en el iPhone el navegador a veces lleva la página arriba del todo al cambiar de modo; si pasa nada más empezar, se devuelve al sitio donde estabas */
+  {const T0=performance.now();let ly=sy0;const gd=()=>{const y=scrollY;if(performance.now()-T0<900&&sy0>60&&y<2&&ly>=sy0*.8)scrollTo(0,sy0);else ly=y};addEventListener('scroll',gd,{passive:true});const gr=()=>{gd();if(performance.now()-T0<1000)requestAnimationFrame(gr);else removeEventListener('scroll',gd)};requestAnimationFrame(gr)}
   document.body.classList.toggle('nb',light);MUSFX.inv(light);cur=light?1:0;g.clearRect(0,0,cw,ch);if(light){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}
   const M=document.createElement('canvas');M.width=cw;M.height=ch;const mg=M.getContext('2d'),MD=mg.createImageData(cw,ch),MU=new Uint32Array(MD.data.buffer);ov.style.webkitMaskSize=ov.style.maskSize=`${cw*C}px ${ch*C}px`;
   /* los fotogramas de la máscara se preparan y se decodifican antes de empezar: así funciona igual en iPhone (Safari no muestra
