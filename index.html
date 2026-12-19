@@ -1020,6 +1020,7 @@ html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),htm
 .ab.yo .y2t{margin-top:.5vh;color:var(--mid)}
 @media(max-width:800px){.ab.yo .y2{margin:5vh 0 0}.ab.yo .y2g{grid-template-columns:1fr;gap:6vh}.ab.yo .y2r{grid-template-columns:5.5em 1fr}.ab.yo .y2m{font-size:clamp(17px,5.4vw,30px);word-break:normal;overflow-wrap:anywhere}.ab.yo .y2k{flex-direction:column;gap:.5vh 0}.ab.yo .y2k a{font-size:clamp(22px,7vw,30px)}}
 .ab.yo .fl2{opacity:.2!important}
+/* VOLUMEN-BARRA: sin icono ni caja, solo la barra naranja siempre visible */.mpvb{display:none!important}.mpvp{background:none!important;border:0!important;box-shadow:none!important}.mpvp[hidden]{display:flex!important}
 </style>
 </head>
 <body><script>/* FIX-MODO-CLARO: si la última vez fue en modo blanco, se aplica ya, antes de pintar nada (antes se aplicaba al final de la carga y se veía negra unos segundos) *//* MODO-NAVEGADOR: si la persona no ha elegido modo en la web, se usa el de su navegador/sistema (blanco o negro) antes de abrir el cuadrado de entrada */var __m='';try{__m=localStorage.getItem('usero-modo')||''}catch(e){}if(!__m){try{__m=matchMedia('(prefers-color-scheme: light)').matches?'claro':'oscuro'}catch(e){__m='oscuro'}}window.__MODO=__m;if(__m==='claro')document.body.classList.add('nb');</script>
@@ -1046,7 +1047,7 @@ html.zmo #mp{z-index:60!important}html.zmo #ytl,html.zmo #ytl:has(.ytw.dock),htm
   <button type="button" class="mpvb" id="mpvb" aria-label="Volumen" aria-expanded="false"><svg viewBox="0 0 20 20"><path d="M3 7.5h3.2L10.5 4v12L6.2 12.5H3z"/><path class="vw" d="M13 7a4 4 0 010 6M15.3 4.8a7.2 7.2 0 010 10.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="vx" d="M13 7.5l5 5M18 7.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   <button type="button" data-mp="close" class="mpx" aria-label="Cerrar reproductor"><svg viewBox="0 0 20 20"><path d="M4 5.4L5.4 4 10 8.6 14.6 4 16 5.4 11.4 10 16 14.6 14.6 16 10 11.4 5.4 16 4 14.6 8.6 10z"/></svg></button>
  </div>
- <div class="mpvp" id="mpvp" hidden><input type="range" id="mpv" min="0" max="100" step="1" value="45" aria-label="Volumen"><output id="mpvo">45</output></div>
+ <div class="mpvp" id="mpvp"><input type="range" id="mpv" min="0" max="100" step="1" value="45" aria-label="Volumen"><output id="mpvo">45</output></div>
 </div>
 
 <script>
@@ -2471,7 +2472,7 @@ const MATES=(()=>{
 (()=>{const b=document.getElementById('mpvb'),p=document.getElementById('mpvp'),r=document.getElementById('mpv'),o=document.getElementById('mpvo');if(!b||!p||!r)return;let pre=.45;
  const apply=(v,save)=>{v=Math.max(0,Math.min(1,v));window.__VOL=v;try{au.volume=v}catch(_){}try{YTX.vol(v)}catch(_){}try{SCX.vol(v)}catch(_){}r.value=Math.round(v*100);o.textContent=Math.round(v*100);b.classList.toggle('mute',v===0);b.classList.toggle('low',v>0&&v<.4);r.style.setProperty('--p',Math.round(v*100)+'%');if(save)try{localStorage.setItem('usero-vol',String(v))}catch(_){}};
  apply(window.__VOL,false);
- const tog=on=>{const open=on==null?p.hidden:on;p.hidden=!open;b.setAttribute('aria-expanded',String(open))};
+ const tog=()=>{};/* VOLUMEN-BARRA: solo barra, siempre visible */
  b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();tog()},true);
  b.addEventListener('contextmenu',e=>{e.preventDefault();if(window.__VOL>0){pre=window.__VOL;apply(0,true)}else apply(pre||.45,true)});
  r.addEventListener('input',()=>apply(r.value/100,true));
