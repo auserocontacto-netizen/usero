@@ -71,7 +71,7 @@ html.fish main{filter:url(#fish);background:var(--bg)}
 .cover{height:100vh;min-height:620px;position:relative;overflow:hidden}
 .lt{position:absolute;left:50%;top:50%;width:min(92%,1380px);aspect-ratio:1601/823;transform:translate(-50%,-50%);user-select:none}
 .lt .L{position:absolute;inset:0;pointer-events:none}
-.lt .ltc{position:absolute;left:0;width:100%;pointer-events:none}.lt.cvon .L{visibility:hidden}
+.lt .ltc{position:absolute;left:0;width:100%;pointer-events:none}.lt.cvon .L{visibility:hidden}.lt.cvon .L i{will-change:auto!important;animation:none!important;transform:none!important;background-image:none!important}/* FLUIDEZ-CAPAS: con el lienzo activo, las 96 piezas escondidas dejan de ocupar capas */
 .lt .L i{position:absolute;top:0;bottom:0;left:calc(var(--i)*100%/48);width:calc(100%/48 + 3px);background-size:4800% 100%;background-position:calc(var(--i)*100%/47) 0;will-change:transform;animation:lin .95s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*22ms + .15s)}
 .lt .w i{background-image:url(img/lettering.webp)}
 .lt .g i{background-image:url(img/lettering-orange.webp)}
@@ -2093,7 +2093,8 @@ function tick(){
  cur.style.translate=`${cx-CW/2}px ${cy-CH/2}px`;if(window.LUPC)LUPC.style.translate=`${Math.round(mx-26)}px ${Math.round(my-15)}px`;
  if(fishOn){const mr=app.getBoundingClientRect();const cs=cur.offsetWidth,lx2=cx-mr.left-cs/2,ly2=cy-mr.top-cs/2;fimg.setAttribute('x',lx2);fimg.setAttribute('y',ly2);fimg.setAttribute('width',cs);fimg.setAttribute('height',cs);fdm.setAttribute('x',lx2);fdm.setAttribute('y',ly2);fdm.setAttribute('width',cs);fdm.setAttribute('height',cs);fdm.setAttribute('scale',cs/2);
   if(lastTop!==mr.top){lastTop=mr.top;ffl.setAttribute('y',-mr.top-50);ffl.setAttribute('height',innerHeight+100);ffl.setAttribute('width',mr.width+10);ffl.setAttribute('x',-5)}}
- if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&(FINE||ltCanvas(lt)||(LTF=!LTF))){
+ /* FLUIDEZ-REPOSO: sin mover el ratón o el dedo (1,5 s), el lettering se redibuja a 30 fps; al moverse, a 60 */{const nw=performance.now();if(mx!==window.__PMX||my!==window.__PMY){window.__PMX=mx;window.__PMY=my;window.__LMV=nw}}
+ if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&(performance.now()-(window.__LMV||0)<1500?(FINE||ltCanvas(lt)||(LTF=!LTF)):(LTF=!LTF))){
   /* en móvil el puntero se simula solo cuando no se toca la pantalla */
   const R=R0,N=48,rot=false,asp=innerHeight/innerWidth,tall=lt.closest('.ab')?0:Math.max(0,Math.min(1,(asp-.7)/1.4)),Lw=rot?R.height:R.width,Lh=rot?R.width:R.height,Cx=R.left+R.width/2,Cy=R.top+R.height/2,t=performance.now()/1000;
   let px=mx,py=my,mv=moved;if(!FINE&&performance.now()-lastTouch>2500){mv=true;const ph=t*.35;if(rot){px=Cx+Math.sin(t*.9)*R.width*.25;py=Cy+Math.sin(ph*2.1)*R.height*.48}else{px=Cx+Math.sin(ph*2.1)*R.width*.48;py=Cy+Math.sin(t*.9)*R.height*.25}}
@@ -2315,7 +2316,9 @@ function splitMbx(){document.querySelectorAll('.mbx a:not([data-sp])').forEach(a
  (function loop(now){const b=app.querySelector('.mbx');if(b!==box){box=b;vis=false;hot.clear();if(io)io.disconnect();if(b){io=new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(b)}}
   if(box&&vis){const d=SCY-ly;ly=SCY;v+=(d-v)*(Math.abs(d)>Math.abs(v)?.35:.06);const r=Math.round(Math.min(6,Math.abs(v)*.25));if(r!==ro){ro=r;box.style.setProperty('--rot',r+'deg')}
    const ph=(now-T0)%PER;if(now>T0&&ph<RUN){const br=box.getBoundingClientRect(),p=ph/RUN,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,px=br.left-200+e*(br.width+400),nh=new Set();
-    for(const f of box.querySelectorAll('.mf')){const fr=f.getBoundingClientRect(),dx=Math.abs(px-(fr.left+fr.width/2));if(dx<150){const k=1-dx/150;nh.add(f);f.style.scale=(1+k*.3).toFixed(2);f.classList.toggle('hot',k>.55)}}
+    /* FLUIDEZ-CONTACTO: primero se miden todas las letras y después se cambian (antes se recalculaba la página una vez por letra) */
+    const MF=box.__mf||(box.__mf=[...box.querySelectorAll('.mf')]),RC=MF.map(f=>{const fr=f.getBoundingClientRect();return fr.left+fr.width/2});
+    MF.forEach((f,i)=>{const dx=Math.abs(px-RC[i]);if(dx<150){const k=1-dx/150;nh.add(f);f.style.scale=(1+k*.3).toFixed(2);f.classList.toggle('hot',k>.55)}});
     for(const f of hot)if(!nh.has(f)){f.style.scale='';f.classList.remove('hot')}hot=nh}else if(hot.size){for(const f of hot){f.style.scale='';f.classList.remove('hot')}hot.clear()}}else ly=scrollY;
   requestAnimationFrame(loop)})(performance.now())})();
 render();tick();
