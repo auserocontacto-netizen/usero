@@ -1682,7 +1682,9 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
   if(!light&&cv.parentNode===document.body){}/* en la portada el fondo lo pone el color de la copia */
   document.documentElement.appendChild(ov);ks();
   /* si el navegador lo permite, la copia sigue al scroll desde la tarjeta gráfica (sin retraso ni temblores) */
-  let SDA=window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');let stl=null;
+  /* MODO-MOVIL-FIJO: en móvil la página no se mueve durante el cambio de modo (Safari desplazaba la página y la copia se descolocaba) */
+  const CO=matchMedia('(pointer:coarse)').matches,blk=e=>e.preventDefault();if(CO){addEventListener('touchmove',blk,{passive:false});addEventListener('wheel',blk,{passive:false})}
+  let SDA=!CO&&window.CSS&&CSS.supports&&CSS.supports('animation-timeline: scroll()');let stl=null;
   if(SDA){const se=document.scrollingElement||document.documentElement,mx=Math.max(0,se.scrollHeight-se.clientHeight);stl=document.createElement('style');
    stl.textContent=`@keyframes mdxA{from{transform:translateY(0)}to{transform:translateY(${-mx}px)}}@keyframes mdxB{from{transform:translateY(${-sy0}px)}to{transform:translateY(${mx-sy0}px)}}
    .mdx>main{animation:mdxA linear both;animation-timeline:scroll(root block)}.mdx .cavebg .mbs{animation:mdxB linear both;animation-timeline:scroll(root block)}`;document.head.appendChild(stl);cl.style.transform=''}
@@ -1699,12 +1701,12 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
   Promise.all(FRM.map(u=>{const im=new Image();im.src=u.slice(4,-1);return im.decode?im.decode().catch(()=>{}):Promise.resolve()})).then(()=>{t0=performance.now();anim=requestAnimationFrame(f)});
   function f(now){const p=Math.min(1,(now-t0)/D);
    /* la copia sigue a la cámara: si haces scroll durante el efecto, se mueve contigo (el fondo se queda quieto como en la página) */
-   if(!SDA){const y=scrollY;cl.style.transform=`translateY(${-y}px)`;if(bgm)bgm.style.top=(bt0+y-sy0)+'px'}
+   if(CO){if(Math.abs(scrollY-sy0)>1)scrollTo(0,sy0);cl.style.transform=`translateY(${-sy0}px)`}else if(!SDA){const y=scrollY;cl.style.transform=`translateY(${-y}px)`;if(bgm)bgm.style.top=(bt0+y-sy0)+'px'}
    const k=Math.min(K,Math.floor(p*K+.0001));if(k!==fi||p>=1){fi=k;
     /* cada bloque de 4px: se queda la copia vieja hasta su momento; después pestañea entre viejo y nuevo y desaparece */
     for(const[o,n]of BUGP){const q=n.getContext('2d');if(n.width!==o.width)n.width=o.width;if(n.height!==o.height)n.height=o.height;q.clearRect(0,0,n.width,n.height);try{q.drawImage(o,0,0)}catch(e){}n.style.transform=o.style.transform;n.style.filter='invert(1)'}
     ov.style.webkitMaskImage=ov.style.maskImage=FRM[k]}
-   if(p<1)anim=requestAnimationFrame(f);else{ov.remove();if(stl)stl.remove();busyM=false}}btn()}
+   if(p<1)anim=requestAnimationFrame(f);else{ov.remove();if(stl)stl.remove();busyM=false;if(CO){removeEventListener('touchmove',blk);removeEventListener('wheel',blk)}}}btn()}
  function btn(){const b=document.querySelector('nav .mode');if(b){b.setAttribute('aria-label',L?'Cambiar a modo oscuro':'Cambiar a modo claro');b.classList.toggle('on',L)}}
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('nav .mode');if(!b)return;e.preventDefault();set(!L)});
  function tick(now){gb.clearRect(0,0,bk.width,bk.height);B=B.filter(b=>now<b.e);for(const b of B){if(now<b.s||Math.random()<.18)continue;const k=1-(now-b.s)/(b.e-b.s);gb.globalAlpha=Math.min(1,k*1.6);gb.fillStyle=b.c;gb.fillRect(b.x,b.y,b.w,b.h)}gb.globalAlpha=1;raf=B.length?requestAnimationFrame(tick):0;if(!raf){gb.clearRect(0,0,bk.width,bk.height);bk.style.display='none'}}
