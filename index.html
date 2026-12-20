@@ -1291,7 +1291,12 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
   if(side==='top')pts.push([W,-10],[0,-10]);else if(side==='bottom')pts.push([W,H+10],[0,H+10]);else if(side==='left')pts.push([-10,H],[-10,0]);else pts.push([W+10,H],[W+10,0]);return pts}
  function paintBlur(){if(!BX)return;const a=BX.a,b=BX.b,ga=a.getContext('2d'),gb=b.getContext('2d'),sa=1;ga.clearRect(0,0,a.width,a.height);
   for(const C of CV)ga.drawImage(C.cv,0,0,a.width,a.height);gb.clearRect(0,0,b.width,b.height);gb.drawImage(a,0,0,b.width,b.height)}
- function paintCave(){for(const C of CV){const c=C.cv,r=C.n==='cnear'?.5:1;c.width=Math.round((W+120)*r);c.height=Math.round((H+120)*r);c.style.width=(W+120)+'px';c.style.height=(H+120)+'px';const g=C.g;g.setTransform(r,0,0,r,60*r,60*r);g.clearRect(-60,-60,W+120,H+120)}
+ /* FLUIDEZ-CUEVA: la cueva se pinta una vez por tamaño de pantalla y se reutiliza al cambiar de página (antes ~0,5 s en cada entrada) */
+ let CVK='',CVC=null;
+ function paintCave(){const key=Math.round(W)+'x'+Math.round(H);
+  if(CVC&&CVK===key){for(let j=0;j<CV.length;j++){const C=CV[j],c=C.cv,b=CVC[j];c.width=b.width;c.height=b.height;c.style.width=(W+120)+'px';c.style.height=(H+120)+'px';const g=C.g;g.setTransform(1,0,0,1,0,0);g.drawImage(b,0,0);g.setTransform(C.n==='cnear'?.5:1,0,0,C.n==='cnear'?.5:1,60*(C.n==='cnear'?.5:1),60*(C.n==='cnear'?.5:1))}return}
+  paintCave0();CVK=key;CVC=CV.map(C=>{const b=document.createElement('canvas');b.width=C.cv.width;b.height=C.cv.height;b.getContext('2d').drawImage(C.cv,0,0);return b})}
+ function paintCave0(){for(const C of CV){const c=C.cv,r=C.n==='cnear'?.5:1;c.width=Math.round((W+120)*r);c.height=Math.round((H+120)*r);c.style.width=(W+120)+'px';c.style.height=(H+120)+'px';const g=C.g;g.setTransform(r,0,0,r,60*r,60*r);g.clearRect(-60,-60,W+120,H+120)}
   const lx=W*.62,ly=H*.4;
   {const g=CV[0].g;/* fondo: oscuridad con una boca de luz lejana, niebla y rocas lejanas veladas */
    g.fillStyle='#070605';g.fillRect(-60,-60,W+120,H+120);
@@ -1326,7 +1331,7 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
   case'spore':q.fillStyle=`rgba(${WC},${(.4+.5*Lt).toFixed(2)})`;q.beginPath();q.arc(0,0,1.8,0,7);q.fill();break;
   default:q.fillStyle=body;q.beginPath();q.arc(0,0,1.4,0,7);q.fill();q.beginPath();q.ellipse(-2,-1.5,2.2,1,-.6+fl,0,7);q.fill();q.beginPath();q.ellipse(2,-1.5,2.2,1,.6-fl,0,7);q.fill()}
   q.restore();const D=S*K*Math.max(1,b.z/1.3);b.age=(b.age||0)+1/60;g.globalAlpha=Math.min(1,b.age/.8);g.drawImage(sp,Math.round(b.x-D/2),Math.round(b.y-D/2),D,D);g.globalAlpha=1;return Lt*Math.min(1,b.age/.8)}
- function frame(now){raf=requestAnimationFrame(frame);if(!host||!document.body.contains(host)){stop();return}const scr=now-scT<220;
+ function frame(now){raf=requestAnimationFrame(frame);if(!host||!document.body.contains(host)){stop();return}if(document.documentElement.classList.contains('tr')&&FL){FL=now;return}/* FLUIDEZ-PASO: quietos mientras se desliza la página */const scr=now-scT<220;
   /* movimiento de cámara en todos los fotogramas, suavizado según el tiempo real: sin tirones */
   const fdt=Math.min(.1,(now-(FL||now))/1000);FL=now;const kc=1-Math.pow(.05,fdt),ks=1-Math.pow(.007,fdt);
   cmx+=(mx-cmx)*kc;cmy+=(my-cmy)*kc;
@@ -1379,7 +1384,12 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
  addEventListener('resize',()=>{if(host){size();paintBlur()}});
  /* foto fija de un bicho de la cueva, dibujado exactamente igual que en el fondo */
  function snap(k,tint,lit,t){const c=document.createElement('canvas');c.width=c.height=S*K;const b={k,z:1.3,lit,d:1,tint,ph:0,fq:0,blink:0,x:S*K/2,y:S*K/2,age:9};drawBug(c.getContext('2d'),b,t,null);return c}
- return{start,hold:b=>{HOLD=b},snap,inv:b=>{INV=!!b}}})();
+ /* FLUIDEZ-CUEVA: se pinta por adelantado en un momento libre, así la primera entrada en un proyecto tampoco se atasca */
+ function warm(){if(made||CVC)return;const aw=Math.round(app.getBoundingClientRect().width);if(!aw)return;const w0=W,h0=H;W=aw;H=innerHeight;
+  const keep=CV.map(C=>[C.cv,C.g]);for(const C of CV){C.cv=document.createElement('canvas');C.g=C.cv.getContext('2d')}
+  try{paintCave()}catch(e){}CV.forEach((C,i)=>{C.cv=keep[i][0];C.g=keep[i][1]});W=w0;H=h0}
+ return{start,warm,hold:b=>{HOLD=b},snap,inv:b=>{INV=!!b}}})();
+setTimeout(()=>{const f=()=>{try{MUSFX.warm()}catch(e){}};window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):f()},2200);
 /* textura de píxeles como la del lettering: motas cuadradas oscuras, naranjas y claras */
 (()=>{const c=document.createElement('canvas'),S=96;c.width=c.height=S;const g=c.getContext('2d');
  for(let i=0;i<S*S*.16;i++){const x=Math.floor(Math.random()*S),y=Math.floor(Math.random()*S),r=Math.random();
@@ -1547,7 +1557,10 @@ function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){window.__YR=Da
   B=app.animate([{transform:`translate3d(${dir*dx}px,0,0)`},{transform:'translate3d(0,0,0)'}],{duration:D,easing:E,fill:'both'});
  A.pause();B.pause();
  /* arrancan cuando el primer fotograma (el más pesado: pintar la página nueva y la copia) ya está en pantalla, así no se come el principio del movimiento */
- requestAnimationFrame(()=>requestAnimationFrame(()=>{const t0=document.timeline.currentTime;A.startTime=t0;B.startTime=t0}));
+ /* FLUIDEZ-PASO: antes de deslizar se decodifican las imágenes visibles de la página nueva (máx. 150 ms): no se atasca a mitad */
+ {const vis=[...app.querySelectorAll('img')].filter(im=>{const r=im.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth*2}).slice(0,10);
+  const go2=()=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const t0=document.timeline.currentTime;A.startTime=t0;B.startTime=t0}));
+  if(!vis.length)go2();else{let done=false;const f=()=>{if(!done){done=true;go2()}};Promise.all(vis.map(im=>im.decode?im.decode().catch(()=>{}):0)).then(f);setTimeout(f,150)}}
  {const fh=!(from||'#/').split('/')[1],th=!(lastH||'#/').split('/')[1];if(fh!==th)PEEK.slide(fh?0:-dx,fh?-dx:0,D,E)}
  try{GUY.slide(-dir*dx,D,E)}catch(e){}
  B.finished.then(()=>{B.cancel();gh.remove();document.documentElement.classList.remove('tr');SY=scrollY;busy=false})}
@@ -2039,7 +2052,7 @@ function tick(){
  cur.style.translate=`${cx-CW/2}px ${cy-CH/2}px`;if(window.LUPC)LUPC.style.translate=`${Math.round(mx-26)}px ${Math.round(my-15)}px`;
  if(fishOn){const mr=app.getBoundingClientRect();const cs=cur.offsetWidth,lx2=cx-mr.left-cs/2,ly2=cy-mr.top-cs/2;fimg.setAttribute('x',lx2);fimg.setAttribute('y',ly2);fimg.setAttribute('width',cs);fimg.setAttribute('height',cs);fdm.setAttribute('x',lx2);fdm.setAttribute('y',ly2);fdm.setAttribute('width',cs);fdm.setAttribute('height',cs);fdm.setAttribute('scale',cs/2);
   if(lastTop!==mr.top){lastTop=mr.top;ffl.setAttribute('y',-mr.top-50);ffl.setAttribute('height',innerHeight+100);ffl.setAttribute('width',mr.width+10);ffl.setAttribute('x',-5)}}
- if(lt&&R0.bottom>0&&R0.top<innerHeight&&(FINE||ltCanvas(lt)||(LTF=!LTF))){
+ if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&(FINE||ltCanvas(lt)||(LTF=!LTF))){
   /* en móvil el puntero se simula solo cuando no se toca la pantalla */
   const R=R0,N=48,rot=false,asp=innerHeight/innerWidth,tall=lt.closest('.ab')?0:Math.max(0,Math.min(1,(asp-.7)/1.4)),Lw=rot?R.height:R.width,Lh=rot?R.width:R.height,Cx=R.left+R.width/2,Cy=R.top+R.height/2,t=performance.now()/1000;
   let px=mx,py=my,mv=moved;if(!FINE&&performance.now()-lastTouch>2500){mv=true;const ph=t*.35;if(rot){px=Cx+Math.sin(t*.9)*R.width*.25;py=Cy+Math.sin(ph*2.1)*R.height*.48}else{px=Cx+Math.sin(ph*2.1)*R.width*.48;py=Cy+Math.sin(t*.9)*R.height*.25}}
@@ -2048,12 +2061,13 @@ function tick(){
   const ux=rot?-(py-Cy):px-Cx,uy=rot?(px-Cx):py-Cy,k=Math.min(SCY/innerHeight,1),nx=Math.max(-.5,Math.min(.5,mx/innerWidth-.5)),ny=Math.max(-.5,Math.min(.5,my/innerHeight-.5));
   /* en móvil, una vez terminada la entrada, el lettering se dibuja en un único lienzo con exactamente las mismas tiras y
      movimientos: mucho más fluido que mover 96 piezas sueltas */
-  const LCv=!FINE&&ltCanvas(lt);
+  /* FLUIDEZ-LETTERING: también en ordenador se pinta en un solo lienzo (antes 96 piezas con imágenes enormes) */
+  const LCv=ltCanvas(lt);
   if(LCv){const c=LCv,g=c.g,dp=c.dp,Wb=c.w,Hb=c.h,sw=Wb/N,sY=tall>0?1+tall*(1.6+Math.sin(t*.8)*.35):1,tY=tall>0?Math.sin(t*.5)*6*tall:0,light=document.body.classList.contains('nb');
    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.cv.width,c.cv.height);
    for(let ri=0;ri<2;ri++){const o=ri?1:1.5,im=ri?(light?c.wi:c.w0):c.g0;if(!im)continue;const iw=im.width/N,ih=im.height;
     const SN=LSN[ri];for(let i=0;i<N;i++){const dx=ux-(-Lw/2+(i+.5)/N*Lw),dy=uy,q=Math.min(Math.hypot(dx,dy*.6)/(Lw*.36),1),n0=mv?(1+Math.cos(Math.PI*q))/2:0,n=(SN[i]+=(n0-SN[i])*(n0>SN[i]?.14:.045)),w=Math.sin(t*1.3+i*.35)*3*o;
-     g.setTransform(dp,0,0,dp,0,c.pad*dp);if(!ri){g.translate(Wb/2,Hb/2);g.scale(1,sY);g.translate(0,tY);g.translate(-Wb/2,-Hb/2)}
+     g.setTransform(dp,0,0,dp,0,c.pad*dp);if(!ri){if(FINE)g.translate(nx*-30,ny*-22);g.translate(Wb/2,Hb/2);g.scale(1,sY);g.translate(0,tY);g.translate(-Wb/2,-Hb/2)}
      const x0=i*sw,ox=x0+(sw+3)/2;g.translate(ox,Hb/2);g.translate(0,w-dy*.07*n*o);g.scale(1,1+n*.32*o);g.transform(1,0,Math.tan(dx*.02*n*o*Math.PI/180),1,0,0);g.rotate(k*(i-N/2)*.5*o*Math.PI/180);g.translate(-ox,-Hb/2);
      g.drawImage(im,i*iw,0,iw,ih,x0,0,sw+3,Hb)}}
    /* el lienzo sustituye a las piezas solo cuando ya está pintado: sin fotograma vacío */
@@ -2333,7 +2347,7 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
     }}g.setTransform(D,0,0,D,0,0);
  }
  (function loop(now){if(!T||!app.contains(T)){const t=app.querySelector('.tape');if(t)setup(t);else T=null}
-  if(T&&vis)draw(now);else{last=now;ly=scrollY}requestAnimationFrame(loop)})(performance.now())})();
+  if(T&&vis&&!document.documentElement.classList.contains('tr'))draw(now);else{last=now;ly=scrollY}requestAnimationFrame(loop)})(performance.now())})();
 /* lucecita con alas que sigue al cursor */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const c=document.getElementById('fae'),g=c.getContext('2d');let W,H,D=1;
