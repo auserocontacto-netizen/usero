@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
 <title>USERO · Diseño gráfico y música electrónica</title><meta name="claude:search" content="Portfolio experimental de Ángel Usero (USERO), diseñador gráfico y músico. Carteles, vídeos, música y proyectos culturales en una web oscura con fondo de cueva animado, bichos de luz y acentos naranjas, con modo claro. Se navega por un índice de secciones y fichas de cada pieza.">
 <link rel="icon" href="img/logo.webp">
 <!-- SEO-COMPARTIR: descripción, vista previa al compartir el enlace, icono de inicio y color de la barra del navegador -->
@@ -1054,7 +1055,12 @@ nav .lang b{font-weight:400;opacity:.4;transition:opacity .25s,color .25s}
 nav .lang b.on{opacity:1;color:#ff5500}
 nav .lang:hover b{opacity:1}nav .lang:hover b.on{color:#ff5500}
 @media(max-width:800px){nav .lang{flex-direction:row;gap:5px;width:62px!important}}
+
+/* MOVIL-VIDEO-FIJO: en el móvil, el marco del vídeo que suena deja de flotar: el vídeo va pegado a la página al hacer scroll, sin bailar ni retrasarse */
+@media (pointer:coarse){.scr.yt.on{animation-play-state:paused!important}}
 </style>
+<script>/* FLUIDEZ-SCROLL-MOVIL: mientras se desliza el dedo, el lettering no se redibuja (va con la página igual): todo el tiempo para el scroll */addEventListener('scroll',()=>{window.__LSC=performance.now()},{passive:true});</script>
+<script>/* MOVIL-VIDEO: iPhone/iPad (también los iPad que se presentan como Mac) */window.__IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);</script>
 </head>
 <body><script>
 /* YT-ALTA-CALIDAD: miniaturas en máxima resolución; si un vídeo no la tiene, se usa la siguiente */
@@ -1900,7 +1906,7 @@ new MutationObserver(()=>HLTRK()).observe(document.getElementById('app'),{childL
 /* los discos en YouTube también se ven dentro de la web: se abren en un reproductor encima de la página */
 (function(){let M=null;const close=()=>{if(!M)return;const m=M;M=null;m.animate([{opacity:1},{opacity:0}],{duration:500,easing:'ease-in-out'}).finished.then(()=>m.remove())};
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[data-ytv]');if(a&&a.dataset.ytv){e.preventDefault();e.stopPropagation();close();if(!au.paused)au.pause();
-   const v=a.dataset.ytv,l=a.dataset.ytl;M=document.createElement('div');M.className='ytm';M.innerHTML=`<div class="ytmb"><div class="scr yt on" data-yt="${v}"><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0&enablejsapi=1${l?'&list='+l:''}${/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''}" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button type="button" class="ytmx" aria-label="Cerrar">×</button></div>`;
+   const v=a.dataset.ytv,l=a.dataset.ytl;M=document.createElement('div');M.className='ytm';M.innerHTML=`<div class="ytmb"><div class="scr yt on" data-yt="${v}"><iframe src="https://www.youtube-nocookie.com/embed/${v}?autoplay=1&rel=0&playsinline=1&enablejsapi=1${l?'&list='+l:''}${/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''}" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><button type="button" class="ytmx" aria-label="Cerrar">×</button></div>`;
    app.appendChild(M);M.animate([{opacity:0},{opacity:1}],{duration:900,easing:'ease-in-out'});M.querySelector('.ytmb').animate([{opacity:0,transform:'translateY(30px) scale(.6)'},{opacity:1,transform:'translateY(-4px) scale(1.045)',offset:.62},{opacity:1,transform:'scale(.99)',offset:.82},{opacity:1,transform:'none'}],{duration:1150,easing:'cubic-bezier(.3,0,.2,1)'});return}
   if(M&&(e.target.closest('.ytmx')||e.target===M)){e.preventDefault();close()}},true);
  addEventListener('keydown',e=>{if(e.key==='Escape')close()});addEventListener('hashchange',()=>{if(M){M.remove();M=null}})})();
@@ -1934,7 +1940,7 @@ const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.a
  function stop(){if(!cur)return;cur.w.remove();if(cur.a&&cur.a.isConnected)cur.a.classList.remove('on');cur=null;cancelAnimationFrame(raf);raf=0}
  function play(yv){if(typeof yv==='string')yv=findA(yv)||{dataset:{yt:yv},classList:{add(){}},isConnected:false};const id=yv.dataset.yt;if(cur&&cur.id===id){if(yv.isConnected){cur.a=yv;yv.classList.add('on')}return}stop();yv.classList.add('on');
   const w=document.createElement('div');w.className='ytw';w.dataset.yt=id;
-  w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1${matchMedia('(pointer:coarse)').matches?'&mute=1':''}&rel=0&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&enablejsapi=1${/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''}" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="ifs" title="Clic para usar el reproductor"></div><button type="button" class="pipx" aria-label="Cerrar vídeo">×</button>`;
+  w.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1${window.__IOS?'&mute=1':''}&rel=0&playsinline=1&controls=0&disablekb=1&fs=0&iv_load_policy=3&modestbranding=1&enablejsapi=1${/^https?:$/.test(location.protocol)?'&origin='+encodeURIComponent(location.origin):''}" title="Vídeo" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="ifs" title="Clic para usar el reproductor"></div><button type="button" class="pipx" aria-label="Cerrar vídeo">×</button>`;
   L.appendChild(w);DKSZ(w);cur={id,w,a:yv.isConnected?yv:null};if(!raf)raf=requestAnimationFrame(place);place()}
  /* al volver a una página con ese vídeo, su marco queda marcado como en reproducción */
  new MutationObserver(()=>{if(cur&&(!cur.a||!cur.a.isConnected)){const a=findA(cur.id);if(a){cur.a=a;a.classList.add('on')}}}).observe(document.getElementById('app'),{childList:true});
@@ -2038,7 +2044,7 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
   if(!d.info)return;const inf=d.info;if(inf.playerState!=null)REAL=inf.playerState===1;
   if(inf.duration)dur=inf.duration;
   if(f===ext&&(inf.playerState===-1||inf.playerState===5||inf.playerState===3)&&playing){clearTimeout(WD);WD=setTimeout(()=>{if(ext===f&&playing&&!REAL){playing=false;sy()}},7000)}
-  if(inf.playerState===1){document.querySelectorAll('.ytw.tapplay').forEach(x=>{if(x.contains(f))x.classList.remove('tapplay')});try{cmd(f,'setVolume',[Math.round((window.__VOL||0)*100)]);if(matchMedia('(pointer:coarse)').matches&&!window.__UNM){cmd(f,'mute');document.querySelectorAll('.ytw').forEach(x=>{if(x.contains(f))x.classList.add('mutd')})}else cmd(f,window.__VOL?'unMute':'mute')}catch(_){}clearTimeout(WD);document.querySelectorAll('.ytw.stuck').forEach(x=>x.classList.remove('stuck'));if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(22px) scale(.9)'},{opacity:1,transform:'translateY(-3px) scale(1.02)',offset:.65},{opacity:1,transform:'none'}],{duration:850,easing:'cubic-bezier(.3,0,.2,1)'})}sy()}}
+  if(inf.playerState===1){document.querySelectorAll('.ytw.tapplay').forEach(x=>{if(x.contains(f))x.classList.remove('tapplay')});try{cmd(f,'setVolume',[Math.round((window.__VOL||0)*100)]);if(window.__IOS&&!window.__UNM){cmd(f,'mute');document.querySelectorAll('.ytw').forEach(x=>{if(x.contains(f))x.classList.add('mutd')})}else cmd(f,window.__VOL?'unMute':'mute')}catch(_){}clearTimeout(WD);document.querySelectorAll('.ytw.stuck').forEach(x=>x.classList.remove('stuck'));if(ext!==f||!playing){if(!au.paused)au.pause();try{SCX.pause()}catch(_){}ext=f;playing=true;ui(f,inf);if(mp.hidden){mp.hidden=false;mp.animate([{opacity:0,transform:'translateY(22px) scale(.9)'},{opacity:1,transform:'translateY(-3px) scale(1.02)',offset:.65},{opacity:1,transform:'none'}],{duration:850,easing:'cubic-bezier(.3,0,.2,1)'})}sy()}}
   else if((inf.playerState===2||inf.playerState===0)&&f===ext){/* FIX-VIDEO-SIGUE: si el vídeo se pausa solo justo al cambiar de sección (sin que lo hayas pausado tú), se reanuda */if(inf.playerState===2&&playing&&Date.now()-(window.__UP||0)>3000&&(()=>{const n=Date.now();window.__RS=(window.__RS||[]).filter(t=>n-t<10000);if(window.__RS.length>=3)return false;window.__RS.push(n);return true})()){/* VIDEO-NO-SE-PARA: una pausa que no has pedido tú (cambio de página, ventana flotante…) se reanuda siempre */cmd(f,'playVideo');return}playing=false;sy();/* AL-ACABAR: al terminar el vídeo/canción suena la siguiente */if(inf.playerState===0&&Date.now()-(window.__AN||0)>2500){window.__AN=Date.now();setTimeout(()=>{try{if(!playing&&!REAL)MNEXT()}catch(_){}},450)}}
   if(f===ext&&inf.currentTime!=null&&dur)$('#mpf').style.width=(inf.currentTime/dur*100)+'%'});
  au.addEventListener('play',()=>{if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext');load(ti)}});
@@ -2098,7 +2104,7 @@ function ltCanvas(lt){let c=LTC.get(lt);if(c===null)return null;
   const cv=document.createElement('canvas');cv.className='ltc';lt.appendChild(cv);c={cv,g:cv.getContext('2d'),g0:null,w0:null,wi:null,w:0,h:0,dp:1};LTC.set(lt,c);
   const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=t}catch(e){c.wi=wI}};
   gI.onload=wI.onload=ready;ready();
-  const sz=()=>{const r=lt.getBoundingClientRect();c.dp=Math.min(2,devicePixelRatio||1);c.w=r.width;c.h=r.height;const pad=Math.round(r.height*.9);c.pad=pad;cv.width=Math.round(r.width*c.dp);cv.height=Math.round((r.height+pad*2)*c.dp);cv.style.top=-pad+'px';cv.style.height=(r.height+pad*2)+'px'};sz();new ResizeObserver(sz).observe(lt)}
+  const sz=()=>{const r=lt.getBoundingClientRect();c.dp=Math.min(FINE?2:1.5,devicePixelRatio||1);c.sk='';c.w=r.width;c.h=r.height;const pad=Math.round(r.height*.9);c.pad=pad;cv.width=Math.round(r.width*c.dp);cv.height=Math.round((r.height+pad*2)*c.dp);cv.style.top=-pad+'px';cv.style.height=(r.height+pad*2)+'px'};sz();new ResizeObserver(sz).observe(lt)}
  if(!c.g0)return null;return c}
 function ltMeasure(){if(!LT)return;const r=LT.getBoundingClientRect();LTR={x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}}
 addEventListener('resize',()=>requestAnimationFrame(ltMeasure));
@@ -2110,7 +2116,7 @@ function tick(){
  if(fishOn){const mr=app.getBoundingClientRect();const cs=cur.offsetWidth,lx2=cx-mr.left-cs/2,ly2=cy-mr.top-cs/2;fimg.setAttribute('x',lx2);fimg.setAttribute('y',ly2);fimg.setAttribute('width',cs);fimg.setAttribute('height',cs);fdm.setAttribute('x',lx2);fdm.setAttribute('y',ly2);fdm.setAttribute('width',cs);fdm.setAttribute('height',cs);fdm.setAttribute('scale',cs/2);
   if(lastTop!==mr.top){lastTop=mr.top;ffl.setAttribute('y',-mr.top-50);ffl.setAttribute('height',innerHeight+100);ffl.setAttribute('width',mr.width+10);ffl.setAttribute('x',-5)}}
  /* FLUIDEZ-REPOSO: sin mover el ratón o el dedo (1,5 s), el lettering se redibuja a 30 fps; al moverse, a 60 */{const nw=performance.now();if(mx!==window.__PMX||my!==window.__PMY){window.__PMX=mx;window.__PMY=my;window.__LMV=nw}}
- if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&(performance.now()-(window.__LMV||0)<1500?(FINE||ltCanvas(lt)||(LTF=!LTF)):(LTF=!LTF))){
+ if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&(FINE||performance.now()-(window.__LSC||0)>180)&&(performance.now()-(window.__LMV||0)<1500&&FINE?true:(LTF=!LTF))){
   /* en móvil el puntero se simula solo cuando no se toca la pantalla */
   const R=R0,N=48,rot=false,asp=innerHeight/innerWidth,tall=lt.closest('.ab')?0:Math.max(0,Math.min(1,(asp-.7)/1.4)),Lw=rot?R.height:R.width,Lh=rot?R.width:R.height,Cx=R.left+R.width/2,Cy=R.top+R.height/2,t=performance.now()/1000;
   let px=mx,py=my,mv=moved;if(!FINE&&performance.now()-lastTouch>2500){mv=true;const ph=t*.35;if(rot){px=Cx+Math.sin(t*.9)*R.width*.25;py=Cy+Math.sin(ph*2.1)*R.height*.48}else{px=Cx+Math.sin(ph*2.1)*R.width*.48;py=Cy+Math.sin(t*.9)*R.height*.25}}
@@ -2123,7 +2129,9 @@ function tick(){
   const LCv=ltCanvas(lt);
   if(LCv){const c=LCv,g=c.g,dp=c.dp,Wb=c.w,Hb=c.h,sw=Wb/N,sY=tall>0?1+tall*(1.6+Math.sin(t*.8)*.35):1,tY=tall>0?Math.sin(t*.5)*6*tall:0,light=document.body.classList.contains('nb');
    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.cv.width,c.cv.height);
-   for(let ri=0;ri<2;ri++){const o=ri?1:1.5,im=ri?(light?c.wi:c.w0):c.g0;if(!im)continue;const iw=im.width/N,ih=im.height;
+   /* FLUIDEZ-LIENZO: las dos capas del lettering se guardan ya escaladas al tamaño del lienzo */
+   const SK=Math.round(Wb*dp)+'x'+Math.round(Hb*dp);if(c.sk!==SK){c.sk=SK;const sc=im=>{if(!im)return null;const t=document.createElement('canvas');t.width=Math.round(Wb*dp);t.height=Math.round(Hb*dp);const q=t.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(im,0,0,t.width,t.height);return t};c.sg=sc(c.g0);c.sw=sc(c.w0);c.swi=sc(c.wi)}
+   for(let ri=0;ri<2;ri++){const o=ri?1:1.5,im=ri?(light?c.swi:c.sw):c.sg;if(!im)continue;const iw=im.width/N,ih=im.height;
     const SN=LSN[ri];for(let i=0;i<N;i++){const dx=ux-(-Lw/2+(i+.5)/N*Lw),dy=uy,q=Math.min(Math.hypot(dx,dy*.6)/(Lw*.36),1),n0=mv?(1+Math.cos(Math.PI*q))/2:0,n=(SN[i]+=(n0-SN[i])*(n0>SN[i]?.14:.045)),w=Math.sin(t*1.3+i*.35)*3*o;
      g.setTransform(dp,0,0,dp,0,c.pad*dp);if(!ri){if(FINE)g.translate(nx*-30,ny*-22);g.translate(Wb/2,Hb/2);g.scale(1,sY);g.translate(0,tY);g.translate(-Wb/2,-Hb/2)}
      const x0=i*sw,ox=x0+(sw+3)/2;g.translate(ox,Hb/2);g.translate(0,w-dy*.07*n*o);g.scale(1,1+n*.32*o);g.transform(1,0,Math.tan(dx*.02*n*o*Math.PI/180),1,0,0);g.rotate(k*(i-N/2)*.5*o*Math.PI/180);g.translate(-ox,-Hb/2);
