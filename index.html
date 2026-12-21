@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612211943">
+<meta name="usero-build" content="202612211955">
 <script>/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -1594,7 +1594,7 @@ function render(){
     const mt=parseFloat(getComputedStyle(n).marginTop)||0;n.style.marginTop=(mt+q.top-n.getBoundingClientRect().top)+'px';const mb=parseFloat(getComputedStyle(n).marginBottom)||0;n.style.marginBottom=(mb+H0-document.documentElement.scrollHeight)+'px'}}
   for(const c of sec.children){if(c.classList.contains('mbg'))continue;const cs=getComputedStyle(c);if(cs.position==='static')c.style.position='relative';if(cs.zIndex==='auto'||+cs.zIndex<1)c.style.zIndex=1}}}
  if(!r&&PIX){const k=PIX;PIX=null;setTimeout(()=>openIXOn(k,true),busy?560:80)}
- if(!r||r==='yo'){/* SIN-CUEVA-EN-PORTADA: por si algún navegador (Instagram) dejara restos del fondo de cueva */document.querySelectorAll('canvas.mfx').forEach(c=>{if(!c.closest('#app .cavebg'))c.remove()});document.querySelectorAll('body>.ghost,body>.xfg').forEach(e=>{if(!busy)e.remove()})}
+ if(!r)try{window.__NOCAVE()}catch(e){}if(!r||r==='yo'){/* SIN-CUEVA-EN-PORTADA: por si algún navegador (Instagram) dejara restos del fondo de cueva */document.querySelectorAll('canvas.mfx').forEach(c=>{if(!c.closest('#app .cavebg'))c.remove()});document.querySelectorAll('body>.ghost,body>.xfg').forEach(e=>{if(!busy)e.remove()})}
  MUSFX.start();try{WEAR.attach()}catch(e){}try{PEEK.want(!r)}catch(e){}setTimeout(pix,60);setTimeout(glow,80);if(typeof GUY!=='undefined')GUY.nav();if(typeof sync==='function')sync();/* CHISPA-WIP */try{WIP(r==='p'&&pr&&pr.id==='chispa')}catch(_){}
 document.title=(r==='p'&&pr?pr.t+' · USERO':SEC[r]?SEC[r].t+' · USERO':'USERO · Diseño gráfico y música electrónica');
 }
@@ -1627,7 +1627,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';/* altura r
 (function samp(){if(!busy)SY=SCY;requestAnimationFrame(samp)})();
 /* NAV-ANTIBLOQUEO: si un cambio de página se queda a medias (animación cancelada, error, pestaña en segundo plano...),
    a los 5 s se limpia solo: fuera la copia, fuera el estado de transición y se vuelve a poder navegar y hacer clic */
-{let t0=0;setInterval(()=>{/* RESTOS-FUERA: si no hay ningún cambio de página en marcha y queda una copia de transición o el estado de transición (pasa en el navegador de Instagram), se quita */if(!busy){const H=document.documentElement;document.querySelectorAll('body>.ghost,body>.xfg,body>.rwd').forEach(e=>{if(!e._sk){e._sk=1;return}e.remove()});if(H.classList.contains('tr')||H.classList.contains('xf')){if(!H._sk){H._sk=1}else{H._sk=0;H.classList.remove('tr','xf')}}else H._sk=0}
+window.__NOCAVE=()=>{/* SIN-CUEVA-PORTADA: en la portada no puede haber nada de fondo de cueva */const h=location.hash;if(h&&h!=='#/'&&h!=='#')return;document.querySelectorAll('#app .mbg,#app canvas.mfx,body>canvas.mfx').forEach(e=>e.remove());document.querySelectorAll('#app .cavebg').forEach(e=>e.classList.remove('cavebg'))};{let t0=0;setInterval(()=>{/* RESTOS-FUERA: si no hay ningún cambio de página en marcha y queda una copia de transición o el estado de transición (pasa en el navegador de Instagram), se quita */if(!busy){try{window.__NOCAVE()}catch(e){}const H=document.documentElement;document.querySelectorAll('body>.ghost,body>.xfg,body>.rwd').forEach(e=>{if(!e._sk){e._sk=1;return}e.remove()});if(H.classList.contains('tr')||H.classList.contains('xf')){if(!H._sk){H._sk=1}else{H._sk=0;H.classList.remove('tr','xf')}}else H._sk=0}
  if(!busy||document.hidden){t0=0;return}if(!t0){t0=performance.now();return}if(performance.now()-t0<5000)return;t0=0;
  try{document.querySelectorAll('body>.ghost,body>.xfg,body>.rwd').forEach(e=>e.remove());const H=document.documentElement;H.classList.remove('tr','xf');app.getAnimations().forEach(a=>{try{a.cancel()}catch(e){}});app.style.transform='';try{MUSFX.hold(false)}catch(e){}try{$('#dd').classList.remove('noanim')}catch(e){}SY=scrollY}catch(e){}
  busy=false;const nh=location.hash||'#/';if(nh!==lastH){try{render();lastH=nh}catch(e){}}},500)}
