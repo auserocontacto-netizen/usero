@@ -1500,8 +1500,8 @@ function sobre(){
      <div class="y2r"><b>Actualmente</b><span>Desarrollo proyectos musicales y culturales desde la producción, la programación y la organización de eventos, y lo compagino con el diseño gráfico y proyectos propios como USERO y Chispa!.</span></div>
     </div>
    <div class="y2b rv"><div class="y2h">Disciplinas</div>
-    <div class="y2d"><div><div class="y2s">Diseño</div><span>Cartelería</span><span>Diseño editorial</span><span>Tipografía y lettering</span><span>Imagen y comunicación visual</span></div>
-     <div><div class="y2s">Música y cultura</div><span>Producción musical</span><span>DJ y selección musical</span><span>Programación de eventos</span><span>Proyectos culturales</span></div></div></div>
+    <div class="y2d"><div><div class="y2s">Diseño</div><span>Cartelería</span><span>Diseño editorial</span><span>Tipografía y lettering</span><span>Imagen y comunicación visual</span><span>Diseño y desarrollo web</span></div>
+     <div><div class="y2s">Música y cultura</div><span>Producción musical</span><span>DJ y selección musical</span><span>Programación de eventos</span><span>Proyectos culturales</span><span>Sound design</span></div></div></div>
   </div>
   <div class="y2f rv">Música, diseño y cultura independiente: formas de expresión que conviven y se influyen.</div>
 </div>
@@ -2593,5 +2593,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   go('#/');await sl(1800);scrollTo(0,0);document.title='USERO'})();
 })();
 </script>
+<script>/* CORREO-CLIC: el correo abre siempre un mensaje nuevo; en PC, en Gmail (si no hay app de correo configurada, mailto no hace nada) */
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="mailto:"]');if(!a)return;e.preventDefault();e.stopPropagation();const to=a.getAttribute('href').slice(7);
+if(matchMedia('(pointer:fine)').matches){const w=window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(to),'_blank');if(w){try{w.opener=null}catch(_){}return}}
+try{(window.top||window).location.href='mailto:'+to}catch(_){location.href='mailto:'+to}},true);</script>
 </body>
 </html>
