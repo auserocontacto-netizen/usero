@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
+<meta name="usero-build" content="202612211943">
+<script>/* REINICIO: cada entrada empieza de cero y con la última versión.
+ 1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
+ 2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
+ 3) desde Instagram siempre se empieza en la portada */
+(function(){addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+ if(/Instagram|FBAN|FBAV/i.test(navigator.userAgent)&&location.hash&&location.hash!=='#/')history.replaceState(null,'',location.pathname+location.search+'#/');
+ if(!/^https?:$/.test(location.protocol))return;const cur=(document.querySelector('meta[name=usero-build]')||{}).content||'';
+ const chk=()=>fetch(location.pathname+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/name="usero-build" content="(\d+)"/);if(m&&cur&&m[1]>cur){try{if(sessionStorage.getItem('usero-rl')===m[1])return;sessionStorage.setItem('usero-rl',m[1])}catch(_){}location.replace(location.pathname+'?v='+m[1]+'#/')}}).catch(()=>{});
+ addEventListener('load',()=>setTimeout(chk,800));let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>20000)chk()})})();</script>
 <title>USERO · Diseño gráfico y música electrónica</title><meta name="claude:search" content="Portfolio experimental de Ángel Usero (USERO), diseñador gráfico y músico. Carteles, vídeos, música y proyectos culturales en una web oscura con fondo de cueva animado, bichos de luz y acentos naranjas, con modo claro. Se navega por un índice de secciones y fichas de cada pieza.">
 <link rel="icon" href="img/logo.webp">
 <!-- SEO-COMPARTIR: descripción, vista previa al compartir el enlace, icono de inicio y color de la barra del navegador -->
