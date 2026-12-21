@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612212030">
+<meta name="usero-build" content="202612212045">
 <script>/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -1164,6 +1164,11 @@ const BTS=[["BD4Dtvcgwq4","Nefy","Buen Tiempo 2025"],["M4HVp98TplU","Broken Lip"
 /* todo lo que suena en YouTube entra en el minirreproductor: canciones de cada release (con su cola) y sesiones del festival */
 const ALBT=[];ALB.forEach(a=>{const q=[];a.tr.forEach(([id,t])=>{const o={k:'v',id,t,by:(a.by==='Varios artistas'&&t.includes(' - '))?t.split(' - ')[0]:a.by,al:a.al+' · '+a.n,h:'#/p/el-alminar',key:id,alb:a.id,q};q.push(o);ALBT.push(o)})});
 const BTT=BTS.map(([id,t,al])=>({k:'v',id,t:t,by:t,al:al,h:'#/p/buen-tiempo-p',key:id}));
+/* IMAGENES-SUAVES: las imágenes que tardan en cargar se desvanecen al llegar, en vez de saltar de golpe */
+(()=>{const ok=i=>i.tagName==='IMG'&&!i.complete&&!i._fd&&!i.closest('.mdx,.ytw,.ghost,.xfg,.rwd,#ytl,.peek,#mp');const arm=i=>{if(!ok(i))return;i._fd=1;const st=i.style,o=st.opacity,t=st.transition;st.transition='none';st.opacity='0';const done=()=>{i.removeEventListener('load',done);i.removeEventListener('error',done);requestAnimationFrame(()=>{st.transition='opacity .7s ease-out';st.opacity=o;setTimeout(()=>{st.transition=t},800)})};i.addEventListener('load',done);i.addEventListener('error',done);setTimeout(done,9000)};
+new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes){if(n.nodeType!==1)continue;if(n.tagName==='IMG')arm(n);else if(n.querySelectorAll)n.querySelectorAll('img').forEach(arm)}}).observe(document.documentElement,{childList:true,subtree:true})})();
+/* LOGOS-PRECARGA: los logos de Proyectos y de El Alminar se descargan en cuanto la web está lista, para que ya estén al entrar */
+(()=>{const L=['img/logo-alminar.webp','img/logo-alminar-mark.webp','img/logo-alminar-mark-w.webp','img/logo-buentiempo.webp','img/logo-buentiempo-full.webp','img/logo-buentiempo-full-w.webp','img/logo-chispa.webp','img/logo-chispa-wm.webp'];const go=()=>{L.forEach((u,i)=>setTimeout(()=>{const m=new Image();m.decoding='async';m.src=u;(window.__LOGOS=window.__LOGOS||[]).push(m)},i*120))};addEventListener('load',()=>setTimeout(go,300),{once:true});if(document.readyState==='complete')setTimeout(go,300)})();
 const PL=[
 {t:'Veo formas en las nubes',a:'USERO & Quince',al:'Primavera',yt:'https://youtu.be/Qzxq3cNNQGo',note:'Lanzamiento: 29 abril 2026',src:'audio/veo-formas-en-las-nubes.mp3',cover:'img/cover-veo-formas-big.webp'},
 {t:'IMY',a:'USERO & Mecki',al:'GAMMA: Wake Up And Dream',yt:'https://www.youtube.com/watch?v=NBTsYDNX6I0&list=PLpikbQs4RTZY8oRXcit7mfXIUp0caUJ9O',note:'En desarrollo',src:'audio/imy.mp3',cover:'img/cover-imy.webp',album:'img/cover-gamma.webp'}
@@ -1279,7 +1284,7 @@ function art(p,i=0,wide=false){
  }
  return`<svg ${wide?'preserveAspectRatio="xMidYMid slice" ':''}viewBox="0 0 400 500" role="img" aria-label="${p.t}">${s}</svg>`;
 }
-const media=(p,i,wide)=>p.img&&p.img.length&&(i=Math.min(i,p.img.length-1),p.img[i])?`<img loading="lazy" decoding="async" src="${p.img[i]}"${p.hi&&p.hi[i]?` data-full="${p.hi[i]}"`:''} alt="${p.t}"${wide?' style="width:100%;height:100%;object-fit:cover"':''}>`:art(p,i,wide);
+const media=(p,i,wide)=>p.img&&p.img.length&&(i=Math.min(i,p.img.length-1),p.img[i])?`<img loading="${i<2&&p.sec==='proyectos'?'eager':'lazy'}"${i<2&&p.sec==='proyectos'?' fetchpriority="high"':''} decoding="async" src="${p.img[i]}"${p.hi&&p.hi[i]?` data-full="${p.hi[i]}"`:''} alt="${p.t}"${wide?' style="width:100%;height:100%;object-fit:cover"':''}>`:art(p,i,wide);
 const fig=(p,i,st='')=>`<figure class="rv clip" style="${st}">${media(p,i)}<figcaption>${p.t}, ${i+1}</figcaption></figure>`;
 
 function home(){
@@ -1980,7 +1985,7 @@ new MutationObserver(()=>HLTRK()).observe(document.getElementById('app'),{childL
 const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.appendChild(L);let cur=null,raf=0;
  const marks=a=>{if(a._mk&&a._mk[0].isConnected)return a._mk;a._mk=['tl','tr','bl'].map(k=>{const s=document.createElement('i');s.className='ytk '+k;s.setAttribute('aria-hidden','true');a.appendChild(s);return s});return a._mk};
  const findA=id=>document.querySelector(`#app .scr.yt[data-yt="${CSS.escape(id)}"]`);
- const SHOWN=w=>{const on=PIPON(cur)||w.classList.contains('mutd')||w.classList.contains('tapplay'),n=performance.now();if(on)w._hold=0;else if(w.classList.contains('show')&&!w._hold&&!w._fly)w._hold=n+1800;return on||!!(w._hold&&n<w._hold)};
+ const SHOWN=w=>{/* SIN-VENTANA-SUELTA: si el vídeo no tiene marco en la página (canciones sueltas), la ventana nunca aparece por sí sola */const fr=cur&&cur.a&&cur.a.isConnected,on=PIPON(cur)||(fr&&(w.classList.contains('mutd')||w.classList.contains('tapplay'))),n=performance.now();if(on)w._hold=0;else if(w.classList.contains('show')&&!w._hold&&!w._fly)w._hold=n+1800;return on||!!(w._hold&&n<w._hold)};
  function place(){raf=requestAnimationFrame(place);if(!cur)return;if(cur._sq&&!cur.w._ar){const w=cur.w;w._ar=1;DKSZ(w)}let a=cur.a;if(!a||!a.isConnected){a=cur.a=findA(cur.id);if(a)a.classList.add('on')}
   const w=cur.w;if(!a||(!a.offsetWidth&&!a.getClientRects().length)){if(!w.classList.contains('dock'))w.classList.add('dock');w.classList.toggle('show',SHOWN(w));if(window.DKINIT)DKINIT(w);w.style.transform='';w._m='';return}
   const W=a.offsetWidth,H=a.offsetHeight;if(W&&H){const ar=W/H;if(ar>.5&&ar<3&&Math.abs((w._ar||0)-ar)>.01){w._ar=ar;DKSZ(w)}}if(!W||!H){w.classList.add('dock');w.classList.toggle('show',SHOWN(w));if(window.DKINIT)DKINIT(w);return}
