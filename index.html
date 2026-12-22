@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612212045">
+<meta name="usero-build" content="202612220850">
 <script>/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -2176,7 +2176,7 @@ function ltCanvas(lt){let c=LTC.get(lt);if(c===null)return null;
   const cv=document.createElement('canvas');cv.className='ltc';lt.appendChild(cv);c={cv,g:cv.getContext('2d'),g0:null,w0:null,wi:null,w:0,h:0,dp:1,t0:0,fade:false};LTC.set(lt,c);
   const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=t}catch(e){c.wi=wI}};
   gI.onload=wI.onload=ready;ready();
-  const sz=()=>{const r=lt.getBoundingClientRect();c.dp=Math.min(FINE?2:1.5,devicePixelRatio||1);c.sk='';c.w=r.width;c.h=r.height;const pad=Math.round(r.height*.9);c.pad=pad;cv.width=Math.round(r.width*c.dp);cv.height=Math.round((r.height+pad*2)*c.dp);cv.style.top=-pad+'px';cv.style.height=(r.height+pad*2)+'px'};sz();new ResizeObserver(sz).observe(lt)}
+  const sz=()=>{const r=lt.getBoundingClientRect();c.dp=Math.min(FINE?2:1.5,devicePixelRatio||1);c.sk='';c.w=r.width;c.h=r.height;const pad=Math.round(r.height*.9);c.pad=pad;/* LETTERING-SIN-PARPADEO: al cambiar el tamaño (barra del navegador de Instagram al hacer scroll) el lienzo se vaciaba y el lettering parpadeaba; ahora solo se redimensiona si cambia de verdad y conserva lo pintado */const Wn=Math.round(r.width*c.dp),Hn=Math.round((r.height+pad*2)*c.dp);cv.style.top=-pad+'px';cv.style.height=(r.height+pad*2)+'px';if(cv.width===Wn&&cv.height===Hn)return;let keep=null;if(cv.width>1&&cv.height>1&&Wn>1&&Hn>1){try{keep=document.createElement('canvas');keep.width=cv.width;keep.height=cv.height;keep.getContext('2d').drawImage(cv,0,0)}catch(_){keep=null}}cv.width=Wn;cv.height=Hn;if(keep){try{c.g.drawImage(keep,0,0,Wn,Hn)}catch(_){}}};sz();new ResizeObserver(sz).observe(lt)}
  if(!c.g0)return null;return c}
 function ltMeasure(){if(!LT)return;const r=LT.getBoundingClientRect();LTR={x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}}
 addEventListener('resize',()=>requestAnimationFrame(ltMeasure));
