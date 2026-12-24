@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612241830">
+<meta name="usero-build" content="202612241915">
 <script>/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -1611,8 +1611,8 @@ document.title=(r==='p'&&pr?pr.t+' · USERO':SEC[r]?SEC[r].t+' · USERO':'USERO 
 }
 /* desplegable del índice */
 const dd=$('#dd');let ddk=null;
-/* OPT-MINIATURAS: en la portada los carteles se ven pequeños: se cargan en 720 px en vez de 1100 px */const TH={'img/hollander.webp':'img/t-hollander.webp','img/chispa-02-cartel.webp':'img/t-chispa-02-cartel.webp','img/grune-color.webp':'img/t-grune-color.webp','img/buen-naranja.webp':'img/t-buen-naranja.webp','img/chispa-01-cartel.webp':'img/t-chispa-01-cartel.webp','img/teteria.webp':'img/t-teteria.webp'};
-function thumb(p){if(p.logo)return`<img class="lgi" src="${p.logo}" alt="${p.t}">`;if(p.yt)return`<img class="ytc" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;const src=p.home||(p.img&&p.img[0]);return src?`<img src="${TH[src]||src}" alt="">`:art(p,0)}
+/* OPT-MINIATURAS: en la portada los carteles se ven pequeños: se cargan en 720 px en vez de 1100 px */const TH=new Map([['img/hollander.webp','img/t-hollander.webp'],['img/chispa-02-cartel.webp','img/t-chispa-02-cartel.webp'],['img/grune-color.webp','img/t-grune-color.webp'],['img/buen-naranja.webp','img/t-buen-naranja.webp'],['img/chispa-01-cartel.webp','img/t-chispa-01-cartel.webp'],['img/teteria.webp','img/t-teteria.webp']]);
+function thumb(p){if(p.logo)return`<img class="lgi" src="${p.logo}" alt="${p.t}">`;if(p.yt)return`<img class="ytc" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;const src=p.home||(p.img&&p.img[0]);return src?`<img src="${TH.get(src)||src}" alt="">`:art(p,0)}
 function openDD(k){if(ddk===k){closeDD();return}ddk=k;const it=ddList(k);
  const nl=document.querySelector(`nav .l a[data-k="${k}"]`);
  dd.querySelector('.ddc').innerHTML=`<div class="ddh"><b>${SEC[k].t}</b><span>${it.length}</span></div>
@@ -1648,12 +1648,12 @@ function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){window.__YR=Da
  if(/^#\/p\//.test(from)&&/^#\/p\//.test(h)&&from!==h&&!matchMedia('(prefers-reduced-motion:reduce)').matches){funnel(h,setHash,dir);return}
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){if(setHash)location.hash=h;render();lastH=location.hash||'#/';busy=false;return}
  const ar=app.getBoundingClientRect(),sy0=setHash?scrollY:SY,gh=document.createElement('div'),cl=app.cloneNode(true);
- gh.className='ghost';gh.style.left=ar.left+'px';gh.style.width=ar.width+'px';syncAnims(cl);
+ gh.className='ghost';gh.style.left=ar.left+'px';gh.style.width=ar.width+'px';/* FLUIDEZ-SAFARI: altura fija en px: al aparecer/ocultarse la barra de Safari la copia no se redimensiona ni se vuelve a pintar a mitad del paso */gh.style.bottom='auto';gh.style.height=innerHeight+'px';syncAnims(cl);
  cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
- cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));cl.querySelectorAll('img[loading="lazy"]').forEach(i=>{i.loading='eager'});cl.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.muted=true});
+ cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));cl.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.muted=true});
  const oc=app.querySelectorAll('canvas'),nc=cl.querySelectorAll('canvas');oc.forEach((c,i)=>{const n=nc[i];if(!n)return;n.width=c.width;n.height=c.height;try{n.getContext('2d').drawImage(c,0,0)}catch(e){}});
- {const walk=(o,c,d)=>{const oc=o.children,cc=c.children;for(let i=0;i<oc.length&&i<cc.length;i++){const r=oc[i].getBoundingClientRect();if(r.bottom<-40||r.top>innerHeight+40){/* se oculta pero conserva su tamaño: si no, lo de debajo sube de golpe */cc[i].style.visibility='hidden'/* COPIA-EXACTA: solo se oculta; content-visibility cambiaba unos píxeles la altura y la copia arrancaba recolocada */}else if(d<3)walk(oc[i],cc[i],d+1)}};walk(app,cl,0)}
- const ks=keepScroll(cl);pinBg(cl);cl.style.cssText=`margin:0;width:${ar.width}px;transform:translateY(${-sy0}px)`;gh.appendChild(cl);document.body.appendChild(gh);ks();
+ const EMP=[];{const walk=(o,c,d)=>{const oc=o.children,cc=c.children;for(let i=0;i<oc.length&&i<cc.length;i++){const r=oc[i].getBoundingClientRect();if(r.bottom<-40||r.top>innerHeight+40){/* se oculta pero conserva su tamaño: si no, lo de debajo sube de golpe */cc[i].style.visibility='hidden'/* COPIA-EXACTA: solo se oculta; content-visibility cambiaba unos píxeles la altura y la copia arrancaba recolocada */;if(cc[i].children.length&&!cc[i].matches('.cavebg,.mbg,.mbs'))EMP.push([cc[i],r.height])}else if(d<3)walk(oc[i],cc[i],d+1)}};walk(app,cl,0)}
+ const ks=keepScroll(cl);/* FLUIDEZ-COPIA: lo que ya está fuera de pantalla no hace falta en la copia: se vacía (misma altura, nada que pintar ni descodificar) y solo las imágenes que se ven se fuerzan a cargar */EMP.forEach(([e,h])=>{e.replaceChildren();e.style.height=h+'px';e.style.boxSizing='border-box';e.style.overflow='hidden'});cl.querySelectorAll('img[loading="lazy"]').forEach(i=>{i.loading='eager'});pinBg(cl);cl.style.cssText=`margin:0;width:${ar.width}px;transform:translateY(${-sy0}px)`;gh.appendChild(cl);document.body.appendChild(gh);ks();
  document.documentElement.classList.add('tr');
  SYM[from]=sy0;if(setHash)location.hash=h;render();lastH=location.hash||'#/';
  const back=!setHash&&SYM[lastH]!=null;
@@ -1694,7 +1694,7 @@ function funnel(h,setHash,dir){MUSFX.hold(true);
  const ks=keepScroll(cl);pinBg(cl);
  cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));
  {const ov=app.querySelectorAll('video'),cv=cl.querySelectorAll('video');cv.forEach((v,i)=>{v.removeAttribute('autoplay');v.muted=true;const o=ov[i];if(o&&o.videoWidth){try{const c=document.createElement('canvas');c.width=o.videoWidth;c.height=o.videoHeight;c.getContext('2d').drawImage(o,0,0);v.poster=c.toDataURL('image/jpeg',.8)}catch(e){}}})}
- gh.className='xfg';gh.style.left=ar.left+'px';gh.style.width=ar.width+'px';cl.style.cssText=`margin:0;width:${ar.width}px;transform:translateY(${-sy0}px)`;gh.appendChild(cl);document.body.appendChild(gh);ks();
+ gh.className='xfg';gh.style.left=ar.left+'px';gh.style.width=ar.width+'px';gh.style.bottom='auto';gh.style.height=innerHeight+'px';cl.style.cssText=`margin:0;width:${ar.width}px;transform:translateY(${-sy0}px)`;gh.appendChild(cl);document.body.appendChild(gh);ks();
  SYM[lastH]=sy0;document.documentElement.classList.add('xf');if(setHash)location.hash=h;render();lastH=location.hash||'#/';window.scrollTo(0,0);try{GUY.fade(450)}catch(e){}
  app.querySelectorAll('.rv,.clip').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)e.classList.add('in')});
  void app.offsetHeight;requestAnimationFrame(()=>document.documentElement.classList.remove('xf'));
@@ -2177,16 +2177,17 @@ const LTC=new WeakMap();
 function ltCanvas(lt){let c=LTC.get(lt);if(c===null)return null;
  if(!c){/* LETTERING-VUELTA: si ya se vio una vez, al volver a la portada se pinta en el lienzo enseguida (sin repetir la entrada pieza a pieza) *//* LETTERING-ANTERIOR: al volver se repite la entrada original, sin atajos ni fundidos añadidos */
   if(lt.getAnimations({subtree:true}).some(a=>(a.playState==='running'||a.playState==='pending')&&!(a.effect&&a.effect.getComputedTiming().iterations===Infinity)))return null;
-  const imgOf=sel=>{const el=lt.querySelector(sel+' i');if(!el)return null;const u=(getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)||[])[1];if(!u)return null;const im=new Image();im.src=u;return im};
-  const gI=imgOf('.g'),wI=imgOf('.w');if(!gI||!wI){LTC.set(lt,null);return null}
+  const imgOf=sel=>{const el=lt.querySelector(sel+' i');if(!el)return null;const u=(getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)||[])[1];if(!u)return null;const LI0=window.__LTI||(window.__LTI={});if(LI0[u])return LI0[u];const im=new Image();im.src=u;return LI0[u]=im};
+  const LI=window.__LTI||(window.__LTI={});const gI=imgOf('.g'),wI=imgOf('.w');if(!gI||!wI){LTC.set(lt,null);return null}
   const cv=document.createElement('canvas');cv.className='ltc';lt.appendChild(cv);c={cv,g:cv.getContext('2d'),g0:null,w0:null,wi:null,w:0,h:0,dp:1,t0:0,fade:false};LTC.set(lt,c);
-  const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=t}catch(e){c.wi=wI}};
+  const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;if(LI.wi){c.wi=LI.wi;return}/* FLUIDEZ-CACHE: la capa invertida del trazo se calcula una sola vez, no cada vez que vuelves a la portada */try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=LI.wi=t}catch(e){c.wi=wI}};
   gI.onload=wI.onload=ready;ready();
   const sz=()=>{const r=lt.getBoundingClientRect();c.dp=Math.min(FINE?2:1.5,devicePixelRatio||1);c.sk='';c.w=r.width;c.h=r.height;const pad=Math.round(r.height*.9);c.pad=pad;/* LETTERING-SIN-PARPADEO: al cambiar el tamaño (barra del navegador de Instagram al hacer scroll) el lienzo se vaciaba y el lettering parpadeaba; ahora solo se redimensiona si cambia de verdad y conserva lo pintado */const Wn=Math.round(r.width*c.dp),Hn=Math.round((r.height+pad*2)*c.dp);cv.style.top=-pad+'px';cv.style.height=(r.height+pad*2)+'px';if(cv.width===Wn&&cv.height===Hn)return;let keep=null;if(cv.width>1&&cv.height>1&&Wn>1&&Hn>1){try{keep=document.createElement('canvas');keep.width=cv.width;keep.height=cv.height;keep.getContext('2d').drawImage(cv,0,0)}catch(_){keep=null}}cv.width=Wn;cv.height=Hn;if(keep){try{c.g.drawImage(keep,0,0,Wn,Hn)}catch(_){}}};sz();new ResizeObserver(sz).observe(lt)}
  if(!c.g0)return null;return c}
 function ltMeasure(){if(!LT)return;const r=LT.getBoundingClientRect();LTR={x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}}
 addEventListener('resize',()=>requestAnimationFrame(ltMeasure));
 function tick(){
+ /* FLUIDEZ-ADAPTATIVA: si el equipo no sostiene ~40 fps, el lettering se redibuja a 30 fps estables (mejor 30 constantes que 10 a trompicones); vuelve a 60 cuando va holgado */{const n=performance.now(),d=Math.min(100,n-(window.__TT||n));window.__TT=n;const e=window.__TE=(window.__TE||16)*.92+d*.08;if(!window.__TSL){if(e>26&&!document.hidden)window.__TSL=n}else if(n-window.__TSL>3000&&e<19)window.__TSL=0}
  const el=document.querySelector('.lt');if(el!==LT){LT=el;LTR=null;if(el){new ResizeObserver(ltMeasure).observe(el);new IntersectionObserver(([e])=>{LTV=e.isIntersecting}).observe(el)}}
  const lt=LT&&LTR&&LTV?LT:null,R0=lt&&{left:LTR.x-SCXX,top:LTR.y-SCY,width:LTR.w,height:LTR.h,bottom:LTR.y-SCY+LTR.h};
  cx+=(mx-cx)*.2;cy+=(my-cy)*.2;
@@ -2194,7 +2195,7 @@ function tick(){
  if(fishOn){const mr=app.getBoundingClientRect();const cs=cur.offsetWidth,lx2=cx-mr.left-cs/2,ly2=cy-mr.top-cs/2;fimg.setAttribute('x',lx2);fimg.setAttribute('y',ly2);fimg.setAttribute('width',cs);fimg.setAttribute('height',cs);fdm.setAttribute('x',lx2);fdm.setAttribute('y',ly2);fdm.setAttribute('width',cs);fdm.setAttribute('height',cs);fdm.setAttribute('scale',cs/2);
   if(lastTop!==mr.top){lastTop=mr.top;ffl.setAttribute('y',-mr.top-50);ffl.setAttribute('height',innerHeight+100);ffl.setAttribute('width',mr.width+10);ffl.setAttribute('x',-5)}}
  /* FLUIDEZ-REPOSO: sin mover el ratón o el dedo (1,5 s), el lettering se redibuja a 30 fps; al moverse, a 60 */{const nw=performance.now();if(mx!==window.__PMX||my!==window.__PMY){window.__PMX=mx;window.__PMY=my;window.__LMV=nw}}
- if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&(performance.now()-(window.__LMV||0)<1500||!FINE?true:(LTF=!LTF))/* LETTERING-FLUIDO: en el móvil se redibuja en todos los fotogramas, también mientras haces scroll (a 30 fps y parándose al deslizar se veía a saltos) */){
+ if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&!(window.__TSL&&((window.__TK^=1)&1))&&(performance.now()-(window.__LMV||0)<1500||!FINE?true:(LTF=!LTF))/* LETTERING-FLUIDO: en el móvil se redibuja en todos los fotogramas, también mientras haces scroll (a 30 fps y parándose al deslizar se veía a saltos) */){
   /* en móvil el puntero se simula solo cuando no se toca la pantalla */
   const R=R0,N=48,rot=false,asp=innerHeight/innerWidth,tall=lt.closest('.ab')?0:Math.max(0,Math.min(1,(asp-.7)/1.4)),Lw=rot?R.height:R.width,Lh=rot?R.width:R.height,Cx=R.left+R.width/2,Cy=R.top+R.height/2,t=performance.now()/1000;
   let px=mx,py=my,mv=moved;if(!FINE&&performance.now()-lastTouch>2500){mv=true;const ph=t*.35;if(rot){px=Cx+Math.sin(t*.9)*R.width*.25;py=Cy+Math.sin(ph*2.1)*R.height*.48}else{px=Cx+Math.sin(ph*2.1)*R.width*.48;py=Cy+Math.sin(t*.9)*R.height*.25}}
