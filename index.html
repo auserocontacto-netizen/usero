@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612242020">
+<meta name="usero-build" content="202612242345">
 <script>/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -52,8 +52,8 @@
 --a:Aileron,InterW,'Helvetica Neue',Helvetica,Arial,sans-serif;--m:'Anonymous Pro',Consolas,monospace;--d:Tektur,sans-serif;--px:Unifont,'Anonymous Pro',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--fg);font:400 18px/1.5 var(--a);overflow-x:clip;cursor:none}
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.09;
-background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* GRANO-FINO: grano de película generado una vez (sin trama ni juntas) */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.095;background:var(--gr,none) 0 0/var(--grs,256px)}
 a{color:inherit;text-decoration:none;cursor:none}
 ::selection{background:var(--o);color:var(--bg)}
 .h{font-family:var(--a);font-weight:900;letter-spacing:-.05em}
@@ -610,6 +610,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
  .rcv,.scr,.ixw>a,.ddi{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 }
 .nxt.back small{color:var(--o)}/* en Yo, el bloque naranja de volver sube y queda por debajo de la ficha de contacto: sin hueco entre los dos */.mbx{position:relative;z-index:3!important}.cavebg:has(.mbx)>:has(.mbx){z-index:2!important}.cavebg:has(.mbx)>.nxt.back{margin-top:-170px!important;padding-top:calc(10vh + 170px)!important;position:relative;z-index:1}
+/* GRANO-FINO: mismo grano en toda la zona naranja, sin corte entre el contacto y «Volver» */.mbx,.nxt.back{background-image:var(--gro,none)!important;background-size:var(--grs,256px)!important;background-repeat:repeat!important}
 /* «Volver al índice / a Música»: naranja, y blanco al pasar o tocar */.nxt.back,.nb .nxt.back{background:var(--o);color:#121212}.nxt.back small,.nb .nxt.back small{color:#121212;opacity:.75}.nxt.back:hover,.nxt.back:active,.nxt.back:focus-visible,.nb .nxt.back:hover,.nb .nxt.back:active{background:#f2f1ec;color:#121212}.nxt.back:hover small,.nxt.back:active small{color:var(--o);opacity:1}
 .nxt.back{font-size:min(8vw,120px)!important;white-space:nowrap}
 .noanim .ddi,.noanim .ixx,.noanim .ixi,.noanim .ixw>a,.noanim .ixw{transition:none!important}
@@ -627,7 +628,7 @@ html{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 html.tr main{will-change:transform}html.tr main{transform-origin:50% 0;will-change:transform,filter}
 .s2 a{color:inherit;transition:color .2s}.s2 a:hover{color:var(--o)}
 .ab .tel{display:inline-block;margin:6vh 0 0;font:900 min(6vw,90px)/.9 var(--a);letter-spacing:-.05em;transition:color .2s}.ab .tel:hover{color:var(--o)}
-.mbx{position:relative;margin:12vh 0 0 -4vw;background:var(--o) url(img/tape-tex.webp) repeat 0 0/512px 64px;color:var(--bg);padding:4vh 4vw 4vh 5vw;transform:rotate(-2deg) scale(1.05)}
+.mbx{position:relative;margin:12vh 0 0 -4vw;background:var(--o);color:var(--bg);padding:4vh 4vw 4vh 5vw;transform:rotate(-2deg) scale(1.05)}
 .mbl{display:flex;justify-content:space-between;font:15px/1.2 var(--px);letter-spacing:.02em;margin:0 0 3.5vh;padding-bottom:1.2vh;border-bottom:2px solid var(--bg)}
 .mbl .mdot{font-style:normal;animation:bk 1.6s ease-in-out infinite}
 .mbx .mail{display:block;margin:0;padding:0;background:none!important;transform:none;color:var(--bg);font:900 min(7vw,110px)/.88 var(--a);letter-spacing:-.06em}
@@ -1226,6 +1227,13 @@ const DJ=[{yt:'ab_Wzxkgn2I',t:'Despierta y sueña · Centro IMA',by:'El Alminar'
  const scan=()=>document.querySelectorAll('#app iframe').forEach(add);new MutationObserver(scan).observe(document.getElementById('app'),{childList:true,subtree:true});scan();
  document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('.ifs');if(!d)return;e.preventDefault();e.stopPropagation();if(d.closest('.ytw.dock'))return;/* PIP-SIN-INTERFAZ: en la ventana flotante nunca se activa el reproductor de YouTube */d.classList.add('off');document.documentElement.classList.add('ifr')},true);
  document.addEventListener('pointerover',e=>{if(!document.documentElement.classList.contains('ifr'))return;if(e.target.tagName==='IFRAME')return;document.documentElement.classList.remove('ifr');document.querySelectorAll('.ifs.off').forEach(d=>d.classList.remove('off'))},{passive:true})})();
+/* GRANO-FINO: grano gaussiano de 512 px, que encaja en los bordes y va a la resolución de la pantalla */
+(function(){try{const N=512,R=document.documentElement,q=Math.min(2,Math.max(1,devicePixelRatio||1));let sd=7;const r=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};
+ const a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=r()+r()+r()+r()-2;
+ const mk=(k,v)=>{const c=document.createElement('canvas');if(v==='--gro')window.__GRO=c;c.width=c.height=N;const x=c.getContext('2d'),d=x.createImageData(N,N);
+  for(let y=0,i=0;y<N;y++)for(let X=0;X<N;X++,i++){const g=a[i]*.75+(a[y*N+(X+1)%N]+a[((y+1)%N)*N+X])*.32,o=i*4,w=g>0?255:0;d.data[o]=d.data[o+1]=d.data[o+2]=w;d.data[o+3]=Math.min(255,Math.abs(g)*k)}
+  x.putImageData(d,0,0);c.toBlob(b=>{if(b)R.style.setProperty(v,`url("${URL.createObjectURL(b)}")`)},'image/png')};
+ R.style.setProperty('--grs',N/q+'px');const z=q>1.4?1:.68;mk(190*z,'--gr');mk(30*z,'--gro')}catch(e){}})();
 /* rendimiento: las texturas de ruido (filtros SVG, muy caros de redibujar al hacer scroll) se convierten una vez en imagen fija idéntica */
 (function(){try{for(const sh of document.styleSheets){let rs;try{rs=sh.cssRules}catch(e){continue}for(const r of rs){if(!r.style)continue;const bg=r.style.backgroundImage||r.style.background;if(!bg||bg.indexOf('feTurbulence')<0)continue;
   const m=bg.match(/url\("(data:image\/svg\+xml[^"]*)"\)/);if(!m)continue;const src=m[1],w=+((decodeURIComponent(src).match(/width='(\d+)'/)||[])[1]||200),h=+((decodeURIComponent(src).match(/height='(\d+)'/)||[])[1]||w);
@@ -1609,6 +1617,7 @@ function render(){
   for(const c of sec.children){if(c.classList.contains('mbg'))continue;const cs=getComputedStyle(c);if(cs.position==='static')c.style.position='relative';if(cs.zIndex==='auto'||+cs.zIndex<1)c.style.zIndex=1}}}
  if(!r&&PIX){const k=PIX;PIX=null;setTimeout(()=>openIXOn(k,true),busy?560:80)}
  if(!r)try{window.__NOCAVE()}catch(e){}if(!r||r==='yo'){/* SIN-CUEVA-EN-PORTADA: por si algún navegador (Instagram) dejara restos del fondo de cueva */document.querySelectorAll('canvas.mfx').forEach(c=>{if(!c.closest('#app .cavebg'))c.remove()});document.querySelectorAll('body>.ghost,body>.xfg').forEach(e=>{if(!busy)e.remove()})}
+ if(window.__LTRDY)ltBoot();
  MUSFX.start();try{WEAR.attach()}catch(e){}try{PEEK.want(!r)}catch(e){}setTimeout(pix,60);setTimeout(glow,80);if(typeof GUY!=='undefined')GUY.nav();if(typeof sync==='function')sync();/* CHISPA-WIP */try{WIP(r==='p'&&pr&&pr.id==='chispa')}catch(_){}
 document.title=(r==='p'&&pr?pr.t+' · USERO':SEC[r]?SEC[r].t+' · USERO':'USERO · Diseño gráfico y música electrónica');
 }
@@ -1673,7 +1682,7 @@ function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){window.__YR=Da
   if(!vis.length)go2();else{let done=false;const f=()=>{if(!done){done=true;go2()}};Promise.all(vis.map(im=>im.decode?im.decode().catch(()=>{}):0)).then(f);setTimeout(f,150)}}
  {const fh=!(from||'#/').split('/')[1],th=!(lastH||'#/').split('/')[1];if(fh!==th)PEEK.slide(fh?0:-dx,fh?-dx:0,D,E)}
  try{GUY.slide(-dir*dx,D,E)}catch(e){}
- B.finished.catch(()=>{}).finally(()=>{try{B.cancel()}catch(e){}gh.remove();document.documentElement.classList.remove('tr');SY=scrollY;busy=false})}
+ B.finished.catch(()=>{}).finally(()=>{try{B.cancel()}catch(e){}gh.remove();document.documentElement.classList.remove('tr');SY=scrollY;busy=false;ltMeasure()/* la posición se midió a mitad del deslizamiento: se corrige al llegar */})}
 /* entre pieza y pieza el fondo no se mueve: fundido cruzado del artículo */
 function funBlocks(){const out=[],vh=innerHeight;(function w(el,d){for(const c of el.children){if(c.matches('.mbg,canvas,script,style'))continue;const r=c.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>vh)continue;
   if(d<5&&r.height>vh*.6&&c.children.length&&!c.matches('figure,a,h1,h2,h3,p,video,img,svg,.mbx,.scr'))w(c,d+1);else out.push([c,r])}})(app,0);return out}
@@ -2179,18 +2188,22 @@ addEventListener('touchmove',e=>{const t=e.touches[0];if(t){mx=t.clientX;my=t.cl
 const LTC=new WeakMap();
 function ltCanvas(lt){let c=LTC.get(lt);if(c===null)return null;
  if(!c){/* LETTERING-VUELTA: si ya se vio una vez, al volver a la portada se pinta en el lienzo enseguida (sin repetir la entrada pieza a pieza) *//* LETTERING-ANTERIOR: al volver se repite la entrada original, sin atajos ni fundidos añadidos */
-  if(lt.getAnimations({subtree:true}).some(a=>(a.playState==='running'||a.playState==='pending')&&!(a.effect&&a.effect.getComputedTiming().iterations===Infinity)))return null;
   const imgOf=sel=>{const el=lt.querySelector(sel+' i');if(!el)return null;const u=(getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)||[])[1];if(!u)return null;const LI0=window.__LTI||(window.__LTI={});if(LI0[u])return LI0[u];const im=new Image();im.src=u;return LI0[u]=im};
   const LI=window.__LTI||(window.__LTI={});const gI=imgOf('.g'),wI=imgOf('.w');if(!gI||!wI){LTC.set(lt,null);return null}
-  const cv=document.createElement('canvas');cv.className='ltc';lt.appendChild(cv);c={cv,g:cv.getContext('2d'),g0:null,w0:null,wi:null,w:0,h:0,dp:1,t0:0,fade:false};LTC.set(lt,c);
-  const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;if(LI.wi){c.wi=LI.wi;return}/* FLUIDEZ-CACHE: la capa invertida del trazo se calcula una sola vez, no cada vez que vuelves a la portada */try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=LI.wi=t}catch(e){c.wi=wI}};
+  const cv=document.createElement('canvas');cv.className='ltc';lt.appendChild(cv);c={cv,g:cv.getContext('2d'),g0:null,w0:null,wi:null,w:0,h:0,dp:1,t0:0,fade:false,e0:null,rev:!!lt.closest('.ab.yo')};LTC.set(lt,c);
+  /* ENTRADA-LIENZO: la entrada pieza a pieza (mismo dibujo, mismos tiempos) se pinta en el lienzo; antes eran 96 capas sueltas con la imagen entera cada una. Si la entrada ya iba empezada, sigue por donde iba */
+  {const i0=lt.querySelector('.L i'),an=i0&&i0.getAnimations()[0];if(an&&an.currentTime!=null&&!document.documentElement.classList.contains('tr')&&!busy)c.e0=performance.now()-an.currentTime}
+  const ready=()=>{if(!gI.complete||!wI.complete)return;c.g0=gI;c.w0=wI;window.__LTRDY=1;if(LI.wi){c.wi=LI.wi;return}/* FLUIDEZ-CACHE: la capa invertida del trazo se calcula una sola vez, no cada vez que vuelves a la portada */try{const t=document.createElement('canvas');t.width=wI.naturalWidth;t.height=wI.naturalHeight;const q=t.getContext('2d');q.drawImage(wI,0,0);const d=q.getImageData(0,0,t.width,t.height),a=d.data;for(let k=0;k<a.length;k+=4){a[k]=255-a[k];a[k+1]=255-a[k+1];a[k+2]=255-a[k+2]}q.putImageData(d,0,0);c.wi=LI.wi=t}catch(e){c.wi=wI}};
   gI.onload=wI.onload=ready;ready();
   const sz=()=>{const r=lt.getBoundingClientRect();c.dp=Math.min(FINE?2:1.5,devicePixelRatio||1);c.sk='';c.w=r.width;c.h=r.height;const pad=Math.round(r.height*.9);c.pad=pad;/* LETTERING-SIN-PARPADEO: al cambiar el tamaño (barra del navegador de Instagram al hacer scroll) el lienzo se vaciaba y el lettering parpadeaba; ahora solo se redimensiona si cambia de verdad y conserva lo pintado */const Wn=Math.round(r.width*c.dp),Hn=Math.round((r.height+pad*2)*c.dp);cv.style.top=-pad+'px';cv.style.height=(r.height+pad*2)+'px';if(cv.width===Wn&&cv.height===Hn)return;let keep=null;if(cv.width>1&&cv.height>1&&Wn>1&&Hn>1){try{keep=document.createElement('canvas');keep.width=cv.width;keep.height=cv.height;keep.getContext('2d').drawImage(cv,0,0)}catch(_){keep=null}}cv.width=Wn;cv.height=Hn;if(keep){try{c.g.drawImage(keep,0,0,Wn,Hn)}catch(_){}}};sz();new ResizeObserver(sz).observe(lt)}
  if(!c.g0)return null;return c}
+/* curva de la entrada: cubic-bezier(.2,.7,.2,1), en tabla */
+const LTE=(()=>{const T=new Float32Array(257),b=(u,p,q)=>3*(1-u)*(1-u)*u*p+3*(1-u)*u*u*q+u*u*u;for(let k=0;k<=256;k++){let lo=0,hi=1;for(let j=0;j<22;j++){const m=(lo+hi)/2;b(m,.2,.2)<k/256?lo=m:hi=m}T[k]=b((lo+hi)/2,.7,1)}return x=>x<=0?0:x>=1?1:T[Math.round(x*256)]})();
+/* al volver a la portada, el lienzo se prepara antes de deslizar: las 96 piezas no llegan a crearse como capas */
+function ltBoot(){try{const lt=app.querySelector('.lt');if(!lt)return;const c=ltCanvas(lt);if(c)lt.classList.add('cvon')}catch(e){}}
 function ltMeasure(){if(!LT)return;const r=LT.getBoundingClientRect();LTR={x:r.left+scrollX,y:r.top+scrollY,w:r.width,h:r.height}}
 addEventListener('resize',()=>requestAnimationFrame(ltMeasure));
 function tick(){
- /* FLUIDEZ-ADAPTATIVA: si el equipo no sostiene ~40 fps, el lettering se redibuja a 30 fps estables (mejor 30 constantes que 10 a trompicones); vuelve a 60 cuando va holgado */{const n=performance.now(),d=Math.min(100,n-(window.__TT||n));window.__TT=n;const e=window.__TE=(window.__TE||16)*.92+d*.08;if(!window.__TSL){if(e>26&&!document.hidden)window.__TSL=n}else if(n-window.__TSL>3000&&e<19)window.__TSL=0}
  const el=document.querySelector('.lt');if(el!==LT){LT=el;LTR=null;if(el){new ResizeObserver(ltMeasure).observe(el);new IntersectionObserver(([e])=>{LTV=e.isIntersecting}).observe(el)}}
  const lt=LT&&LTR&&LTV?LT:null,R0=lt&&{left:LTR.x-SCXX,top:LTR.y-SCY,width:LTR.w,height:LTR.h,bottom:LTR.y-SCY+LTR.h};
  cx+=(mx-cx)*.2;cy+=(my-cy)*.2;
@@ -2198,7 +2211,7 @@ function tick(){
  if(fishOn){const mr=app.getBoundingClientRect();const cs=cur.offsetWidth,lx2=cx-mr.left-cs/2,ly2=cy-mr.top-cs/2;fimg.setAttribute('x',lx2);fimg.setAttribute('y',ly2);fimg.setAttribute('width',cs);fimg.setAttribute('height',cs);fdm.setAttribute('x',lx2);fdm.setAttribute('y',ly2);fdm.setAttribute('width',cs);fdm.setAttribute('height',cs);fdm.setAttribute('scale',cs/2);
   if(lastTop!==mr.top){lastTop=mr.top;ffl.setAttribute('y',-mr.top-50);ffl.setAttribute('height',innerHeight+100);ffl.setAttribute('width',mr.width+10);ffl.setAttribute('x',-5)}}
  /* FLUIDEZ-REPOSO: sin mover el ratón o el dedo (1,5 s), el lettering se redibuja a 30 fps; al moverse, a 60 */{const nw=performance.now();if(mx!==window.__PMX||my!==window.__PMY){window.__PMX=mx;window.__PMY=my;window.__LMV=nw}}
- if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&!(window.__TSL&&((window.__TK^=1)&1))&&(performance.now()-(window.__LMV||0)<1500||!FINE?true:(LTF=!LTF))/* LETTERING-FLUIDO: en el móvil se redibuja en todos los fotogramas, también mientras haces scroll (a 30 fps y parándose al deslizar se veía a saltos) */){
+ if(lt&&R0.bottom>0&&R0.top<innerHeight&&!document.documentElement.classList.contains('tr')&&(performance.now()-(window.__LMV||0)<1500||!FINE?true:(LTF=!LTF))/* LETTERING-FLUIDO: en el móvil se redibuja en todos los fotogramas, también mientras haces scroll (a 30 fps y parándose al deslizar se veía a saltos) */){
   /* en móvil el puntero se simula solo cuando no se toca la pantalla */
   const R=R0,N=48,rot=false,asp=innerHeight/innerWidth,tall=lt.closest('.ab')?0:Math.max(0,Math.min(1,(asp-.7)/1.4)),Lw=rot?R.height:R.width,Lh=rot?R.width:R.height,Cx=R.left+R.width/2,Cy=R.top+R.height/2,t=performance.now()/1000;
   let px=mx,py=my,mv=moved;if(!FINE&&performance.now()-lastTouch>2500){mv=true;const ph=t*.35;if(rot){px=Cx+Math.sin(t*.9)*R.width*.25;py=Cy+Math.sin(ph*2.1)*R.height*.48}else{px=Cx+Math.sin(ph*2.1)*R.width*.48;py=Cy+Math.sin(t*.9)*R.height*.25}}
@@ -2212,14 +2225,20 @@ function tick(){
   if(LCv){const c=LCv,g=c.g,dp=c.dp,Wb=c.w,Hb=c.h,sw=Wb/N,sY=tall>0?1+tall*(1.6+Math.sin(t*.8)*.35):1,tY=tall>0?Math.sin(t*.5)*6*tall:0,light=document.body.classList.contains('nb');
    g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.cv.width,c.cv.height);
    /* FLUIDEZ-LIENZO: las dos capas del lettering se guardan ya escaladas al tamaño del lienzo */
-   const SK=Math.round(Wb*dp)+'x'+Math.round(Hb*dp);if(c.sk!==SK){c.sk=SK;window.__LTSEEN=1;const LS=window.__LTSC||(window.__LTSC=new Map()),sc=im=>{if(!im)return null;const key=SK+'|'+(im.src||im.width+'x'+im.height+(im===c.wi?'i':''));if(LS.has(key))return LS.get(key);const t=document.createElement('canvas');t.width=Math.round(Wb*dp);t.height=Math.round(Hb*dp);const q=t.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(im,0,0,t.width,t.height);LS.set(key,t);return t};c.sg=sc(c.g0);c.sw=sc(c.w0);c.swi=sc(c.wi)}
+   const SK=Math.round(Wb*dp)+'x'+Math.round(Hb*dp);if(c.sk!==SK){c.sk=SK;window.__LTSEEN=1;const LS=window.__LTSC||(window.__LTSC=new Map()),sc=im=>{if(!im)return null;const key=SK+'|'+(im.src||im.width+'x'+im.height+(im===c.wi?'i':''));if(LS.has(key))return LS.get(key);const t=document.createElement('canvas');t.width=Math.round(Wb*dp);t.height=Math.round(Hb*dp);const q=t.getContext('2d');q.imageSmoothingQuality='high';q.drawImage(im,0,0,t.width,t.height);
+    /* TIRAS-JUSTAS: de cada tira solo se pinta la franja con tinta (el resto es transparente) y la capa se pasa a ImageBitmap, lista para la gráfica */
+    const o={im:t,width:t.width,height:t.height,bb:null};try{const sh=96,sm=document.createElement('canvas');sm.width=N*4;sm.height=sh;const z=sm.getContext('2d',{willReadFrequently:true});z.drawImage(t,0,0,N*4,sh);const D=z.getImageData(0,0,N*4,sh).data;o.bb=[];for(let i=0;i<N;i++){let a=sh,b=-1;const x1=Math.min(N*4,i*4+6);for(let y=0;y<sh;y++)for(let x=Math.max(0,i*4-1);x<x1;x++)if(D[(y*N*4+x)*4+3]>0){if(y<a)a=y;b=y;break}o.bb.push(b<0?null:[Math.max(0,a-2)/sh,Math.min(sh,b+3)/sh])}}catch(e){o.bb=null}
+    if(window.createImageBitmap)createImageBitmap(t).then(b=>{o.im=b}).catch(()=>{});
+    LS.set(key,o);return o};c.sg=sc(c.g0);c.sw=sc(c.w0);c.swi=sc(c.wi)}
    /* LETTERING-EMERGE: al volver a la portada, la capa naranja emerge (aparece y se estira poco a poco) y el trazo entra con un fundido, en vez de salir de golpe */
+   /* el reloj de la entrada arranca con el primer fotograma ya aterrizado, así ningún atasco se come el principio */
+   const nwE=performance.now();if(c.e0==null)c.e0=nwE-120;const eT=nwE-c.e0,eOn=eT<2180;
    if(!c.t0)c.t0=performance.now();const fk=c.fade?Math.min(1,(performance.now()-c.t0)/1100):1,fe=1-Math.pow(1-fk,3),fw=c.fade?Math.min(1,(performance.now()-c.t0)/600):1;
    for(let ri=0;ri<2;ri++){const o=ri?1:1.5,im=ri?(light?c.swi:c.sw):c.sg;if(!im)continue;g.globalAlpha=ri?fw:fe;const iw=im.width/N,ih=im.height;
-    const SN=LSN[ri];for(let i=0;i<N;i++){const dx=ux-(-Lw/2+(i+.5)/N*Lw),dy=uy,q=Math.min(Math.hypot(dx,dy*.6)/(Lw*.36),1),n0=mv?(1+Math.cos(Math.PI*q))/2:0,n=(SN[i]+=(n0-SN[i])*(n0>SN[i]?.14:.045)),w=Math.sin(t*1.3+i*.35)*3*o;
+    const SN=LSN[ri],gA=g.globalAlpha;for(let i=0;i<N;i++){const bb=im.bb?im.bb[i]:[0,1];let eP=1;if(eOn){eP=LTE((eT-150-(c.rev?47-i:i)*22)/950);if(eP<=0)continue;g.globalAlpha=gA*eP}const dx=ux-(-Lw/2+(i+.5)/N*Lw),dy=uy,q=Math.min(Math.hypot(dx,dy*.6)/(Lw*.36),1),n0=mv?(1+Math.cos(Math.PI*q))/2:0,n=(SN[i]+=(n0-SN[i])*(n0>SN[i]?.14:.045)),w=Math.sin(t*1.3+i*.35)*3*o;if(!bb)continue;
      g.setTransform(dp,0,0,dp,0,c.pad*dp);if(!ri){if(FINE)g.translate(nx*-30,ny*-22);g.translate(Wb/2,Hb/2);g.scale(1,1+(sY-1)*fe);g.scale(1,.55+.45*fe);g.translate(0,tY);g.translate(-Wb/2,-Hb/2)}
-     const x0=i*sw,ox=x0+(sw+3)/2;g.translate(ox,Hb/2);g.translate(0,w-dy*.07*n*o);g.scale(1,1+n*.32*o);g.transform(1,0,Math.tan(dx*.02*n*o*Math.PI/180),1,0,0);g.rotate(k*(i-N/2)*.5*o*Math.PI/180);g.translate(-ox,-Hb/2);
-     g.drawImage(im,i*iw,0,iw,ih,x0,0,sw+3,Hb)}}g.globalAlpha=1;
+     const x0=i*sw,ox=x0+(sw+3)/2;g.translate(ox,Hb/2);g.translate(0,w-dy*.07*n*o+(eP<1?(c.rev?-1:1)*(1-eP)*.45*Hb:0));g.scale(1,1+n*.32*o);g.transform(1,0,Math.tan(dx*.02*n*o*Math.PI/180),1,0,0);g.rotate(k*(i-N/2)*.5*o*Math.PI/180);g.translate(-ox,-Hb/2);
+     g.drawImage(im.im,i*iw,bb[0]*ih,iw,(bb[1]-bb[0])*ih,x0,bb[0]*Hb,sw+3,(bb[1]-bb[0])*Hb)}}g.globalAlpha=1;
    /* el lienzo sustituye a las piezas solo cuando ya está pintado: sin fotograma vacío */
    if(!lt.classList.contains('cvon'))lt.classList.add('cvon')}
   else{
@@ -2468,7 +2487,7 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
 /* cinta en un único canvas: texto, textura, letras flotando, puntos que parpadean, onda y velocidad con el scroll.
    Mucho más ligero que cientos de elementos animados */
 (()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
- const tex=new Image();tex.src='img/tape-tex.webp';let pat=null;
+ /* GRANO-FINO: la cinta usa el mismo grano que el resto del naranja */const tex=window.__GRO||new Image();if(!window.__GRO)tex.src='img/tape-tex.webp';let pat=null;
  let T=null,cv=null,g=null,W=0,H=62,D=1,vis=false,off=0,v=0,ly=scrollY,last=performance.now(),G=[],TW=0,FS=40,sk=0,rt=0;
  let S=(TAPE.join(' ● ')+' ● ');
  function measure(){if(!T)return;S=(TAPE.map(x=>window.I18T?I18T(x):x).join(' ● ')+' ● ');const cs=getComputedStyle(T);FS=parseFloat(cs.fontSize)||40;const fam=cs.fontFamily;g.font=`900 ${FS}px ${fam}`;const ls=-.04*FS;G=[];let x=0;
@@ -2484,8 +2503,8 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
   if(!RM)off+=71*boost*dt;
   const nsk=-Math.round(Math.min(8,Math.abs(v)*.25));if(nsk!==sk){sk=nsk;T.style.setProperty('--sk',sk+'deg')}rt+=(Math.min(6,Math.abs(v)*.25)-rt)*.2;
   g.setTransform(D,0,0,D,0,0);
-  if(!pat&&tex.complete&&tex.naturalWidth){pat=g.createPattern(tex,'repeat')}
-  if(pat){const m=new DOMMatrix([.5,0,0,.5,-(off%512),0]);pat.setTransform(m);g.fillStyle=pat}else g.fillStyle='#ff5500';g.fillRect(0,0,W,H);
+  if(!pat&&(tex.getContext||tex.complete&&tex.naturalWidth)){pat=g.createPattern(tex,'repeat')}
+  if(pat){g.fillStyle='#ff5500';g.fillRect(0,0,W,H);const m=new DOMMatrix([1/D,0,0,1/D,-(off%512),0]);pat.setTransform(m);g.fillStyle=pat}else g.fillStyle='#ff5500';g.fillRect(0,0,W,H);
   const t=(now-T0)/1000,ph=(now-T0)%PER,wp=ph<RUN?(()=>{const p=ph/RUN,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;return -200+e*(W+400)})():null;
   const blink=(1-Math.cos(t*Math.PI*2/1.6))/2;/* 0 blanco → 1 negro */
   const base=H*.5+FS*.36,start=-(off%TW);g.textBaseline='alphabetic';g.textAlign='center';const ft=`900 ${FS}px ${T._fam}`,fd=`900 ${FS*.62}px ${T._fam}`;let cf='';
