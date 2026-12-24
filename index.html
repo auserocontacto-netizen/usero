@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612241640">
+<meta name="usero-build" content="202612241830">
 <script>/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -46,8 +46,8 @@
 @font-face{font-family:Unifont;src:url(fonts/unifont.woff) format('woff');font-display:swap}
 @font-face{font-family:InterW;font-weight:400;src:url(fonts/inter.woff) format('woff');font-display:swap}
 @font-face{font-family:InterW;font-weight:900;src:url(fonts/inter-display-black.woff) format('woff');font-display:swap}
-@font-face{font-family:Aileron;font-weight:400;src:local('Aileron Regular'),local('Aileron'),url(fonts/Aileron-Regular.woff2) format('woff2'),url(fonts/Aileron-Regular.otf) format('opentype')}
-@font-face{font-family:Aileron;font-weight:900;src:local('Aileron Black'),local('Aileron Heavy'),url(fonts/Aileron-Black.woff2) format('woff2'),url(fonts/Aileron-Black.otf) format('opentype')}
+@font-face{font-family:Aileron;font-weight:400;src:local('Aileron Regular'),local('Aileron')}
+@font-face{font-family:Aileron;font-weight:900;src:local('Aileron Black'),local('Aileron Heavy')}
 :root{--bg:#121212;--fg:#e9e9e6;--mid:#8d8d89;--lo:#242424;--o:#ff5500;
 --a:Aileron,InterW,'Helvetica Neue',Helvetica,Arial,sans-serif;--m:'Anonymous Pro',Consolas,monospace;--d:Tektur,sans-serif;--px:Unifont,'Anonymous Pro',monospace}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1164,7 +1164,7 @@ const ALB=[{"id": "primavera", "al": "Primavera", "n": "ALM-13", "y": 2026, "by"
 const ALBCARD=al=>`<div class="pbr rv alb"><button type="button" class="bcb" data-alb="${al.id}"><span class="cvw"><img src="${al.id==='alm01'?'img/alm-rel-alm01.webp':al.id==='gamma'?'img/cover-gamma-card.webp':`https://i.ytimg.com/vi/${al.id==='suamo'?al.tr[1][0]:al.tr[0][0]}/maxresdefault.jpg`}" alt="Portada de ${al.al}" loading="lazy" data-nz="${['alm01','suamo','breakstology','primavera','gamma','abra'].includes(al.id)?1:0}" onerror="this.style.visibility='hidden'"></span><span><b>${al.al}</b><small>${[al.n,al.y,al.by].filter(Boolean).join(' · ')}</small></span></button><ol class="trl">${al.tr.map(([id,t])=>`<li><button type="button" data-trk="${id}">${t}</button></li>`).join('')}${(al.ex||[]).map(([id,t,sb])=>`<li class="bct"><button type="button" data-bct="${id}"><img class="dzi" src="https://f4.bcbits.com/img/a0601429590_7.jpg" alt="Dantz Records" referrerpolicy="no-referrer" onerror="this.outerHTML='<b class=dzi>dan_tz</b>'">${t}<small> · ${sb}</small></button></li>`).join('')}</ol></div>`;
 const MYALB=['primavera','gamma','abra','notesiento','sesiente'].map(k=>ALB.find(a=>a.id===k));
 /* HOLINESS: colaboración en Retiro Espiritual Vol.1 dentro de mis releases */{const r=ALB.find(a=>a.id==='retiro');if(r)MYALB.push({...r,al:'Holiness ft. USERO',n:'Retiro Espiritual Vol.1 · ALM-06',tr:[r.tr[0]]})}
-const ALBCV=al=>al.id==='alm01'?'img/alm-rel-alm01.webp':al.id==='gamma'?'img/cover-gamma-card.webp':`https://i.ytimg.com/vi/${al.id==='suamo'?al.tr[1][0]:al.tr[0][0]}/maxresdefault.jpg`;
+const ALBCV=(al,sm)=>al.id==='alm01'?'img/alm-rel-alm01.webp':al.id==='gamma'?'img/cover-gamma-card.webp':`https://i.ytimg.com/vi/${al.id==='suamo'?al.tr[1][0]:al.tr[0][0]}/${sm?'mqdefault':'maxresdefault'}.jpg`;
 const BTS=[["BD4Dtvcgwq4","Nefy","Buen Tiempo 2025"],["M4HVp98TplU","Broken Lip","Buen Tiempo 2025"],["Zf4woc5-99U","8kitoo","Buen Tiempo 2025"],["o57bbtlDb7k","Under Compulsion","Buen Tiempo 2025"],["5CFacURRFEw","Atrik","Buen Tiempo 2026"],["dnCcOEF-vOA","Natural Language b2b Baetchu","Buen Tiempo 2026"],["bY0qDlj6bIs","Blend Affect","Buen Tiempo 2026"],["voGAxh8xVS4","Brava","Buen Tiempo 2026"]];
 /* todo lo que suena en YouTube entra en el minirreproductor: canciones de cada release (con su cola) y sesiones del festival */
 const ALBT=[];ALB.forEach(a=>{const q=[];a.tr.forEach(([id,t])=>{const o={k:'v',id,t,by:(a.by==='Varios artistas'&&t.includes(' - '))?t.split(' - ')[0]:a.by,al:a.al+' · '+a.n,h:'#/p/el-alminar',key:id,alb:a.id,q};q.push(o);ALBT.push(o)})});
@@ -1248,7 +1248,7 @@ const YTF=(()=>{const T=new Map(),C=new Map();const add=(o)=>{if(!o||typeof o!==
  const sweep=()=>document.querySelectorAll('img').forEach(im=>{if(im.complete&&im.naturalWidth===0&&(im.getAttribute('src')||'').length)fix(im)});addEventListener('load',sweep);setTimeout(sweep,1500);
  return fix})();
 const MUS=[{id:'djsets',t:'DJ sets',d:'Sesiones en club y en radio.'},{id:'releases',t:'Releases',d:'GAMMA y Primavera.'}];
-const musThumb=m=>m.id==='releases'?`<span class="mth djm">${MYALB.slice(0,4).map((al,i)=>`<i><img loading="lazy" decoding="async" src="${ALBCV(al)}" alt=""></i>`).join('')}</span>`:`<span class="mth djm">${DJ.slice(0,4).map((d,i)=>`<i><img loading="lazy" decoding="async" src="${d.yt?`https://i.ytimg.com/vi/${d.yt}/maxresdefault.jpg`:d.img}" alt=""></i>`).join('')}</span>`;
+const musThumb=m=>m.id==='releases'?`<span class="mth djm">${MYALB.slice(0,4).map((al,i)=>`<i><img loading="lazy" decoding="async" src="${ALBCV(al,1)}" alt=""></i>`).join('')}</span>`:`<span class="mth djm">${DJ.slice(0,4).map((d,i)=>`<i><img loading="lazy" decoding="async" src="${d.yt?`https://i.ytimg.com/vi/${d.yt}/mqdefault.jpg`:d.img}" alt=""></i>`).join('')}</span>`;
 const ddList=k=>k==='musica'?MUS.map(m=>({href:'#/p/'+m.id,th:musThumb(m),t:m.t,cls:' ms'})):items(k).map(p=>({href:'#/p/'+p.id,th:thumb(p),t:p.t,cls:(p.yt?' w':'')+(p.logo?' lg':'')+(p.sm?' sm':'')}));
 const TAPE=['Diseño gráfico y música electrónica','Encargos abiertos','Disponibilidad inmediata'];
 const $=s=>document.querySelector(s),app=$('#app'),cur=$('.cur');
@@ -1611,7 +1611,8 @@ document.title=(r==='p'&&pr?pr.t+' · USERO':SEC[r]?SEC[r].t+' · USERO':'USERO 
 }
 /* desplegable del índice */
 const dd=$('#dd');let ddk=null;
-function thumb(p){if(p.logo)return`<img class="lgi" src="${p.logo}" alt="${p.t}">`;if(p.yt)return`<img class="ytc" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;const src=p.home||(p.img&&p.img[0]);return src?`<img src="${src}" alt="">`:art(p,0)}
+/* OPT-MINIATURAS: en la portada los carteles se ven pequeños: se cargan en 720 px en vez de 1100 px */const TH={'img/hollander.webp':'img/t-hollander.webp','img/chispa-02-cartel.webp':'img/t-chispa-02-cartel.webp','img/grune-color.webp':'img/t-grune-color.webp','img/buen-naranja.webp':'img/t-buen-naranja.webp','img/chispa-01-cartel.webp':'img/t-chispa-01-cartel.webp','img/teteria.webp':'img/t-teteria.webp'};
+function thumb(p){if(p.logo)return`<img class="lgi" src="${p.logo}" alt="${p.t}">`;if(p.yt)return`<img class="ytc" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;const src=p.home||(p.img&&p.img[0]);return src?`<img src="${TH[src]||src}" alt="">`:art(p,0)}
 function openDD(k){if(ddk===k){closeDD();return}ddk=k;const it=ddList(k);
  const nl=document.querySelector(`nav .l a[data-k="${k}"]`);
  dd.querySelector('.ddc').innerHTML=`<div class="ddh"><b>${SEC[k].t}</b><span>${it.length}</span></div>
