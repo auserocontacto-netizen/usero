@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612250020">
+<meta name="usero-build" content="202612250035">
 <script>/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -746,6 +746,10 @@ html.tr .cavebg .mfx.front{position:absolute;height:100vh}
 .nb .nt:not(.o){color:#141210}
 .mdx{position:fixed;inset:0;z-index:64;pointer-events:none;overflow:hidden;image-rendering:pixelated;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000)}.peek{position:fixed;top:0;right:0;width:280px;height:100vh;z-index:65;pointer-events:none;display:none}
 .mdx>nav{position:absolute}
+/* MODO-RAPIDO: el modo o idioma nuevo se abre desde el botón con borde de píxeles; los restos van en su propia capa, por encima */
+html.vtm .brk{view-transition-name:rastro}html.vtm::view-transition{pointer-events:none}
+html.vtm::view-transition-group(root),html.vtm::view-transition-group(rastro),html.vtm::view-transition-image-pair(root),html.vtm::view-transition-old(root),html.vtm::view-transition-new(root),html.vtm::view-transition-new(rastro){animation:none;mix-blend-mode:normal}
+html.vtm::view-transition-old(root){z-index:1}html.vtm::view-transition-new(root){z-index:2;clip-path:inset(0 100% 100% 0)}html.vtm::view-transition-group(rastro){z-index:5}html.vtm::view-transition-old(rastro){display:none}html.vtm::view-transition-new(rastro){image-rendering:pixelated}
 html.mpv #app{padding-bottom:var(--mph,0px)}html.mpv #app:has(.cavebg){padding-bottom:0}html.mpv .cavebg{padding-bottom:var(--mph,0px)!important}
 .wd{display:inline-block;white-space:nowrap}
 #ytl{position:absolute;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}.scr.yt.on>.pl{visibility:hidden}.ytw{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;overflow:hidden;background:#000}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}/* bordes suaves aunque el marco esté inclinado: el borde exterior es transparente (sus dientes no se ven) y un filete fino tapa el canto del vídeo */.ytw{box-sizing:border-box;border:1px solid transparent;background-clip:padding-box;-webkit-backface-visibility:hidden;backface-visibility:hidden}/* el marco de debajo no asoma por los bordes: mientras suena, solo se ve el vídeo (con su sombra) */html:not(.tr) .scr.yt.on{background:transparent!important;box-shadow:none!important}html:not(.tr) .scr.yt.on>img{opacity:0}.ytw{box-shadow:0 24px 36px -12px rgba(0,0,0,.78),0 5px 10px rgba(0,0,0,.4);background-color:#000}.ytw.dock{position:fixed;width:160px!important;height:90px!important;transform:translate(calc(100vw - 170px),calc(100vh - 100px))!important;opacity:.01;pointer-events:none}.mpd{cursor:pointer}.ytk{position:absolute;width:0;height:0;pointer-events:none;visibility:hidden}.ytk.tl{left:0;top:0}.ytk.tr{left:100%;top:0}.ytk.bl{left:0;top:100%}html:has(#dd.on) .ytw,html.tr .ytw{opacity:.01;pointer-events:none}
@@ -1768,7 +1772,29 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
  function draw(){if(!th||cw!==Math.ceil(innerWidth/C)||ch!==Math.ceil(innerHeight/C))grid();if(!busyM){g.clearRect(0,0,cw,ch);if(cur){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}}}
  /* cambio de modo: la página pasa al nuevo modo al instante y encima queda una copia exacta del modo anterior
     (menú incluido) que se va deshaciendo píxel a píxel, pestañeando, hasta descubrir la pantalla nueva entera */
- function set(light,ap){try{return set0(light,ap)}catch(e){document.querySelectorAll('.mdx').forEach(o=>o.remove());removeEventListener('touchmove',WBLK);removeEventListener('wheel',WBLK);busyM=false;return false}}
+/* MODO-RAPIDO: 0,85 s, sin copiar la página entera (antes 2,4 s y una copia completa) */
+ const VD=850,VE=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ function origin(LG){const b=[...document.querySelectorAll(LG?'nav .lang':'nav .mode')].map(e=>e.getBoundingClientRect()).find(r=>r.width>0);return b?[b.left+b.width/2,b.top+b.height/2]:[innerWidth/2,innerHeight/2]}
+ function far(x,y){return Math.max(Math.hypot(x,y),Math.hypot(innerWidth-x,y),Math.hypot(x,innerHeight-y),Math.hypot(innerWidth-x,innerHeight-y))+70}
+ /* rastro: por donde pasa el borde quedan píxeles sueltos del modo anterior y naranjas, que pestañean y se apagan */
+ function trail(x,y,R,oldL){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;if(!th)grid();const n=Math.round(Math.min(620,innerWidth*innerHeight/1600)),t0=performance.now(),k=3;bk.style.display='block';
+  for(let i=0;i<n;i++){const px=Math.random()*innerWidth,py=Math.random()*innerHeight,d=Math.hypot(px-x,py-y)/R,t=(d<.5?Math.cbrt(d/4):1-Math.cbrt(2*(1-Math.min(1,d)))/2)*VD,w=1+(Math.random()*3|0);
+   B.push({x:Math.round(px/k),y:Math.round(py/k),w,h:Math.random()<.3?w*2:w,c:Math.random()<.38?'#ff5500':(oldL?'#ededed':'#121212'),s:t0+t+Math.random()*50,e:t0+t+220+Math.pow(Math.random(),2)*950})}
+  if(!raf)raf=requestAnimationFrame(tick)}
+ function shape(x,y,R){const Q=innerWidth<800?14:20,H=Math.ceil(R/Q),a=[],b=[];for(let j=-H;j<H;j++){const v=(j+.5)*Q,w0=R*R-v*v;if(w0<=0)continue;const w=Math.sqrt(w0),e=Math.max(0,Math.round(w/Q+Math.random()*1.7-.85))*Q,f=Math.max(0,Math.round(w/Q+Math.random()*1.7-.85))*Q,y0=y+j*Q,y1=y0+Q;if(y1<-Q||y0>innerHeight+Q)continue;a.push(`${(x+e)|0}px ${y0|0}px,${(x+e)|0}px ${y1|0}px`);b.unshift(`${(x-f)|0}px ${y1|0}px,${(x-f)|0}px ${y0|0}px`)}
+  return a.length?`polygon(${a.concat(b).join(',')})`:`polygon(${x}px ${y}px,${x}px ${y}px,${x}px ${y}px)`}
+ function quick(light,ap){const LG=typeof ap==='function';if(busyM||(!LG&&light===!!cur))return false;busyM=true;const oldL=!!cur,[x,y]=origin(LG),R=far(x,y),H=document.documentElement;let did=false,over=false;
+  if(!th)grid();
+  const put=()=>{if(did)return;did=true;if(LG){try{ap()}catch(e){}}else{L=light;try{localStorage.setItem('usero-modo',light?'claro':'oscuro')}catch(e){}document.body.classList.toggle('nb',light);MUSFX.inv(light);cur=light?1:0;g.clearRect(0,0,cw,ch);if(light){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}btn()}};
+  const rp=()=>{if(!LG)document.querySelectorAll('img.lgi,.rwf.lgi,img[style*=filter]').forEach(e=>{e.style.webkitFilter='none';void e.offsetWidth;e.style.webkitFilter=''})};
+  const end=()=>{if(over)return;over=true;put();H.classList.remove('vtm');busyM=false;rp()};
+  bk.style.display='block';H.classList.add('vtm');let vt;
+  try{vt=document.startViewTransition(put)}catch(e){end();return true}
+  vt.ready.then(()=>{const K=52,F=[];for(let i=0;i<=K;i++)F.push(i===K?'inset(0)':shape(x,y,R*VE(i/K)));
+   trail(x,y,R,oldL);H.animate(F.map((c,i)=>({clipPath:c,offset:i/K,easing:'step-end'})),{duration:VD,fill:'forwards',pseudoElement:'::view-transition-new(root)'})
+    .finished.catch(()=>{}).then(()=>{try{vt.skipTransition()}catch(e){}})}).catch(()=>{});
+  vt.finished.catch(()=>{}).then(end);setTimeout(()=>{if(!over){try{vt.skipTransition()}catch(e){}end()}},VD+1800);return true}
+ function set(light,ap){if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches)return quick(light,ap);try{return set0(light,ap)}catch(e){document.querySelectorAll('.mdx').forEach(o=>o.remove());removeEventListener('touchmove',WBLK);removeEventListener('wheel',WBLK);busyM=false;return false}}
  function set0(light,ap){const LG=typeof ap==='function';if(LG)light=!L;if(busyM||(!LG&&light===!!cur))return false;busyM=true;if(!LG){L=light;try{localStorage.setItem('usero-modo',light?'claro':'oscuro')}catch(e){}}if(!th)grid();
   const oL=LG?document.body.classList.contains('nb'):!light;const ov=document.createElement('div');ov.className='mdx'+(oL?' nb':'');ov.style.background=oL?'#ededed':'#121212';
   /* la copia vive fuera del body: hereda a mano la tipografía y el color del body para verse idéntica */
@@ -1797,12 +1823,12 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
   const M=document.createElement('canvas');M.width=cw;M.height=ch;const mg=M.getContext('2d'),MD=mg.createImageData(cw,ch),MU=new Uint32Array(MD.data.buffer);ov.style.webkitMaskSize=ov.style.maskSize=`${cw*C}px ${ch*C}px`;
   /* los fotogramas de la máscara se preparan y se decodifican antes de empezar: así funciona igual en iPhone (Safari no muestra
      una máscara hasta tenerla decodificada, y generándola en cada fotograma el efecto no llegaba a verse) */
-  const K=22,FRM=[];for(let k=0;k<=K;k++){const p=k/K;for(let i=0;i<TR.length;i++){const st=TR[i]*.78,q=(p-st)/.22;MU[i]=(q>=1||(q>0&&Math.random()<.25+q*.65))?0:0xff000000}mg.putImageData(MD,0,0);FRM.push(`url(${M.toDataURL()})`)}
-  const D=2400;let lf=0,fi=-1,t0=0,done=false;ov.style.pointerEvents='none';
+  const K=14,FRM=[];for(let k=0;k<=K;k++){const p=k/K;for(let i=0;i<TR.length;i++){const st=TR[i]*.78,q=(p-st)/.22;MU[i]=(q>=1||(q>0&&Math.random()<.25+q*.65))?0:0xff000000}mg.putImageData(MD,0,0);FRM.push(`url(${M.toDataURL()})`)}
+  const D=VD;let lf=0,fi=-1,t0=0,done=false;ov.style.pointerEvents='none';
   /* MODO-ANTIBLOQUEO: la copia nunca tapa los toques, la espera de las máscaras tiene un límite y, si algo se queda a medias, a los pocos segundos se limpia sola */
   const fin=()=>{if(done)return;done=true;cancelAnimationFrame(anim);ov.remove();if(stl)stl.remove();busyM=false;if(CO){removeEventListener('touchmove',blk);removeEventListener('wheel',blk)}};
   setTimeout(fin,D+3500);
-  Promise.race([Promise.all(FRM.map(u=>{const im=new Image();im.src=u.slice(4,-1);return im.decode?im.decode().catch(()=>{}):Promise.resolve()})),new Promise(r=>setTimeout(r,700))]).then(()=>{if(done)return;t0=performance.now();anim=requestAnimationFrame(f)});
+  Promise.race([Promise.all(FRM.map(u=>{const im=new Image();im.src=u.slice(4,-1);return im.decode?im.decode().catch(()=>{}):Promise.resolve()})),new Promise(r=>setTimeout(r,250))]).then(()=>{if(done)return;t0=performance.now();{const[ox,oy]=origin(LG);trail(ox,oy,far(ox,oy),oL)}anim=requestAnimationFrame(f)});
   function f(now){const p=Math.min(1,(now-t0)/D);
    /* la copia sigue a la cámara: si haces scroll durante el efecto, se mueve contigo (el fondo se queda quieto como en la página) */
    if(CO){if(Math.abs(scrollY-sy0)>1)scrollTo(0,sy0);cl.style.transform=`translateY(${-sy0}px)`}else if(!SDA){const y=scrollY;cl.style.transform=`translateY(${-y}px)`;if(bgm)bgm.style.top=(bt0+y-sy0)+'px'}
