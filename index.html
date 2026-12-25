@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612251440">
+<meta name="usero-build" content="202612251525">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -1114,18 +1114,6 @@ html.wipon #wip{display:block}@media(min-width:801px){#wip{left:var(--wipl,56px)
 #wip .wb:hover{background:#f0f0ec}
 @media (prefers-reduced-motion:reduce){#wip .wm,#wip.go .wt{animation:none!important}}
 /* LOGOS-MODO: tras cambiar de modo se repintan los logos con filtro (Safari a veces dejaba el filtro viejo y salían negros) */
-/* LETRAS-CALENDARIO: siete alfabetos propios; cada sección del índice lleva el suyo y «¡Escuchar!»/«¡Sonando!» mezcla los siete */
-@font-face{font-family:UCuchilla;src:url(fonts/UCuchilla.woff) format('woff');font-display:block}@font-face{font-family:UFilo;src:url(fonts/UFilo.woff) format('woff');font-display:block}@font-face{font-family:UBolas;src:url(fonts/UBolas.woff) format('woff');font-display:block}@font-face{font-family:UManchas;src:url(fonts/UManchas.woff) format('woff');font-display:block}@font-face{font-family:UGotas;src:url(fonts/UGotas.woff) format('woff');font-display:block}@font-face{font-family:UTinta;src:url(fonts/UTinta.woff) format('woff');font-display:block}@font-face{font-family:UGorda;src:url(fonts/UGorda.woff) format('woff');font-display:block}
-.ix .ixw>a b,.plb .pt.mx{font-weight:400!important;font-synthesis:none}
-.ix .ixw>a b .ch,.plb .pt.mx .ch{font-variation-settings:normal;font-weight:400}
-.ix .ixw[data-k=carteleria]>a b .ch{font-family:UCuchilla!important}.ix .ixw[data-k=carteleria]>a b{font-family:UCuchilla!important;font-size:min(6.9vw,104px)!important}
-.ix .ixw[data-k=video]>a b .ch{font-family:UFilo!important}.ix .ixw[data-k=video]>a b{font-family:UFilo!important;font-size:min(7.2vw,108px)!important;text-shadow:.045em .03em 0 var(--o)}
-.ix .ixw[data-k=musica]>a b .ch{font-family:UBolas!important}.ix .ixw[data-k=musica]>a b{font-family:UBolas!important;font-size:min(6.6vw,100px)!important;text-shadow:-.022em -.026em 0 var(--o)}
-.ix .ixw[data-k=proyectos]>a b .ch{font-family:UManchas!important}.ix .ixw[data-k=proyectos]>a b{font-family:UManchas!important;font-size:min(6.9vw,104px)!important}
-.ix .ixw[data-k=yo]>a b .ch{font-family:UGotas!important}.ix .ixw[data-k=yo]>a b{font-family:UGotas!important;font-size:min(7.6vw,114px)!important}
-@media(max-width:820px){.ix .ixw[data-k=carteleria]>a b{font-size:13vw!important}.ix .ixw[data-k=video]>a b{font-size:13.4vw!important}.ix .ixw[data-k=musica]>a b{font-size:12.2vw!important}.ix .ixw[data-k=proyectos]>a b{font-size:12.4vw!important}.ix .ixw[data-k=yo]>a b{font-size:14.5vw!important}}
-.ixw[data-k=yo]>a b .ch,.plb .pt .t4,.plb .pt .t5{background:linear-gradient(currentColor 32%,var(--o) 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:.2em .3em .36em;margin:-.2em -.3em -.36em}
-.plb .pt .t0{font-family:UGorda}.plb .pt .t1{font-family:UManchas}.plb .pt .t2{font-family:UCuchilla}.plb .pt .t3{font-family:UBolas;text-shadow:-.022em -.026em 0 var(--o)}.plb .pt .t4{font-family:UGotas}.plb .pt .t5{font-family:UTinta}.plb .pt .t6{font-family:UFilo;text-shadow:.045em .03em 0 var(--o)}
 /* CONTACTO-COMPACTO: misma composición en móvil y ordenador, a todo el ancho */
 .ab.yo .mbx{margin-top:7vh!important;padding:2.6vh 4vw 0!important}
 .ab.yo .mbl{margin:0 0 1.8vh;padding-bottom:1vh}
@@ -1134,7 +1122,6 @@ html.wipon #wip{display:block}@media(min-width:801px){#wip{left:var(--wipl,56px)
 .ab.yo .mbx .tel{font-size:5.4vw;line-height:1}
 html body main:has(.ab.yo) .nxt.back.back{margin-top:0!important;padding:2vh 4vw 2.6vh!important;font-size:min(5vw,46px)!important;line-height:1}
 @media(max-width:800px){.ab.yo .mbx .mail{font-size:7.1vw}.ab.yo .mbx .tel{font-size:11.4vw;padding-right:.08em}.ab.yo .mbl2{font-size:15px}html body main:has(.ab.yo) .nxt.back.back{font-size:6.4vw!important}}
-@media(max-width:820px){.ix .ixw[data-k=proyectos]>a b,.ix .ixw[data-k=yo]>a b{padding-bottom:.2em}}
 </style>
 <script>/* INSTAGRAM: los enlaces que vienen de Instagram/Facebook pueden llegar con «#_=_» al final; se limpia antes de arrancar */if(location.hash==='#_=_')history.replaceState(null,'',location.pathname+location.search+'#/');</script>
 <script>/* FLUIDEZ-SCROLL-MOVIL: mientras se desliza el dedo, el lettering no se redibuja (va con la página igual): todo el tiempo para el scroll */addEventListener('scroll',()=>{window.__LSC=performance.now()},{passive:true});</script>
@@ -2538,8 +2525,8 @@ document.addEventListener('pointerdown',()=>{if(!cur)return;const k=parseFloat(g
  cur.animate([{scale:k},{scale:.78,offset:.3,easing:'cubic-bezier(.2,.8,.3,1)'},{scale:1}],{duration:380,easing:'ease-out'})},{passive:true});
 /* nombres del índice: cada letra se estira según la cercanía del cursor */
 function splitIx(){document.querySelectorAll('.ixw>a b:not([data-lt]),main h1.rv:not([data-lt]),main h1.ti:not([data-lt]),.plb .pt:not([data-lt]),.nm a>span:not([data-lt])').forEach(b=>{b.dataset.lt=1;b.classList.add('mx');const t=b.textContent;let h=0;for(const c of t)h=(h*31+c.charCodeAt(0))>>>0;
- const r=()=>(h=Math.imul(h^h>>>15,2246822507)+1013904223>>>0,h/4294967296);let last=0,ix=0;const pt=b.classList.contains('pt');
- const L1=c=>{let x=r(),f=x<.7?4:5;if(f===last&&f!==4)f=4;last=f;const y=((r()-.5)*.07).toFixed(3),z=(.9+r()*.2).toFixed(3);return`<span class="ch f${f}${pt?' t'+ix++%7:''}" style="--y:${y}em;font-size:${z}em">${c}</span>`};
+ const r=()=>(h=Math.imul(h^h>>>15,2246822507)+1013904223>>>0,h/4294967296);let last=0;
+ const L1=c=>{let x=r(),f=x<.7?4:5;if(f===last&&f!==4)f=4;last=f;const y=((r()-.5)*.07).toFixed(3),z=(.9+r()*.2).toFixed(3);return`<span class="ch f${f}" style="--y:${y}em;font-size:${z}em">${c}</span>`};
  b.innerHTML=t.split(' ').map(w=>`<span class="wd">${[...w].map(L1).join('')}</span>`).join('<span class="ch">&nbsp;</span><wbr>');if(!b.getAttribute('aria-label'))b.setAttribute('aria-label',t)})}
 document.addEventListener('mousemove',e=>{if(innerWidth<=800)return;const a=e.target.closest&&e.target.closest('.ixw>a');document.querySelectorAll('.ixw>a b[data-lt]').forEach(b=>{const on=b.parentElement===a,cs=b.querySelectorAll('.ch');
  for(const c of cs){if(!on){c.style.transform='';continue}const r=c.getBoundingClientRect(),dx=Math.abs(e.clientX-(r.left+r.width/2)),k=Math.max(0,1-dx/260);c.style.transform=`scaleX(${(1+k*k*.85).toFixed(3)}) scaleY(${(1-k*.12).toFixed(3)})`}})},{passive:true});
