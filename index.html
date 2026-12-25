@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612251225">
+<meta name="usero-build" content="202612251245">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
-(()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;window.__RAF=R;
-window.requestAnimationFrame=f=>{if(!hold)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0)Q.delete(i);else X(i)};
-window.__HOLD=v=>{hold=v;if(!v&&Q.size){const q=[...Q.values()];Q.clear();q.forEach(f=>R(f))}}})();
+(()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
+window.requestAnimationFrame=f=>{if(!hold)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
+window.__HOLD=v=>{hold=v;if(!v&&Q.size){const q=[...Q];Q.clear();q.forEach(([i,f])=>ID.set(i,R(t=>{ID.delete(i);f(t)})))}}})();
 /* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
@@ -752,7 +752,7 @@ html.tr .cavebg .mfx.front{position:absolute;height:100vh}
 /* MODO-FOTO: el modo anterior queda como una foto (la hace el navegador) y se deshace a manchas con una sola imagen de máscara que contiene todos los pasos */
 html.vtm .brk{view-transition-name:rastro}html.vtm body *{animation-play-state:paused!important}html.vtm::view-transition{pointer-events:none}
 html.vtm::view-transition-group(root),html.vtm::view-transition-group(rastro),html.vtm::view-transition-image-pair(root),html.vtm::view-transition-old(root),html.vtm::view-transition-new(root),html.vtm::view-transition-new(rastro){animation:none;mix-blend-mode:normal}
-html.vtm::view-transition-image-pair(root){isolation:auto}html.vtm::view-transition-new(root){z-index:1}html.vtm::view-transition-old(root){z-index:2;image-rendering:pixelated}html.vtm::view-transition-group(rastro){z-index:5}html.vtm::view-transition-old(rastro){display:none}html.vtm::view-transition-new(rastro){image-rendering:pixelated}
+html.vtm::view-transition-image-pair(root){isolation:auto}/* SIN-DESTELLO: la pantalla nueva va encima y empieza oculta; si la máscara tarda en cargar, se sigue viendo la anterior */html.vtm::view-transition-old(root){z-index:1}html.vtm::view-transition-new(root){z-index:2;opacity:0}html.vtm::view-transition-group(rastro){z-index:5}html.vtm::view-transition-old(rastro){display:none}html.vtm::view-transition-new(rastro){image-rendering:pixelated}
 html.mpv #app{padding-bottom:var(--mph,0px)}html.mpv #app:has(.cavebg){padding-bottom:0}html.mpv .cavebg{padding-bottom:var(--mph,0px)!important}
 .wd{display:inline-block;white-space:nowrap}
 #ytl{position:absolute;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}.scr.yt.on>.pl{visibility:hidden}.ytw{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;overflow:hidden;background:#000}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}/* bordes suaves aunque el marco esté inclinado: el borde exterior es transparente (sus dientes no se ven) y un filete fino tapa el canto del vídeo */.ytw{box-sizing:border-box;border:1px solid transparent;background-clip:padding-box;-webkit-backface-visibility:hidden;backface-visibility:hidden}/* el marco de debajo no asoma por los bordes: mientras suena, solo se ve el vídeo (con su sombra) */html:not(.tr) .scr.yt.on{background:transparent!important;box-shadow:none!important}html:not(.tr) .scr.yt.on>img{opacity:0}.ytw{box-shadow:0 24px 36px -12px rgba(0,0,0,.78),0 5px 10px rgba(0,0,0,.4);background-color:#000}.ytw.dock{position:fixed;width:160px!important;height:90px!important;transform:translate(calc(100vw - 170px),calc(100vh - 100px))!important;opacity:.01;pointer-events:none}.mpd{cursor:pointer}.ytk{position:absolute;width:0;height:0;pointer-events:none;visibility:hidden}.ytk.tl{left:0;top:0}.ytk.tr{left:100%;top:0}.ytk.bl{left:0;top:100%}html:has(#dd.on) .ytw,html.tr .ytw{opacity:.01;pointer-events:none}
@@ -1780,9 +1780,9 @@ const WEAR=(()=>{const requestAnimationFrame=window.__RAF;let L=false;try{L=loca
   const VTX=!!document.startViewTransition,K=MKN,n=TR.length,r=new Float32Array(n);for(let i=0;i<n;i++)r[i]=Math.random();
   const M=document.createElement('canvas');M.width=cw;M.height=VTX?ch*(K+1):ch;const mg=M.getContext('2d'),MD=mg.createImageData(M.width,M.height),D=MD.data,F=[];
   /* cada píxel se funde en tres o cuatro pasos, con algo de pestañeo, en vez de apagarse de golpe */
-  for(let k=0;k<=K;k++){const p=k/K,o=VTX?k*n:0;for(let i=0;i<n;i++){const q=(p-TR[i]*.72)/.28;let a=q<=0?1:q>=1?0:1-q;if(q>0&&q<1)a=Math.max(0,Math.min(1,a+(r[(i*7+k*131)%n]-.5)*.55));D[(o+i)*4+3]=a*255}
+  for(let k=0;k<=K;k++){const p=k/K,o=VTX?k*n:0;for(let i=0;i<n;i++){const q=(p-TR[i]*.72)/.28;let a=q<=0?1:q>=1?0:1-q;if(q>0&&q<1)a=Math.max(0,Math.min(1,a+(r[(i*7+k*131)%n]-.5)*.55));D[(o+i)*4+3]=(VTX?1-a:a)*255}
    if(!VTX){mg.putImageData(MD,0,0);F.push(`url(${M.toDataURL()})`)}}
-  if(VTX){mg.putImageData(MD,0,0);F.push(`url(${M.toDataURL()})`)}
+  if(VTX){mg.putImageData(MD,0,0);F.push(`url(${M.toDataURL()})`);/* la máscara se deja ya cargada y usada en un punto invisible */let w=document.getElementById('mkpre');if(!w){w=document.createElement('i');w.id='mkpre';w.setAttribute('aria-hidden','true');w.style.cssText='position:fixed;left:0;top:0;width:2px;height:2px;opacity:.01;background:#888;pointer-events:none;z-index:0';document.body.appendChild(w)}w.style.webkitMaskImage=w.style.maskImage=F[0]}
   const im=F.map(u=>{const m=new Image();m.src=u.slice(4,-1);return m});return FC={tr:TR,K,F,im,ok:Promise.all(im.map(m=>m.decode?m.decode().catch(()=>{}):0))}}
  {let t=0;const pre=()=>{clearTimeout(t);t=setTimeout(()=>{if(busyM||busy)return pre();try{masks()}catch(e){}},900)};addEventListener('resize',pre);setTimeout(pre,0)}
  /* rastro: donde se deshace cada mancha quedan píxeles sueltos, naranjas y del modo anterior, que pestañean y se apagan */
@@ -1790,13 +1790,13 @@ const WEAR=(()=>{const requestAnimationFrame=window.__RAF;let L=false;try{L=loca
   for(let i=0;i<n;i++){const px=Math.random()*innerWidth,py=Math.random()*innerHeight,t=(TR[Math.min(ch-1,py/C|0)*cw+Math.min(cw-1,px/C|0)]*.72+.2)*VD,w=1+(Math.random()*3|0);
    B.push({x:Math.round(px/k),y:Math.round(py/k),w,h:Math.random()<.3?w*2:w,c:Math.random()<.38?'#ff5500':(oldL?'#ededed':'#121212'),s:t0+t,e:t0+t+220+Math.pow(Math.random(),2)*950})}
   if(!raf)raf=requestAnimationFrame(tick)}
- function quick(light,ap){const LG=typeof ap==='function';if(busyM||(!LG&&light===!!cur))return false;busyM=true;const oldL=!!cur,H=document.documentElement;let did=false,over=false,vt=null,MK;
+ function quick(light,ap){const LG=typeof ap==='function';if(busyM||(!LG&&light===!!cur))return false;busyM=true;const oldL=!!cur,H=document.documentElement;let did=false,over=false,vt=null,MK,AV=null;
   const put=()=>{if(did)return;did=true;if(LG){try{ap()}catch(e){}}else{L=light;try{localStorage.setItem('usero-modo',light?'claro':'oscuro')}catch(e){}document.body.classList.toggle('nb',light);MUSFX.inv(light);setLogos();cur=light?1:0;g.clearRect(0,0,cw,ch);if(light){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}btn()}};
-  const end=()=>{if(over)return;over=true;put();H.classList.remove('vtm');window.__HOLD(false);busyM=false};
+  const end=()=>{if(over)return;over=true;put();H.classList.remove('vtm');window.__HOLD(false);if(AV){try{AV.cancel()}catch(e){}AV=null}busyM=false};
   try{MK=masks();bk.style.display='block';H.classList.add('vtm');vt=document.startViewTransition(put)}catch(e){end();return true}
   Promise.all([vt.ready,MK.ok]).then(()=>{const K=MK.K,sz=`100% ${(K+1)*100}%`,F=[];for(let k=0;k<=K;k++){const ps=`0% ${k/K*100}%`;F.push({maskPosition:ps,webkitMaskPosition:ps,offset:k/K,easing:'step-end'})}
-   for(const f of F)Object.assign(f,{maskImage:MK.F[0],webkitMaskImage:MK.F[0],maskSize:sz,webkitMaskSize:sz,maskRepeat:'no-repeat',webkitMaskRepeat:'no-repeat'});
-   window.__HOLD(true);const a=H.animate(F,{duration:VD,fill:'both',pseudoElement:'::view-transition-old(root)'});a.pause();a.currentTime=0;
+   for(const f of F)Object.assign(f,{maskImage:MK.F[0],webkitMaskImage:MK.F[0],maskSize:sz,webkitMaskSize:sz,maskRepeat:'no-repeat',webkitMaskRepeat:'no-repeat',opacity:1,imageRendering:'pixelated'});
+   window.__HOLD(true);const a=H.animate(F,{duration:VD,fill:'both',pseudoElement:'::view-transition-new(root)'});AV=a;a.pause();a.currentTime=0;
    /* RELOJ-SIN-SALTOS: avanza como mucho dos pasos por fotograma; si el móvil va justo, dura un poco más pero no se come el cambio */
    let T=0,l=0,n=0;const f=now=>{if(over)return;if(++n<3){l=now;return requestAnimationFrame(f)}if(n===3)trail(oldL);T+=Math.min(now-l,VD/K*2);l=now;window.__VK=Math.floor(T/VD*K);if(T>=VD){try{vt.skipTransition()}catch(e){}return}a.currentTime=T;requestAnimationFrame(f)};requestAnimationFrame(f)}).catch(()=>{try{vt.skipTransition()}catch(e){}end()});
   vt.finished.catch(()=>{}).then(end);setTimeout(()=>{if(!over){try{vt.skipTransition()}catch(e){}end()}},5000);return true}
@@ -2033,7 +2033,7 @@ const YTD=(()=>{const L=document.createElement('div');L.id='ytl';document.body.a
  const marks=a=>{if(a._mk&&a._mk[0].isConnected)return a._mk;a._mk=['tl','tr','bl'].map(k=>{const s=document.createElement('i');s.className='ytk '+k;s.setAttribute('aria-hidden','true');a.appendChild(s);return s});return a._mk};
  const findA=id=>document.querySelector(`#app .scr.yt[data-yt="${CSS.escape(id)}"]`);
  const SHOWN=w=>{/* SIN-VENTANA-SUELTA: si el vídeo no tiene marco en la página (canciones sueltas), la ventana nunca aparece por sí sola */const fr=cur&&cur.a&&cur.a.isConnected,on=PIPON(cur)||(fr&&(w.classList.contains('mutd')||w.classList.contains('tapplay'))),n=performance.now();if(on)w._hold=0;else if(w.classList.contains('show')&&!w._hold&&!w._fly)w._hold=n+1800;return on||!!(w._hold&&n<w._hold)};
- function place(){raf=requestAnimationFrame(place);if(!cur)return;if(cur._sq&&!cur.w._ar){const w=cur.w;w._ar=1;DKSZ(w)}let a=cur.a;if(!a||!a.isConnected){a=cur.a=findA(cur.id);if(a)a.classList.add('on')}
+ function place(){cancelAnimationFrame(raf);/* UN-SOLO-PROCESO: cada vídeo nuevo dejaba otro funcionando */raf=requestAnimationFrame(place);if(!cur)return;if(cur._sq&&!cur.w._ar){const w=cur.w;w._ar=1;DKSZ(w)}let a=cur.a;if(!a||!a.isConnected){a=cur.a=findA(cur.id);if(a)a.classList.add('on')}
   const w=cur.w;if(!a||(!a.offsetWidth&&!a.getClientRects().length)){if(!w.classList.contains('dock'))w.classList.add('dock');w.classList.toggle('show',SHOWN(w));if(window.DKINIT)DKINIT(w);w.style.transform='';w._m='';return}
   const W=a.offsetWidth,H=a.offsetHeight;if(W&&H){const ar=W/H;if(ar>.5&&ar<3&&Math.abs((w._ar||0)-ar)>.01){w._ar=ar;DKSZ(w)}}if(!W||!H){w.classList.add('dock');w.classList.toggle('show',SHOWN(w));if(window.DKINIT)DKINIT(w);return}
   const [p0,p1,p2]=marks(a).map(s=>s.getBoundingClientRect());
@@ -2109,7 +2109,7 @@ const SCD=(()=>{const L=document.getElementById('ytl'),F=new Map();let raf=0;
    else o.a=a;if(o.rdy)a.classList.add('rdy')});
   for(const[src,o]of F){if(o.a&&o.a.isConnected)continue;const a=app.querySelector(`.scw[data-scsrc="${CSS.escape(src)}"]`);if(a){o.a=a;if(o.rdy)a.classList.add('rdy')}else{o.a=null;if(!(SCX.frame===o.f&&SCX.playing)){o.w.remove();F.delete(src)}}}
   if(F.size&&!raf)raf=requestAnimationFrame(place)}
- function place(){raf=F.size?requestAnimationFrame(place):0;
+ function place(){cancelAnimationFrame(raf);raf=F.size?requestAnimationFrame(place):0;
   for(const o of F.values()){const w=o.w,a=o.a;if(!a||!a.isConnected||!a.offsetWidth){w.classList.add('dock');continue}
    const W=a.offsetWidth,H=a.offsetHeight,[p0,p1,p2]=marks(a).map(s=>s.getBoundingClientRect());
    const vis=p0.top<innerHeight+H&&p2.top>-H;w.classList.toggle('dock',!vis);if(!vis)continue;
@@ -2172,7 +2172,11 @@ const YTX=(()=>{let ext=null,dur=0,playing=false,vid='';const OK=o=>/^https:\/\/
   else if(k==='next'){MNEXT()}
   else if(k==='close'){cmd(ext,'pauseVideo');playing=false;sy();if(!YTD.anchor()||!YTD.anchor().isConnected){YTD.stop();ext=null;mp.classList.remove('ext')}mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)}},true);
  return{vol(v){if(ext){cmd(ext,'setVolume',[Math.round(v*100)]);cmd(ext,v?'unMute':'mute')}},get vid(){return ext?vid:''},get playing(){return !!ext&&playing},pause(){if(ext){cmd(ext,'pauseVideo');ext=null;playing=false;mp.classList.remove('ext')}}}})();
-addEventListener('hashchange',()=>{const nh=location.hash||'#/';if(!busy&&nh!==lastH){busy=true;push(nh,false)}});
+/* ATRAS-SIN-PERDERSE: si se pulsa atrás/adelante mientras la página se desliza, se atiende al aterrizar (antes se perdía y la dirección no coincidía con lo que se veía) */
+let HQ=0;const HCHK=()=>{const nh=location.hash||'#/';if(busy){if(!HQ)HQ=setTimeout(()=>{HQ=0;HCHK()},120);return}if(nh!==lastH){busy=true;push(nh,false)}};addEventListener('hashchange',HCHK);
+/* MENU-DETRAS-DEL-MUÑECO: si el muñeco está delante del menú, el toque llega al botón que tapa */
+{let dx=0,dy=0;document.addEventListener('pointerdown',e=>{dx=e.clientX;dy=e.clientY},true);
+document.addEventListener('click',e=>{if(!e.isTrusted||!e.target.closest||!e.target.closest('#guy')||Math.hypot(e.clientX-dx,e.clientY-dy)>10)return;const b=document.elementsFromPoint(e.clientX,e.clientY).map(x=>x.closest('nav a,nav button')).find(Boolean);if(!b)return;e.preventDefault();e.stopPropagation();b.click()},true)}
 
 let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,sy=0,io;
 let moved=false;
