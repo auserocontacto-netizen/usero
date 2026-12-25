@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612251840">
+<meta name="usero-build" content="202612251845">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -448,7 +448,7 @@ html{scrollbar-gutter:stable}html.intro{background:#000}#intro{position:fixed;in
 /* ASOMA-HUECO: el muñeco vive dentro del cuadrado, que mide siempre lo mismo (30 px), y sus bordes lo recortan */
 #intro i{overflow:hidden}#intro i>.ipi{position:absolute;z-index:2;left:0;bottom:0;display:block;width:30px;height:auto;transform-origin:50% 100%;animation:ipUp 5s ease-in-out both infinite}
 .ipk{position:absolute;left:50%;top:50%;width:0;height:0;z-index:2;pointer-events:none}
-.ipb{position:absolute;left:25px;bottom:31px;width:108px;height:27px;background:#f0f0ec;color:#121212;font:400 16px/1 Consolas,Inconsolata,monospace;white-space:nowrap;box-shadow:0 -3px #ff5500,0 3px #ff5500,-3px 0 #ff5500,3px 0 #ff5500;transform-origin:0 100%;animation:ipBo .45s .5s cubic-bezier(.2,.9,.3,1.3) both}
+.ipb{position:absolute;left:25px;bottom:31px;width:96px;height:27px;background:#f0f0ec;color:#121212;font:400 16px/1 Consolas,Inconsolata,monospace;white-space:nowrap;box-shadow:0 -3px #ff5500,0 3px #ff5500,-3px 0 #ff5500,3px 0 #ff5500;transform-origin:0 100%;animation:ipBo .45s .5s cubic-bezier(.2,.9,.3,1.3) both}
 .ipb::before,.ipb::after{content:"";position:absolute;background:#ff5500}.ipb::before{left:3px;top:calc(100% + 3px);width:6px;height:3px}.ipb::after{left:0;top:calc(100% + 6px);width:3px;height:3px}
 @keyframes ipUp{0%,3%{transform:translateY(104%)}14%{transform:translateY(46%)}22%{transform:translate(-8%,46%)}32%{transform:translate(8%,46%)}42%{transform:translateY(3%)}52%{transform:translateY(6%) rotate(-7deg)}64%{transform:translateY(6%) rotate(7deg)}76%{transform:translateY(6%) rotate(-5deg)}84%{transform:translateY(3%)}96%,100%{transform:translateY(104%)}}
 @keyframes ipBo{from{transform:scale(0)}to{transform:scale(1)}}
@@ -2628,7 +2628,7 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
  it.style.setProperty('--k',Math.ceil(Math.hypot(innerWidth,innerHeight)/30*1.05));it.classList.add('wait');const fine=!matchMedia('(pointer:coarse)').matches;let EYE=null;if(fine){mx=-200;my=-200;document.documentElement.classList.add('iw');EYE=introEye()}
  /* RECLAMO-INTRO: si pasan 3 s y nadie pulsa el cuadrado, suelta ondas de píxeles y notas, y un muñeco pequeño (la cara del niño o el ratón) se asoma por el hueco con «¡Púlsame!» */
  /* BOCADILLO-IDIOMAS: el texto va cambiando de idioma con la misma disolución a manchas de píxeles (y restos naranjas) que el botón ES/EN. El bocadillo no cambia de ancho */
- let IT=0,IR=0;const IDI=b=>{const TX=['¡Púlsame!','Press me!','Appuie !','Premimi!','Drück mich!'],BW=108,BH=27,M=9,Q=3,FT='16px Consolas,Inconsolata,monospace',D=Math.min(3,devicePixelRatio||1),W=BW+M*2,H=BH+M*2,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=W*D;cv.height=H*D;cv.style.cssText=`position:absolute;left:${-M}px;top:${-M}px;width:${W}px;height:${H}px`;b.appendChild(cv);
+ let IT=0,IR=0;const IDI=b=>{const TX=['¡Púlsame!','Press me!'],BW=96,BH=27,M=9,Q=3,FT='16px Consolas,Inconsolata,monospace',D=Math.min(3,devicePixelRatio||1),W=BW+M*2,H=BH+M*2,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.width=W*D;cv.height=H*D;cv.style.cssText=`position:absolute;left:${-M}px;top:${-M}px;width:${W}px;height:${H}px`;b.appendChild(cv);
   let k=window.I18T&&I18T('¡Púlsame!')!=='¡Púlsame!'?1:0;const cara=i=>{const c=document.createElement('canvas');c.width=W*D;c.height=H*D;const x=c.getContext('2d');x.scale(D,D);x.fillStyle='#f0f0ec';x.fillRect(M,M,BW,BH);x.fillStyle='#121212';x.font=FT;x.textAlign='center';x.textBaseline='middle';x.fillText(TX[i],W/2,H/2+1);return c};
   let A=cara(k);const fija=()=>{g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W*D,H*D);g.drawImage(A,0,0)};fija();if(document.fonts&&document.fonts.load)document.fonts.load('16px Inconsolata','a').then(()=>{A=cara(k);if(!IR)fija()}).catch(()=>{});
   const nx=BW/Q,ny=BH/Q,cambia=()=>{k=(k+1)%TX.length;const N=cara(k),R=[...Array(24)].map(()=>Math.random()),th=[];/* manchas: ruido grueso + un poco de grano */for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){const u=x/5.2,v=y/4,i=u|0,j=v|0,fx=u-i,fy=v-j,q=(a,c)=>R[(c*8+a)%24],e=(q(i,j)*(1-fx)+q(i+1,j)*fx)*(1-fy)+(q(i,j+1)*(1-fx)+q(i+1,j+1)*fx)*fy;th.push(e*.8+Math.random()*.2)}
