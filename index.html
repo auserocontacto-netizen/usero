@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612251650">
+<meta name="usero-build" content="202612251740">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -445,15 +445,19 @@ html{scrollbar-gutter:stable}html.intro{background:#000}#intro{position:fixed;in
 #intro i .wsc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block}#intro i .ws{position:absolute;inset:0;background:#fff;-webkit-mask-size:96px 96px;mask-size:96px 96px;-webkit-mask-repeat:repeat;mask-repeat:repeat}
 .iwv{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);image-rendering:pixelated;pointer-events:none}.iwv.out{display:none}
 #intro .nt{color:#f0f0ec}#intro .nt.o{color:#ff5500}
-.ipk{position:absolute;left:50%;top:50%;width:58px;height:54px;margin:-54px 0 0 -29px;pointer-events:none;animation:ipB 1.6s steps(10) infinite}.ipk.k{height:53px;margin-top:-53px}#intro.wait.near .ipk{animation-duration:.8s}
-.ipc{position:absolute;inset:0;animation:ipClip .5s steps(1) both}.ipc img{display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;animation:ipUp .5s steps(7) both,ipMira 2.4s .6s steps(1) infinite}
-.ipb{position:absolute;left:62px;top:-30px;padding:6px 9px 5px;background:#f0f0ec;color:#121212;font:400 15px/1 var(--px);white-space:nowrap;box-shadow:0 -3px #ff5500,0 3px #ff5500,-3px 0 #ff5500,3px 0 #ff5500;transform-origin:0 100%;animation:ipBo .4s .45s steps(5) both}
+/* ASOMA-HUECO: el cuadrado se abre un poco (30 → 66 px) y el muñeco se asoma por dentro, recortado por sus bordes */
+#intro.wait.ihueco i{animation:sqAb .45s steps(6) both,sqG 1.6s .45s steps(10) infinite}
+.ipk{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;pointer-events:none}
+.ipc{position:absolute;inset:0;overflow:hidden;animation:ipAb .45s steps(6) both,sqP 1.6s .45s steps(10) infinite}
+#intro.wait.ihueco.near i,#intro.wait.near .ipc{animation-duration:.45s,.8s}
+.ipc img{position:absolute;left:0;bottom:0;display:block;width:66px;height:auto;transform-origin:50% 100%;animation:ipUp 4.8s .4s steps(1) both infinite}
+#intro .ipk{z-index:2}.ipb{position:absolute;left:74px;top:-34px;padding:6px 9px 5px;background:#f0f0ec;color:#121212;font:400 16px/1 Consolas,Inconsolata,monospace;white-space:nowrap;box-shadow:0 -3px #ff5500,0 3px #ff5500,-3px 0 #ff5500,3px 0 #ff5500;transform-origin:0 100%;animation:ipBo .4s .9s steps(5) both}
 .ipb::before,.ipb::after{content:"";position:absolute;background:#ff5500}.ipb::before{left:3px;top:calc(100% + 3px);width:6px;height:3px}.ipb::after{left:0;top:calc(100% + 6px);width:3px;height:3px}
-.ipk.out{animation:none;opacity:0;transition:opacity .2s steps(3)}
-@keyframes ipB{0%,100%{transform:translateY(-15px)}18%{transform:translateY(-10.5px)}36%{transform:translateY(-18.6px)}52%{transform:translateY(-13.8px)}66%{transform:translateY(-15px)}}
-@keyframes ipClip{0%{clip-path:inset(-20px -20px 0 -20px)}100%{clip-path:none}}
-@keyframes ipUp{0%{transform:translateY(100%) scaleX(.5)}70%{transform:translateY(-6%) scaleX(.94)}100%{transform:none}}
-@keyframes ipMira{0%,100%{transform:rotate(-7deg)}25%{transform:rotate(0)}50%{transform:rotate(7deg)}75%{transform:rotate(0)}}
+.ipk.out{opacity:0;transition:opacity .1s steps(2)}
+@keyframes sqAb{0%{transform:scale(1)}70%{transform:scale(2.5)}100%{transform:scale(2.2)}}
+@keyframes ipAb{0%{transform:scale(.4545)}70%{transform:scale(1.1364)}100%{transform:scale(1)}}
+@keyframes sqG{0%,100%{transform:scale(2.2,2.2)}18%{transform:scale(2.904,1.54)}36%{transform:scale(1.804,2.728)}52%{transform:scale(2.42,2.024)}66%{transform:scale(2.2,2.2)}}
+@keyframes ipUp{0%{transform:translateY(100%)}2%{transform:translateY(80%)}4%{transform:translateY(62%)}6%{transform:translateY(50%)}22%{transform:translate(-9%,50%)}32%{transform:translate(9%,50%)}42%{transform:translateY(34%)}44%{transform:translateY(14%)}46%{transform:translateY(2%)}48%{transform:translateY(8%) rotate(-6deg)}58%{transform:translateY(8%) rotate(6deg)}68%{transform:translateY(8%) rotate(-6deg)}78%{transform:translateY(8%) rotate(6deg)}88%{transform:translateY(8%)}94%{transform:translateY(40%)}96%{transform:translateY(70%)}98%,100%{transform:translateY(100%)}}
 @keyframes ipBo{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes sqP{0%,100%{transform:scale(1,1)}18%{transform:scale(1.32,.7)}36%{transform:scale(.82,1.24)}52%{transform:scale(1.1,.92)}66%{transform:scale(1,1)}}
 .eye{position:fixed;left:0;top:0;width:51px;height:33px;z-index:101;pointer-events:none;image-rendering:pixelated;display:none}
@@ -1129,7 +1133,7 @@ html.wipon #wip{display:block}@media(min-width:801px){#wip{left:var(--wipl,56px)
 .ab.yo .mbx .tel{font-size:5.4vw;line-height:1}
 html body main:has(.ab.yo) .nxt.back.back{margin-top:0!important;padding:2vh 4vw 2.6vh!important;font-size:min(5vw,46px)!important;line-height:1}
 @media(max-width:800px){.ab.yo .mbx .mail{font-size:7.1vw}.ab.yo .mbx .tel{font-size:11.4vw;padding-right:.08em}.ab.yo .mbl2{font-size:15px}html body main:has(.ab.yo) .nxt.back.back{font-size:6.4vw!important}}
-/* CINTA-BAHNSCRIFT: Bahnscrift si el equipo la tiene (Windows); en el resto, DINish en negrita, la misma letra DIN con licencia libre */@font-face{font-family:DINish;font-weight:100 900;src:url(fonts/dinish-bold.woff) format('woff');font-display:block}.tape{font-family:Bahnscrift,DINish,var(--a);font-size:42px}
+/* BOCADILLO-CONSOLAS: Consolas si el equipo la tiene; si no, Inconsolata (libre, misma idea) */@font-face{font-family:Inconsolata;src:url(fonts/inconsolata.woff) format('woff');font-display:block}
 </style>
 <script>/* INSTAGRAM: los enlaces que vienen de Instagram/Facebook pueden llegar con «#_=_» al final; se limpia antes de arrancar */if(location.hash==='#_=_')history.replaceState(null,'',location.pathname+location.search+'#/');</script>
 <script>/* FLUIDEZ-SCROLL-MOVIL: mientras se desliza el dedo, el lettering no se redibuja (va con la página igual): todo el tiempo para el scroll */addEventListener('scroll',()=>{window.__LSC=performance.now()},{passive:true});</script>
@@ -2545,13 +2549,13 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
  /* NARANJA-LISO: la cinta va en naranja plano, sin textura */
  let T=null,cv=null,g=null,W=0,H=62,D=1,vis=false,off=0,v=0,ly=scrollY,last=performance.now(),G=[],TW=0,FS=40,sk=0,rt=0;
  let S=(TAPE.join(' ● ')+' ● ');
- function measure(){if(!T)return;S=(TAPE.map(x=>window.I18T?I18T(x):x).join(' ● ')+' ● ');const cs=getComputedStyle(T);FS=parseFloat(cs.fontSize)||40;const fam=cs.fontFamily;g.font=`900 ${FS}px ${fam}`;const ls=-.012*FS;G=[];let x=0;
+ function measure(){if(!T)return;S=(TAPE.map(x=>window.I18T?I18T(x):x).join(' ● ')+' ● ');const cs=getComputedStyle(T);FS=parseFloat(cs.fontSize)||40;const fam=cs.fontFamily;g.font=`900 ${FS}px ${fam}`;const ls=-.04*FS;G=[];let x=0;
   for(let i=0;i<S.length;i++){const c=S[i],dot=c==='●';const w=dot?(g.font=`900 ${FS*.62}px ${fam}`,g.measureText(c).width+FS*.24):g.measureText(S.slice(0,i+1)).width-g.measureText(S.slice(0,i)).width;
    if(dot)g.font=`900 ${FS}px ${fam}`;
    G.push({c,x,w,dot,a:1.5+(i*13%10)/5,tp:2.6+(i*7%10)/10,ph:(i*.37)%3.4,k:.6+(i*17%10)/12,sc:1,hot:0});x+=w+(c===' '||dot?0:ls)}TW=x;T._fam=fam}
  function size(){if(!T)return;W=T.clientWidth;D=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*D);cv.height=Math.round(H*D);measure()}
  addEventListener('usero-lang',()=>measure());function setup(t){T=t;cv=t.querySelector('canvas');g=cv.getContext('2d');size();new ResizeObserver(size).observe(T);
-  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(T);if(document.fonts){document.fonts.ready.then(()=>T&&measure());document.fonts.load('900 42px DINish','a').then(()=>T&&measure()).catch(()=>{})}}
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(T);if(document.fonts)document.fonts.ready.then(()=>T&&measure())}
  const PER=8000,RUN=4200,T0=performance.now();
  function draw(now){const dt=Math.min(.05,(now-last)/1000);last=now;
   const d=SCY-ly;ly=SCY;v+=(d-v)*(Math.abs(d)>Math.abs(v)?.35:.06);const boost=1+Math.min(2,Math.abs(v)*.1);
@@ -2568,7 +2572,7 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
     const fy=RM?0:Math.sin((t+q.ph)/q.tp*Math.PI)*q.a;
     {const an=rt*q.k*Math.PI/180,cs=Math.cos(an)*q.sc*D,sn=Math.sin(an)*q.sc*D;g.setTransform(cs,sn,-sn,cs,(x+q.w/2)*D,(base+fy)*D)}
     if(q.dot){const c=Math.round(255-(255-18)*blink);g.fillStyle=`rgb(${c},${c},${c})`;if(cf!==fd){g.font=fd;cf=fd}g.fillText('●',0,-FS*.18)}
-    else{const c=Math.round(18+(255-18)*q.hot);g.fillStyle=`rgb(${c},${c},${c})`;if(cf!==ft){g.font=ft;cf=ft}g.fillText(q.c,0,0);/* trazo extra: más gorda */g.strokeStyle=g.fillStyle;g.lineWidth=FS*.03;g.lineJoin='round';g.strokeText(q.c,0,0)}
+    else{const c=Math.round(18+(255-18)*q.hot);g.fillStyle=`rgb(${c},${c},${c})`;if(cf!==ft){g.font=ft;cf=ft}g.fillText(q.c,0,0)}
     }}g.setTransform(D,0,0,D,0,0);
  }
  (function loop(now){if(!T||!app.contains(T)){const t=app.querySelector('.tape');if(t)setup(t);else T=null}
@@ -2629,22 +2633,23 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
 (function(){const it=$('#intro');if(matchMedia('(prefers-reduced-motion:reduce)').matches){it.remove();return}
  document.documentElement.classList.add('intro');document.documentElement.style.overflow='hidden';
  it.style.setProperty('--k',Math.ceil(Math.hypot(innerWidth,innerHeight)/30*1.05));it.classList.add('wait');const fine=!matchMedia('(pointer:coarse)').matches;let EYE=null;if(fine){mx=-200;my=-200;document.documentElement.classList.add('iw');EYE=introEye()}
- /* RECLAMO-INTRO: si pasan 3 s y nadie pulsa el cuadrado, suelta ondas de píxeles y notas, y un muñeco pequeño (la cara del niño o el ratón) se asoma por detrás con «¡Púlsame!» */
+ /* RECLAMO-INTRO: si pasan 3 s y nadie pulsa el cuadrado, suelta ondas de píxeles y notas, y un muñeco pequeño (la cara del niño o el ratón) se asoma por el hueco con «¡Púlsame!» */
  let BT=0,BR=0,BN=0,BE=[],BS=false;const KID=Math.random()<.5;{const pre=new Image();pre.src=KID?'img/kid-cara.webp':'img/mate-mouse-v6.webp';
   const NT=['<svg viewBox="0 0 30 38"><path d="M12 2h4v26a7 6 0 1 1-4-5.5z"/><path d="M16 2c6 3 10 7 9 14-1-4-4-6-9-7z"/></svg>','<svg viewBox="0 0 30 38"><path d="M7 6l20-5v25a6 5 0 1 1-4-4.5V10L11 13v17a6 5 0 1 1-4-4.5z"/></svg>'];
   BT=setTimeout(()=>{if(!it.isConnected||!it.classList.contains('wait'))return;BS=true;
-   const C=7,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.className='iwv';let w,h,cx,cy,mr;const rs=()=>{w=Math.ceil(innerWidth/C/2)*2+1;h=Math.ceil(innerHeight/C/2)*2+1;cv.width=w;cv.height=h;cv.style.width=w*C+'px';cv.style.height=h*C+'px';cx=(w-1)/2;cy=(h-1)/2;mr=Math.min(62,Math.hypot(cx,cy))};rs();it.appendChild(cv);
+   const C=5,cv=document.createElement('canvas'),g=cv.getContext('2d');cv.className='iwv';let w,h,cx,cy,mr;const rs=()=>{w=Math.ceil(innerWidth/C/2)*2+1;h=Math.ceil(innerHeight/C/2)*2+1;cv.width=w;cv.height=h;cv.style.width=w*C+'px';cv.style.height=h*C+'px';cx=(w-1)/2;cy=(h-1)/2;mr=Math.min(230,innerWidth*.46)/C-9};rs();it.appendChild(cv);
    const box=document.createElement('div');box.className='ipk '+(KID?'k':'m');box.innerHTML='<div class="ipc"></div><b class="ipb"></b>';box.firstChild.appendChild(pre);box.lastChild.textContent=window.I18T?I18T('¡Púlsame!'):'¡Púlsame!';it.appendChild(box);BE=[cv,box];
-   /* el muñeco va pegado al borde de arriba del cuadrado: bota con él */try{const sa=it.querySelector('i').getAnimations()[0],ba=box.getAnimations()[0];if(sa&&ba)ba.startTime=sa.startTime}catch(e){}
-   const hs=(x,y)=>{const v=Math.sin(x*12.9898+y*78.233)*43758.5453;return v-Math.floor(v)},t0=performance.now(),P=1600,LIFE=2600;let lf=0;
-   const dr=now=>{BR=requestAnimationFrame(dr);if(now-lf<32)return;lf=now;if(w!==Math.ceil(innerWidth/C/2)*2+1)rs();g.clearRect(0,0,w,h);const T=now-t0;
-    for(let k=Math.max(0,Math.floor((T-LIFE)/P)+1);k*P<=T;k++){const u=(T-k*P)/LIFE;if(u>=1)continue;const r=3+mr*(1-Math.pow(1-u,1.7)),th=1.5+u*2.2,den=Math.pow(1-u,1.3)*.95,R2=(r+th)*(r+th),r2=Math.max(0,r-th),q2=r2*r2,y0=Math.max(0,Math.ceil(cy-r-th)),y1=Math.min(h-1,Math.floor(cy+r+th));
-     for(let y=y0;y<=y1;y++){const dy=(y-cy)*(y-cy),xo=Math.sqrt(Math.max(0,R2-dy)),xi=dy<q2?Math.sqrt(q2-dy):0;for(let sd=-1;sd<2;sd+=2)for(let x=Math.ceil(xi);x<=xo;x++){if(!x&&sd>0)continue;const X=cx+sd*x;if(X<0||X>=w)continue;const n=hs(X+k*7,y);if(n>den)continue;g.fillStyle=hs(y+k,X)<.5?'#ff5500':'#f0f0ec';g.fillRect(X,y,1,1)}}}};
+   /* el hueco y el recorte del muñeco laten exactamente a la vez */it.classList.add('ihueco');try{const A=it.querySelector('i').getAnimations(),B=box.firstChild.getAnimations(),t=document.timeline.currentTime;[...A,...B].forEach(a=>{a.startTime=t})}catch(e){}
+   /* PULSOS: nada de anillos; en cada latido salen píxeles sueltos en todas direcciones, cada uno con su distancia y su duración, siempre encajados en la rejilla */
+   const t0=performance.now(),P=3200;let lf=0,np=0,PX=[];
+   const pulso=()=>{const n=innerWidth<700?64:96;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,f=Math.pow(Math.random(),.75);PX.push({c:Math.cos(a),s:Math.sin(a),d:9+f*mr*1.15,t:t0+np*P+Math.random()*260,l:650+f*700+Math.random()*450,o:Math.random()<.42,z:Math.random()<.22?2:1})}np++};
+   const dr=now=>{BR=requestAnimationFrame(dr);if(now-lf<32)return;lf=now;if(w!==Math.ceil(innerWidth/C/2)*2+1)rs();if(now-t0>=np*P){if(now-t0>(np+1)*P)np=Math.floor((now-t0)/P);pulso()}g.clearRect(0,0,w,h);
+    PX=PX.filter(q=>now<q.t+q.l);for(const q of PX){const u=(now-q.t)/q.l;if(u<0)continue;/* al final parpadea y se apaga */if(u>.7&&((now/70|0)+(q.d|0))%2)continue;const r=5+(q.d-5)*(1-Math.pow(1-u,3)),z=u<.45?q.z:1;g.fillStyle=q.o?'#ff5500':'#f0f0ec';g.fillRect(Math.round(cx+q.c*r),Math.round(cy+q.s*r),z,z)}};
    BR=requestAnimationFrame(dr);
-   const nota=()=>{const n=document.createElement('span'),a=Math.random()*Math.PI*2;n.className='nt'+(Math.random()<.5?' o':'');n.innerHTML=NT[Math.random()*2|0];const z=16+Math.random()*12;n.style.cssText=`left:calc(50% + ${Math.cos(a)*42-z/2}px);top:calc(50% + ${Math.sin(a)*34}px);width:${z}px;height:${z*1.27}px;--dx:${Math.cos(a)*90}px;--r0:${Math.random()*60-30}deg;--r1:${Math.random()*60-30}deg;animation-duration:${1.4+Math.random()*.7}s`;it.appendChild(n);setTimeout(()=>n.remove(),2200)};nota();BN=setInterval(nota,520)},3000)}
+   const nota=()=>{const n=document.createElement('span'),a=Math.random()*Math.PI*2;n.className='nt'+(Math.random()<.5?' o':'');n.innerHTML=NT[Math.random()*2|0];const z=16+Math.random()*12;n.style.cssText=`left:calc(50% + ${Math.cos(a)*54-z/2}px);top:calc(50% + ${Math.sin(a)*46}px);width:${z}px;height:${z*1.27}px;--dx:${Math.cos(a)*90}px;--r0:${Math.random()*60-30}deg;--r1:${Math.random()*60-30}deg;animation-duration:${1.4+Math.random()*.7}s`;it.appendChild(n);setTimeout(()=>n.remove(),2200)};nota();BN=setInterval(nota,1050)},3000)}
  const bubKill=()=>{clearTimeout(BT);clearInterval(BN);cancelAnimationFrame(BR);BE.forEach(e=>{e.classList.add('out');setTimeout(()=>e.remove(),240)});BE=[];it.querySelectorAll('.nt').forEach(e=>e.remove())};
  /* solo se abre al pulsar el cuadrado (con un margen cómodo); al acercarte se pone naranja y late más deprisa */
- const hit=e=>Math.abs(e.clientX-innerWidth/2)<(fine?48:80)&&Math.abs(e.clientY-innerHeight/2)<(fine?48:80)||/* el muñeco y su bocadillo también valen */BS&&!!it.querySelector('.ipk')&&(x=>x>-50&&x<160)(e.clientX-innerWidth/2)&&(y=>y>-130&&y<0)(e.clientY-innerHeight/2);
+ const hit=e=>Math.abs(e.clientX-innerWidth/2)<(fine?48:80)&&Math.abs(e.clientY-innerHeight/2)<(fine?48:80)||/* el muñeco y su bocadillo también valen */BS&&!!it.querySelector('.ipk')&&(x=>x>-50&&x<165)(e.clientX-innerWidth/2)&&(y=>y>-90&&y<40)(e.clientY-innerHeight/2);
  const hov=e=>{const n=hit(e);it.classList.toggle('near',n);if(EYE)EYE.near(n)};it.addEventListener('pointermove',hov,{passive:true});
  const go=e=>{if(e&&e.type==='pointerdown'&&!hit(e))return;if(e)e.preventDefault();bubKill();it.removeEventListener('pointermove',hov);if(EYE){EYE.kill();EYE=null}document.documentElement.classList.remove('iw');if(e&&e.clientX!=null){mx=e.clientX;my=e.clientY}if(e&&e.type==='pointerdown'){const sw=ev=>{ev.preventDefault();ev.stopPropagation()};addEventListener('click',sw,{capture:true,once:true});setTimeout(()=>removeEventListener('click',sw,{capture:true}),700)}it.removeEventListener('pointerdown',go);removeEventListener('keydown',kd);/* el blanco del cuadrado se disuelve a cuadraditos dejando ver la web, y luego la ventana se abre */
   /* se pinta en un lienzo ya listo (nada que descodificar), así no hay ni un fotograma en blanco o vacío.
