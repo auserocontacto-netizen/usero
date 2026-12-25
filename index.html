@@ -4,8 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612250050">
-<script>/* REINICIO: cada entrada empieza de cero y con la última versión.
+<meta name="usero-build" content="202612251225">
+<script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
+(()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;window.__RAF=R;
+window.requestAnimationFrame=f=>{if(!hold)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0)Q.delete(i);else X(i)};
+window.__HOLD=v=>{hold=v;if(!v&&Q.size){const q=[...Q.values()];Q.clear();q.forEach(f=>R(f))}}})();
+/* REINICIO: cada entrada empieza de cero y con la última versión.
  1) si el navegador (Instagram, Safari) devuelve la página guardada en memoria al volver, se recarga entera;
  2) al abrirse, se compara con la versión publicada (sin caché): si hay una más nueva, se carga esa;
  3) desde Instagram siempre se empieza en la portada */
@@ -738,13 +742,17 @@ html.tr .cavebg .mfx.front{position:absolute;height:100vh}
 .P.pro .pstage.n2{grid-template-columns:minmax(0,.62fr) minmax(0,1.5fr) minmax(0,.8fr);gap:0 3vw}.P.pro .pstage.n2 figure:nth-child(2){margin:9vw 0 0 0!important;z-index:3}
 .P.pro .pstage.n2 figure:first-child{margin-top:2vw}
 @media(max-width:800px){.P.pro .pstage.n2{grid-template-columns:1fr;gap:0}.P.pro .pstage.n2 figure:first-child{width:46%;margin:2vh 0 0}.P.pro .pstage.n2 figure:nth-child(2){margin:3vh 0 0 0!important;width:100%}.P figure.smf img{width:70%!important;margin:0}}.P figure.smf img{width:74%!important;margin:4vw auto 0;display:block}
-.nb .rwi>img.lgi,.nb .rwf.lgi{filter:invert(1) drop-shadow(0 16px 20px rgba(0,0,0,.18))}
-.nb .P figure.lgw img,.nb .ddi.lg img{filter:invert(1) drop-shadow(0 16px 20px rgba(0,0,0,.18))}
+/* LOGOS-DOBLES: la versión negra es otra imagen (Safari se quedaba con el filtro del modo anterior); la sombra es la misma en los dos modos */.rwi>img.lgi,.rwf.lgi,.P figure.lgw img,.ddi.lg img{filter:drop-shadow(0 16px 20px rgba(0,0,0,.18))!important}
+
 /* con el fondo casi todo en negativo (claro), los textos claros pasan a negro para seguir leyéndose; el naranja se queda */
 .nb .ghost,.nb .rwd{background:#ededed}
 .nb .nt:not(.o){color:#141210}
 .mdx{position:fixed;inset:0;z-index:64;pointer-events:none;overflow:hidden;image-rendering:pixelated;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-position:0 0;mask-position:0 0;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000)}.peek{position:fixed;top:0;right:0;width:280px;height:100vh;z-index:65;pointer-events:none;display:none}
 .mdx>nav{position:absolute}
+/* MODO-FOTO: el modo anterior queda como una foto (la hace el navegador) y se deshace a manchas con una sola imagen de máscara que contiene todos los pasos */
+html.vtm .brk{view-transition-name:rastro}html.vtm body *{animation-play-state:paused!important}html.vtm::view-transition{pointer-events:none}
+html.vtm::view-transition-group(root),html.vtm::view-transition-group(rastro),html.vtm::view-transition-image-pair(root),html.vtm::view-transition-old(root),html.vtm::view-transition-new(root),html.vtm::view-transition-new(rastro){animation:none;mix-blend-mode:normal}
+html.vtm::view-transition-image-pair(root){isolation:auto}html.vtm::view-transition-new(root){z-index:1}html.vtm::view-transition-old(root){z-index:2;image-rendering:pixelated}html.vtm::view-transition-group(rastro){z-index:5}html.vtm::view-transition-old(rastro){display:none}html.vtm::view-transition-new(rastro){image-rendering:pixelated}
 html.mpv #app{padding-bottom:var(--mph,0px)}html.mpv #app:has(.cavebg){padding-bottom:0}html.mpv .cavebg{padding-bottom:var(--mph,0px)!important}
 .wd{display:inline-block;white-space:nowrap}
 #ytl{position:absolute;left:0;top:0;width:0;height:0;z-index:40;pointer-events:none}.scr.yt.on>.pl{visibility:hidden}.ytw{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;overflow:hidden;background:#000}.ytw iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}/* bordes suaves aunque el marco esté inclinado: el borde exterior es transparente (sus dientes no se ven) y un filete fino tapa el canto del vídeo */.ytw{box-sizing:border-box;border:1px solid transparent;background-clip:padding-box;-webkit-backface-visibility:hidden;backface-visibility:hidden}/* el marco de debajo no asoma por los bordes: mientras suena, solo se ve el vídeo (con su sombra) */html:not(.tr) .scr.yt.on{background:transparent!important;box-shadow:none!important}html:not(.tr) .scr.yt.on>img{opacity:0}.ytw{box-shadow:0 24px 36px -12px rgba(0,0,0,.78),0 5px 10px rgba(0,0,0,.4);background-color:#000}.ytw.dock{position:fixed;width:160px!important;height:90px!important;transform:translate(calc(100vw - 170px),calc(100vh - 100px))!important;opacity:.01;pointer-events:none}.mpd{cursor:pointer}.ytk{position:absolute;width:0;height:0;pointer-events:none;visibility:hidden}.ytk.tl{left:0;top:0}.ytk.tr{left:100%;top:0}.ytk.bl{left:0;top:100%}html:has(#dd.on) .ytw,html.tr .ytw{opacity:.01;pointer-events:none}
@@ -930,7 +938,7 @@ main{margin:0 0 52px}
 .ytw.dock.grab .ifs{cursor:grabbing}
 .ytw.dock.grab{box-shadow:0 28px 54px rgba(0,0,0,.75);--sc:1.05}
 .ytw .pipx{display:none;position:absolute;top:0;right:0;z-index:7;width:30px;height:30px;border:0;background:var(--o);color:#0d0d0d;font:700 20px/1 Tektur,sans-serif;cursor:pointer}
-.ytw.dock .pipx{display:block}
+.ytw.dock .pipx{display:block}/* X-FACIL: se ve igual, pero la zona que cierra es de 52 px (antes 30: si el dedo caía al lado, pausaba) */.ytw .pipx::before{content:'';position:absolute;top:0;right:0;width:52px;height:52px}
 #ytl:has(.ytw.dock),#ytl:has(.ytw.fly){z-index:100000}
 .ytw.fly,html.tr .ytw.fly{opacity:1!important;pointer-events:none!important;transition:none!important}
 html:has(#dd.on) .ytw.dock.show,html.tr .ytw.dock.show{opacity:1!important;pointer-events:auto!important}
@@ -1598,7 +1606,7 @@ function render(){
  {const[,r0,a0]=(location.hash||'#/').split('/');if(r0==='musica'&&a0)history.replaceState(null,'','#/p/'+a0);else if(SEC[r0]&&r0!=='yo'){history.replaceState(null,'','#/');PIX=r0}}
  const h=location.hash||'#/',[,r,a]=h.split('/'),pr=P.find(p=>p.id===a);
  const V={carteleria,editorial,video,musica,proyectos,yo:sobre};app.innerHTML=r==='p'?proyecto(a):r==='musica'?musica(a):(V[r]||home)();const key=r==='p'?(pr&&pr.sec):r;
- document.querySelectorAll('nav a[data-k]').forEach(n=>n.classList.toggle('on',n.dataset.k===key));
+ /* MENU-UNO-SOLO: fuera del índice no queda marcada la sección que estaba abierta en él */if((location.hash||'#/').split('/')[1])document.querySelectorAll('nav a.open').forEach(n=>n.classList.remove('open'));document.querySelectorAll('nav a[data-k]').forEach(n=>n.classList.toggle('on',n.dataset.k===key));
  window.scrollTo(0,0);app.querySelectorAll('img').forEach(im=>{im.decoding='async'});bind();splitIx();splitMbx();
  {/* al final de cada sección: volver */if(r&&r!=='p'&&SEC[r]){const sub=r==='musica'&&a;app.insertAdjacentHTML('beforeend',sub?`<a class="nxt back" data-go href="#/musica"><small>fin de ${a==='releases'?'Releases':'DJ sets'}</small>Volver a Música ←</a>`:`<a class="nxt back" href="#/" data-backsec="${r}"><small>fin de ${SEC[r].t}</small>Volver al índice ←</a>`)}}
  {/* fondo de cueva en todas las secciones (no en la portada ni en Yo: allí van tonos sólidos) */const sec=r&&r!=='yo'?app.firstElementChild:null;if(sec){sec.classList.add('cavebg');if(!sec.querySelector(':scope>.mbg'))sec.insertAdjacentHTML('afterbegin',MBG());
@@ -1610,13 +1618,19 @@ function render(){
  if(!r&&PIX){const k=PIX;PIX=null;setTimeout(()=>openIXOn(k,true),busy?560:80)}
  if(!r)try{window.__NOCAVE()}catch(e){}if(!r||r==='yo'){/* SIN-CUEVA-EN-PORTADA: por si algún navegador (Instagram) dejara restos del fondo de cueva */document.querySelectorAll('canvas.mfx').forEach(c=>{if(!c.closest('#app .cavebg'))c.remove()});document.querySelectorAll('body>.ghost,body>.xfg').forEach(e=>{if(!busy)e.remove()})}
  if(window.__LTRDY)ltBoot();
- MUSFX.start();try{WEAR.attach()}catch(e){}try{PEEK.want(!r)}catch(e){}setTimeout(pix,60);setTimeout(glow,80);if(typeof GUY!=='undefined')GUY.nav();if(typeof sync==='function')sync();/* CHISPA-WIP */try{WIP(r==='p'&&pr&&pr.id==='chispa')}catch(_){}
+ setLogos();MUSFX.start();try{WEAR.attach()}catch(e){}try{PEEK.want(!r)}catch(e){}setTimeout(pix,60);setTimeout(glow,80);if(typeof GUY!=='undefined')GUY.nav();if(typeof sync==='function')sync();/* CHISPA-WIP */try{WIP(r==='p'&&pr&&pr.id==='chispa')}catch(_){}
 document.title=(r==='p'&&pr?pr.t+' · USERO':SEC[r]?SEC[r].t+' · USERO':'USERO · Diseño gráfico y música electrónica');
 }
 /* desplegable del índice */
 const dd=$('#dd');let ddk=null;
 /* OPT-MINIATURAS: en la portada los carteles se ven pequeños: se cargan en 720 px en vez de 1100 px */const TH=new Map([['img/hollander.webp','img/t-hollander.webp'],['img/chispa-02-cartel.webp','img/t-chispa-02-cartel.webp'],['img/grune-color.webp','img/t-grune-color.webp'],['img/buen-naranja.webp','img/t-buen-naranja.webp'],['img/chispa-01-cartel.webp','img/t-chispa-01-cartel.webp'],['img/teteria.webp','img/t-teteria.webp']]);
-function thumb(p){if(p.logo)return`<img class="lgi" src="${p.logo}" alt="${p.t}">`;if(p.yt)return`<img class="ytc" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;const src=p.home||(p.img&&p.img[0]);return src?`<img src="${TH.get(src)||src}" alt="">`:art(p,0)}
+/* LOGOS-DOBLES: cada logo blanco tiene su pareja en negro para el modo claro */
+const LGU=u=>u.startsWith('data:')?BLOB(u):u;/* en el archivo único las imágenes llevan otro nombre */
+const LGP=['img/logo-chispa.webp','img/logo-buentiempo.webp','img/logo-alminar-mark-w.webp','img/logo-chispa-wm.webp','img/logo-buentiempo-full-w.webp','img/logo-alminar.webp'].map(LGU),LGN=['img/logo-chispa-n.webp','img/logo-buentiempo-n.webp','img/logo-alminar-mark-w-n.webp','img/logo-chispa-wm-n.webp','img/logo-buentiempo-full-w-n.webp','img/logo-alminar-n.webp'].map(LGU),LGK=[];
+const lgOf=u=>{const i=LGP.indexOf(u);return i>=0&&document.body.classList.contains('nb')?LGN[i]:u};
+function setLogos(){const nb=document.body.classList.contains('nb');document.querySelectorAll('img.lgi,figure.lgw img,.ddi.lg img').forEach(e=>{const u=e.getAttribute('src');let i=LGP.indexOf(u);if(i<0)i=LGN.indexOf(u);if(i<0)return;const w=(nb?LGN:LGP)[i];if(w!==u)e.setAttribute('src',w)})}
+setTimeout(()=>LGP.slice(0,3).concat(LGN.slice(0,3)).forEach(u=>{const m=new Image();m.src=u;if(m.decode)m.decode().catch(()=>{});LGK.push(m)}),1500);
+function thumb(p){if(p.logo)return`<img class="lgi" src="${lgOf(p.logo)}" alt="${p.t}">`;if(p.yt)return`<img class="ytc" src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" alt="" loading="lazy" onerror="this.style.visibility='hidden'">`;const src=p.home||(p.img&&p.img[0]);return src?`<img src="${TH.get(src)||src}" alt="">`:art(p,0)}
 function openDD(k){if(ddk===k){closeDD();return}ddk=k;const it=ddList(k);
  const nl=document.querySelector(`nav .l a[data-k="${k}"]`);
  dd.querySelector('.ddc').innerHTML=`<div class="ddh"><b>${SEC[k].t}</b><span>${it.length}</span></div>
@@ -1744,7 +1758,7 @@ const PEEK=(()=>{const cv=document.createElement('canvas');cv.className='peek';d
 /* MODO-VIGIA: si por lo que sea (versión vieja en caché, error, navegador de Instagram) la copia del cambio de modo se queda puesta más de 7 s, se quita, se devuelve el scroll y el botón vuelve a funcionar */
 const WBLK=e=>e.preventDefault();
 setInterval(()=>{const o=document.querySelector('.mdx');if(!o){removeEventListener('touchmove',WBLK);removeEventListener('wheel',WBLK);return}if(performance.now()-(o._t0||0)>7000){o.remove();removeEventListener('touchmove',WBLK);removeEventListener('wheel',WBLK);try{WEAR.unbusy()}catch(_){}}},1500);
-const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStorage.getItem('usero-modo')==='claro':window.__MODO==='claro'}catch(e){L=window.__MODO==='claro'}
+const WEAR=(()=>{const requestAnimationFrame=window.__RAF;let L=false;try{L=localStorage.getItem('usero-modo')?localStorage.getItem('usero-modo')==='claro':window.__MODO==='claro'}catch(e){L=window.__MODO==='claro'}
  const cv=document.createElement('canvas');cv.className='neg';document.body.appendChild(cv);const g=cv.getContext('2d'),C=4;let th=null,cw=0,ch=0;
  const bk=document.createElement('canvas');bk.className='brk';document.body.appendChild(bk);const gb=bk.getContext('2d');let B=[],raf=0;
  function grid(){const W=innerWidth,H=innerHeight;cw=Math.ceil(W/C);ch=Math.ceil(H/C);const r=rng(4242),gw=Math.ceil(cw/14)+2,gh=Math.ceil(ch/10)+2,v=Array.from({length:gw*gh},()=>r());
@@ -1760,19 +1774,33 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
  function draw(){if(!th||cw!==Math.ceil(innerWidth/C)||ch!==Math.ceil(innerHeight/C))grid();if(!busyM){g.clearRect(0,0,cw,ch);if(cur){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}}}
  /* cambio de modo: la página pasa al nuevo modo al instante y encima queda una copia exacta del modo anterior
     (menú incluido) que se va deshaciendo píxel a píxel, pestañeando, hasta descubrir la pantalla nueva entera */
-/* MODO-RAPIDO: la misma transición a manchas de píxeles, en 0,85 s; las máscaras se preparan una sola vez en un rato libre, así arranca al pulsar */
- const VD=850;let FC=null;
+/* MODO-FOTO: misma transición a manchas de píxeles, 1 s. La tira con todos los pasos se prepara una vez, en un rato libre */
+ const VD=1000,MKN=26;let FC=null;
  function masks(){if(!th||cw!==Math.ceil(innerWidth/C)||ch!==Math.ceil(innerHeight/C))draw();if(FC&&FC.tr===TR)return FC;
-  const M=document.createElement('canvas');M.width=cw;M.height=ch;const mg=M.getContext('2d'),MD=mg.createImageData(cw,ch),MU=new Uint32Array(MD.data.buffer),K=22,F=[];
-  for(let k=0;k<=K;k++){const p=k/K;for(let i=0;i<TR.length;i++){const st=TR[i]*.78,q=(p-st)/.22;MU[i]=(q>=1||(q>0&&Math.random()<.25+q*.65))?0:0xff000000}mg.putImageData(MD,0,0);F.push(`url(${M.toDataURL()})`)}
+  const VTX=!!document.startViewTransition,K=MKN,n=TR.length,r=new Float32Array(n);for(let i=0;i<n;i++)r[i]=Math.random();
+  const M=document.createElement('canvas');M.width=cw;M.height=VTX?ch*(K+1):ch;const mg=M.getContext('2d'),MD=mg.createImageData(M.width,M.height),D=MD.data,F=[];
+  /* cada píxel se funde en tres o cuatro pasos, con algo de pestañeo, en vez de apagarse de golpe */
+  for(let k=0;k<=K;k++){const p=k/K,o=VTX?k*n:0;for(let i=0;i<n;i++){const q=(p-TR[i]*.72)/.28;let a=q<=0?1:q>=1?0:1-q;if(q>0&&q<1)a=Math.max(0,Math.min(1,a+(r[(i*7+k*131)%n]-.5)*.55));D[(o+i)*4+3]=a*255}
+   if(!VTX){mg.putImageData(MD,0,0);F.push(`url(${M.toDataURL()})`)}}
+  if(VTX){mg.putImageData(MD,0,0);F.push(`url(${M.toDataURL()})`)}
   const im=F.map(u=>{const m=new Image();m.src=u.slice(4,-1);return m});return FC={tr:TR,K,F,im,ok:Promise.all(im.map(m=>m.decode?m.decode().catch(()=>{}):0))}}
- {let t=0;const pre=()=>{clearTimeout(t);t=setTimeout(()=>{if(busyM||busy||document.documentElement.classList.contains('intro')||document.querySelector('#intro'))return pre();try{masks()}catch(e){}},1200)};addEventListener('resize',pre);setTimeout(pre,0)}
+ {let t=0;const pre=()=>{clearTimeout(t);t=setTimeout(()=>{if(busyM||busy)return pre();try{masks()}catch(e){}},900)};addEventListener('resize',pre);setTimeout(pre,0)}
  /* rastro: donde se deshace cada mancha quedan píxeles sueltos, naranjas y del modo anterior, que pestañean y se apagan */
  function trail(oldL){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const n=Math.round(Math.min(620,innerWidth*innerHeight/1600)),t0=performance.now(),k=3;bk.style.display='block';
-  for(let i=0;i<n;i++){const px=Math.random()*innerWidth,py=Math.random()*innerHeight,t=(TR[Math.min(ch-1,py/C|0)*cw+Math.min(cw-1,px/C|0)]*.78+.18)*VD,w=1+(Math.random()*3|0);
+  for(let i=0;i<n;i++){const px=Math.random()*innerWidth,py=Math.random()*innerHeight,t=(TR[Math.min(ch-1,py/C|0)*cw+Math.min(cw-1,px/C|0)]*.72+.2)*VD,w=1+(Math.random()*3|0);
    B.push({x:Math.round(px/k),y:Math.round(py/k),w,h:Math.random()<.3?w*2:w,c:Math.random()<.38?'#ff5500':(oldL?'#ededed':'#121212'),s:t0+t,e:t0+t+220+Math.pow(Math.random(),2)*950})}
   if(!raf)raf=requestAnimationFrame(tick)}
- function set(light,ap){try{return set0(light,ap)}catch(e){document.querySelectorAll('.mdx').forEach(o=>o.remove());removeEventListener('touchmove',WBLK);removeEventListener('wheel',WBLK);busyM=false;return false}}
+ function quick(light,ap){const LG=typeof ap==='function';if(busyM||(!LG&&light===!!cur))return false;busyM=true;const oldL=!!cur,H=document.documentElement;let did=false,over=false,vt=null,MK;
+  const put=()=>{if(did)return;did=true;if(LG){try{ap()}catch(e){}}else{L=light;try{localStorage.setItem('usero-modo',light?'claro':'oscuro')}catch(e){}document.body.classList.toggle('nb',light);MUSFX.inv(light);setLogos();cur=light?1:0;g.clearRect(0,0,cw,ch);if(light){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}btn()}};
+  const end=()=>{if(over)return;over=true;put();H.classList.remove('vtm');window.__HOLD(false);busyM=false};
+  try{MK=masks();bk.style.display='block';H.classList.add('vtm');vt=document.startViewTransition(put)}catch(e){end();return true}
+  Promise.all([vt.ready,MK.ok]).then(()=>{const K=MK.K,sz=`100% ${(K+1)*100}%`,F=[];for(let k=0;k<=K;k++){const ps=`0% ${k/K*100}%`;F.push({maskPosition:ps,webkitMaskPosition:ps,offset:k/K,easing:'step-end'})}
+   for(const f of F)Object.assign(f,{maskImage:MK.F[0],webkitMaskImage:MK.F[0],maskSize:sz,webkitMaskSize:sz,maskRepeat:'no-repeat',webkitMaskRepeat:'no-repeat'});
+   window.__HOLD(true);const a=H.animate(F,{duration:VD,fill:'both',pseudoElement:'::view-transition-old(root)'});a.pause();a.currentTime=0;
+   /* RELOJ-SIN-SALTOS: avanza como mucho dos pasos por fotograma; si el móvil va justo, dura un poco más pero no se come el cambio */
+   let T=0,l=0,n=0;const f=now=>{if(over)return;if(++n<3){l=now;return requestAnimationFrame(f)}if(n===3)trail(oldL);T+=Math.min(now-l,VD/K*2);l=now;window.__VK=Math.floor(T/VD*K);if(T>=VD){try{vt.skipTransition()}catch(e){}return}a.currentTime=T;requestAnimationFrame(f)};requestAnimationFrame(f)}).catch(()=>{try{vt.skipTransition()}catch(e){}end()});
+  vt.finished.catch(()=>{}).then(end);setTimeout(()=>{if(!over){try{vt.skipTransition()}catch(e){}end()}},5000);return true}
+ function set(light,ap){if(document.startViewTransition&&!document.hidden)return quick(light,ap);try{return set0(light,ap)}catch(e){document.querySelectorAll('.mdx').forEach(o=>o.remove());removeEventListener('touchmove',WBLK);removeEventListener('wheel',WBLK);busyM=false;return false}}
  function set0(light,ap){const LG=typeof ap==='function';if(LG)light=!L;if(busyM||(!LG&&light===!!cur))return false;busyM=true;if(!LG){L=light;try{localStorage.setItem('usero-modo',light?'claro':'oscuro')}catch(e){}}if(!th)grid();
   const oL=LG?document.body.classList.contains('nb'):!light;const ov=document.createElement('div');ov.className='mdx'+(oL?' nb':'');ov.style.background=oL?'#ededed':'#121212';
   /* la copia vive fuera del body: hereda a mano la tipografía y el color del body para verse idéntica */
@@ -1797,14 +1825,14 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
   if(SDA){const chk=()=>{const d=Math.abs(cl.getBoundingClientRect().top-app.getBoundingClientRect().top);if(d>1.5){stl.remove();stl=null;SDA=false;cl.style.transform=`translateY(${-scrollY}px)`;const bm=cl.querySelector('.cavebg .mbs');if(bm)bm.style.animation='none'}};chk();requestAnimationFrame(chk)}
   /* MODO-SIN-SALTO: en el iPhone el navegador a veces lleva la página arriba del todo al cambiar de modo; si pasa nada más empezar, se devuelve al sitio donde estabas */
   {const T0=performance.now();let ly=sy0;const gd=()=>{const y=scrollY;if(performance.now()-T0<900&&sy0>60&&y<2&&ly>=sy0*.8)scrollTo(0,sy0);else ly=y};addEventListener('scroll',gd,{passive:true});const gr=()=>{gd();if(performance.now()-T0<1000)requestAnimationFrame(gr);else removeEventListener('scroll',gd)};requestAnimationFrame(gr)}
-  if(LG){try{ap()}catch(e){}}else{document.body.classList.toggle('nb',light);MUSFX.inv(light);{const rp=()=>document.querySelectorAll('img.lgi,.rwf.lgi,img[style*=filter]').forEach(e=>{e.style.webkitFilter='none';void e.offsetWidth;e.style.webkitFilter=''});requestAnimationFrame(rp);setTimeout(rp,400);setTimeout(rp,2700)}cur=light?1:0;g.clearRect(0,0,cw,ch);if(light){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}}
+  if(LG){try{ap()}catch(e){}}else{document.body.classList.toggle('nb',light);MUSFX.inv(light);setLogos();cur=light?1:0;g.clearRect(0,0,cw,ch);if(light){g.fillStyle='#fff';g.fillRect(0,0,cw,ch)}}
   const MK=masks(),K=MK.K,FRM=MK.F;ov.style.webkitMaskSize=ov.style.maskSize=`${cw*C}px ${ch*C}px`;
   const D=VD;let lf=0,fi=-1,t0=0,done=false;ov.style.pointerEvents='none';
   /* MODO-ANTIBLOQUEO: la copia nunca tapa los toques, la espera de las máscaras tiene un límite y, si algo se queda a medias, a los pocos segundos se limpia sola */
   const fin=()=>{if(done)return;done=true;cancelAnimationFrame(anim);ov.remove();if(stl)stl.remove();busyM=false;if(CO){removeEventListener('touchmove',blk);removeEventListener('wheel',blk)}};
   setTimeout(fin,D+3500);
   Promise.race([MK.ok,new Promise(r=>setTimeout(r,500))]).then(()=>{if(done)return;trail(oL);t0=performance.now();anim=requestAnimationFrame(f)});
-  function f(now){const p=Math.min(1,(now-t0)/D);
+  let TT=0,tl=0;function f(now){TT+=tl?Math.min(now-tl,D/K*2):0;tl=now;const p=Math.min(1,TT/D);
    /* la copia sigue a la cámara: si haces scroll durante el efecto, se mueve contigo (el fondo se queda quieto como en la página) */
    if(CO){if(Math.abs(scrollY-sy0)>1)scrollTo(0,sy0);cl.style.transform=`translateY(${-sy0}px)`}else if(!SDA){const y=scrollY;cl.style.transform=`translateY(${-y}px)`;if(bgm)bgm.style.top=(bt0+y-sy0)+'px'}
    const k=Math.min(K,Math.floor(p*K+.0001));if(k!==fi||p>=1){fi=k;
@@ -1818,7 +1846,7 @@ const WEAR=(()=>{let L=false;try{L=localStorage.getItem('usero-modo')?localStora
  function tick(now){gb.clearRect(0,0,bk.width,bk.height);B=B.filter(b=>now<b.e);for(const b of B){if(now<b.s||Math.random()<.18)continue;const k=1-(now-b.s)/(b.e-b.s);gb.globalAlpha=Math.min(1,k*1.6);gb.fillStyle=b.c;gb.fillRect(b.x,b.y,b.w,b.h)}gb.globalAlpha=1;raf=B.length?requestAnimationFrame(tick):0;if(!raf){gb.clearRect(0,0,bk.width,bk.height);bk.style.display='none'}}
  function spray(r,amt){bk.style.display='block';const now=performance.now(),k=3;for(let i=0;i<amt;i++){const w=1+(Math.random()*2|0);B.push({x:Math.round((r.left+Math.random()*r.width)/k),y:Math.round((r.top+Math.random()*r.height)/k),w,h:Math.random()<.3?w*2:w,c:Math.random()<.3?'#ff5500':(L?'#141210':'#f0f0ec'),s:now+Math.random()*500,e:now+700+Math.random()*1800})}if(!raf)raf=requestAnimationFrame(tick)}
  function attach(){const h=app.querySelector('.cavebg .mbs');if(h){if(cv.parentNode!==h)h.appendChild(cv)}else if(cv.parentNode!==document.body)document.body.insertBefore(cv,document.body.firstChild)}
- if(L){document.body.classList.add('nb');MUSFX.inv(true)}addEventListener('resize',()=>{th=null;draw()});draw();setTimeout(()=>{attach();btn()},0);
+ if(L){document.body.classList.add('nb');MUSFX.inv(true);setTimeout(()=>setLogos(),0)}addEventListener('resize',()=>{th=null;draw()});draw();setTimeout(()=>{attach();btn()},0);
  return{n:0,spray,attach,set,unbusy,get light(){return L}}})();
 /* entrada con píxeles pequeños: cada bloque se va completando a cuadraditos mientras se funde, y suelta píxeles rotos */
 const PXM=(()=>{const N=9,S=3,G=64,r=rng(77),t=Array.from({length:G*G},()=>r());return Array.from({length:N+1},(_,k)=>{const c=document.createElement('canvas');c.width=c.height=G*S;const g=c.getContext('2d');g.fillStyle='#000';t.forEach((v,i)=>{if(v<k/N)g.fillRect((i%64)*S,(i/64|0)*S,S,S)});return`url(${c.toDataURL()})`})})();
@@ -1974,7 +2002,7 @@ var PIPZ=1;function PIPMAX(w){const ar=w._ar||16/9,k=innerWidth<700?.62:1,b=(ar>
  addEventListener('resize',()=>{const w=el();if(w){DKSZ(w);clamp(w);apply(w,0)}})})();
 /* cerrar la ventana flotante del vídeo */
 /* CERRAR-DE-VERDAD: la × de la ventana del vídeo lo cierra siempre (vídeo, ventana y minirreproductor), suene o no */
-const PIPCLOSE=e=>{const b=e.target.closest&&e.target.closest('.ytw .pipx');if(!b)return;e.preventDefault();e.stopPropagation();try{YTX.pause()}catch(_){}try{YTD.stop();VPEND(false)}catch(_){}document.querySelectorAll('.scr.yt.on').forEach(x=>x.classList.remove('on'));if(!mp.hidden)mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)};document.addEventListener('click',PIPCLOSE,true);document.addEventListener('pointerup',e=>{if(e.pointerType==='touch')PIPCLOSE(e)},true);
+const PIPCLOSE=e=>{const b=e.target.closest&&e.target.closest('.ytw .pipx');if(!b)return;e.preventDefault();e.stopPropagation();try{YTX.pause()}catch(_){}try{YTD.stop();VPEND(false)}catch(_){}document.querySelectorAll('.scr.yt.on').forEach(x=>x.classList.remove('on'));if(!mp.hidden)mp.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(14px)'}],{duration:280,easing:'ease-in'}).finished.then(()=>mp.hidden=true)};document.addEventListener('click',PIPCLOSE,true);document.addEventListener('pointerup',e=>{if(e.pointerType==='touch'&&e.target.closest&&e.target.closest('.ytw .pipx')){/* el toque que cierra no pasa a lo que hay debajo */const sw=k=>{k.preventDefault();k.stopPropagation();removeEventListener('click',sw,true)};PIPCLOSE(e);addEventListener('click',sw,true);setTimeout(()=>removeEventListener('click',sw,true),380)}},true);
 /* canción que suena resaltada en naranja también al volver a la página */
 function HLTRK(){const v=(typeof YTX!=='undefined'&&YTX.vid)||(typeof YTD!=='undefined'&&YTD.id)||'';document.querySelectorAll('[data-trk]').forEach(b=>b.classList.toggle('on',!!v&&b.dataset.trk===v))}
 new MutationObserver(()=>HLTRK()).observe(document.getElementById('app'),{childList:true,subtree:true});setInterval(HLTRK,1000);
