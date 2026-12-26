@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612261520">
+<meta name="usero-build" content="202612261640">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -1226,7 +1226,7 @@ const P=[
 {id:'buen-tiempo',sec:'carteleria',t:'Buen Tiempo',cat:'cartel',L:'P',img:['img/buen-verde.webp','img/buen-naranja.webp'],home:'img/buen-naranja.webp',sub:['Versión verde','Versión naranja'],
  fecha:'Propuesta de cartel',d:'Para el festival de música electrónica que impulsamos desde El Alminar en Granada.'},
 {id:'chispa-01',sec:'carteleria',t:'Chispa! 01',cat:'cartel',L:'G',grp:true,
- img:['img/chispa-01-cartel.webp','img/chispa-01-reel.webp','img/chispa-01-ccuj.webp','img/chispa-01-forzaporca.webp','img/chispa-01-kurata.webp'],hi:{2:'img/chispa-01-ccuj-hi.webp',3:'img/chispa-01-forzaporca-hi.webp',4:'img/chispa-01-kurata-hi.webp'},
+ img:['img/chispa-01-cartel.webp','img/chispa-01-reel.webp','img/chispa-01-ccuj-c2.webp','img/chispa-01-forzaporca-c2.webp','img/chispa-01-kurata-c2.webp'],hi:{2:'img/chispa-01-ccuj-c2-hi.webp',3:'img/chispa-01-forzaporca-c2-hi.webp',4:'img/chispa-01-kurata-c2-hi.webp'},
  sub:['Cartel principal','Reel','Como Cuidar Un Jardín','Forza Porca','Kurata'],
  fecha:'09.10.2026',line:[['Como Cuidar Un Jardín','USERO & Jorge Martínez'],['Forza Porca','Julia de Arco & Sofía Filomena'],['Kurata','Aurora Reguera']],
  d:'Imagen de la primera edición: papel rasgado, fotografía en duotono y rótulo de pegatina, con un cartel para cada actuación.'},
