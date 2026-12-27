@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612261640">
+<meta name="usero-build" content="202612271200">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -283,13 +283,13 @@ footer{padding:4vh 4vw;font:12px var(--m);color:var(--mid);display:flex;justify-
 .plb .pi{box-shadow:0 14px 18px -8px rgba(0,0,0,.75)}
 .plb .pi::after{content:"";position:absolute;left:50%;top:50%;width:0;height:0;border-left:.4em solid #0a0a0a;border-top:.24em solid transparent;border-bottom:.24em solid transparent;transform:translate(-36%,-50%)}
 .plb.on .pi::after{width:.1em;height:.4em;border:0;background:#0a0a0a;box-shadow:.19em 0 0 #0a0a0a;transform:translate(-125%,-50%)}
-.plb:hover .pi{scale:1.08}
-.plb:hover .pi,.plb:focus-visible .pi{background:var(--o)}
+/* TOQUE-LIMPIO: el naranja al pasar por encima es solo para ratón; en táctil se quedaba pegado */@media(hover:hover) and (pointer:fine){.plb:hover .pi{scale:1.08;background:var(--o)}.plb:hover .pt{color:var(--o)}}
+.plb:focus-visible .pi{background:var(--o)}
 .plb .pt,.plb small{display:inline-block;animation:plf2 6s ease-in-out infinite;animation-delay:-1.4s}
 @keyframes plf2{0%,100%{translate:0 0}50%{translate:0 -6px}}
 @media(prefers-reduced-motion:reduce){.plb .pi,.plb .pt,.plb small{animation:none}}
 .plb small{grid-column:1/-1;font:13px/1.4 var(--m);letter-spacing:0;color:var(--mid);margin-top:.5em}
-.plb:hover .pt,.plb:focus-visible .pt{color:var(--o)}
+.plb:focus-visible .pt{color:var(--o)}
 
 .plb:focus-visible{outline:2px solid var(--o);outline-offset:8px}
 .mp{position:fixed;left:72px;bottom:16px;z-index:70;width:min(500px,calc(100vw - 88px));display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:#0a0a0a;border:2px solid var(--fg);box-shadow:8px 8px 0 var(--o);padding:10px 12px;transform:rotate(-1deg);animation:mpin .5s cubic-bezier(.2,.8,.2,1)}
@@ -2698,7 +2698,7 @@ function introEye(){const c=document.createElement('canvas');c.className='eye';c
     {const ir=it.getBoundingClientRect(),vx0=x0+ir.left,vx1=x1+ir.left,vy0=y0+ir.top,vy1=y1+ir.top;for(const e of BC){const r=e.getBoundingClientRect();e.style.clipPath=`inset(${Math.max(0,vy0-r.top)}px ${Math.max(0,r.right-vx1)}px ${Math.max(0,r.bottom-vy1)}px ${Math.max(0,vx0-r.left)}px)`}}
     if(u<1)requestAnimationFrame(fr);else{it.style.visibility='hidden';FIN()}})(t0)}
   setTimeout(()=>FIN(),4000);function FIN(){if(!it.isConnected)return;(window.__BC||[]).forEach(e=>e.style.clipPath='');document.documentElement.style.removeProperty('background');it.remove();document.documentElement.classList.remove('intro','iopen');document.documentElement.style.overflow=''}};
- const kd=e=>{if(e.key==='Enter'||e.key===' ')go(e)};it.addEventListener('pointerdown',go);addEventListener('keydown',kd)})();
+ const kd=e=>{if(e.key==='Enter'||e.key===' ')go(e)};it.addEventListener('pointerdown',go);/* el toque que abre la web termina aquí: no pasa a lo que haya debajo del cuadrado */it.addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault()},{passive:false});addEventListener('keydown',kd)})();
 
 /* nombre del colectivo: siempre «laespadayelclavel», también en los títulos que llegan de YouTube */
 (()=>{const re=/la\s+espada\s+y\s+(?:el\s+)?clavel/gi,t=document.getElementById('mpt');if(!t)return;const fx=()=>{const x=t.textContent;if(/la\s+espada\s+y\s+(?:el\s+)?clavel/i.test(x))t.textContent=x.replace(re,'laespadayelclavel')};new MutationObserver(fx).observe(t,{childList:true,characterData:true,subtree:true});fx()})();
