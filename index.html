@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202612292055">
+<meta name="usero-build" content="202612292110">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -1126,16 +1126,16 @@ html body main:has(.ab.yo) .nxt.back.back{margin-top:0!important;padding:2vh 4vw
 @media(max-width:800px){.ab.yo .mbx .mail{font-size:7.1vw}.ab.yo .mbx .tel{font-size:11.4vw;padding-right:.08em}.ab.yo .mbl2{font-size:15px}html body main:has(.ab.yo) .nxt.back.back{font-size:6.4vw!important}}
 /* TEXTOS-CONSOLAS: Consolas si el equipo la tiene; si no, Inconsolata (libre, del mismo ancho) en normal y negrita */@font-face{font-family:Inconsolata;font-weight:400;src:url(fonts/inconsolata.woff) format('woff');font-display:swap}@font-face{font-family:Inconsolata;font-weight:700;src:url(fonts/inconsolata-bold.woff) format('woff');font-display:swap}
 /* JERARQUIA-CONSOLAS: títulos en Aileron negra; todo lo informativo en Consolas. Negrita: presentación, años, enlaces y nombres de apartado. Normal: texto corrido. Cursiva: notas, pies y datos secundarios */
-#app .vinfo>p:not(.date):not(.vtc),#app .pbt p,#app .pbi p,#app .y2r>span,#app .y2l,#app .lede,#app .rv>a.ytl,#app a.ytl{font-family:var(--m)!important;letter-spacing:-.01em}
-#app .vinfo>p:not(.date):not(.vtc){font-size:16px;line-height:1.5}
-#app .pbt p{font-size:17px;line-height:1.5}
-#app .pbi p,#app .y2r>span{font-size:16px;line-height:1.5}
-#app .y2l{font-weight:700;font-size:clamp(19px,1.7vw,26px);line-height:1.35;letter-spacing:-.02em}
-#app .lede{font-weight:700}
-#app .y2a,#app a.ytl{font-family:var(--m)!important;font-weight:700}
-#app .gl,#app .y2h,#app .pbk,#app .vtc,#app .meta a{font-weight:700}
-#app .djd,#app .y3f figcaption,#app .nxb>small,#app .s3>small{font-style:italic}
-/* en letra de ancho fijo el texto en bloque abre huecos: va alineado a la izquierda */#app p,#app .djd{text-align:left;-webkit-hyphens:manual;hyphens:manual}#app .cred .mn{text-align:right}
+:is(#app,.appc) .vinfo>p:not(.date):not(.vtc),:is(#app,.appc) .pbt p,:is(#app,.appc) .pbi p,:is(#app,.appc) .y2r>span,:is(#app,.appc) .y2l,:is(#app,.appc) .lede,:is(#app,.appc) .rv>a.ytl,:is(#app,.appc) a.ytl{font-family:var(--m)!important;letter-spacing:-.01em}
+:is(#app,.appc) .vinfo>p:not(.date):not(.vtc){font-size:16px;line-height:1.5}
+:is(#app,.appc) .pbt p{font-size:17px;line-height:1.5}
+:is(#app,.appc) .pbi p,:is(#app,.appc) .y2r>span{font-size:16px;line-height:1.5}
+:is(#app,.appc) .y2l{font-weight:700;font-size:clamp(19px,1.7vw,26px);line-height:1.35;letter-spacing:-.02em}
+:is(#app,.appc) .lede{font-weight:700}
+:is(#app,.appc) .y2a,:is(#app,.appc) a.ytl{font-family:var(--m)!important;font-weight:700}
+:is(#app,.appc) .gl,:is(#app,.appc) .y2h,:is(#app,.appc) .pbk,:is(#app,.appc) .vtc,:is(#app,.appc) .meta a{font-weight:700}
+:is(#app,.appc) .djd,:is(#app,.appc) .y3f figcaption,:is(#app,.appc) .nxb>small,:is(#app,.appc) .s3>small{font-style:italic}
+/* en letra de ancho fijo el texto en bloque abre huecos: va alineado a la izquierda */:is(#app,.appc) p,:is(#app,.appc) .djd{text-align:left;-webkit-hyphens:manual;hyphens:manual}:is(#app,.appc) .cred .mn{text-align:right}
 </style>
 <script>/* INSTAGRAM: los enlaces que vienen de Instagram/Facebook pueden llegar con «#_=_» al final; se limpia antes de arrancar */if(location.hash==='#_=_')history.replaceState(null,'',location.pathname+location.search+'#/');</script>
 <script>/* FLUIDEZ-SCROLL-MOVIL: mientras se desliza el dedo, el lettering no se redibuja (va con la página igual): todo el tiempo para el scroll */addEventListener('scroll',()=>{window.__LSC=performance.now()},{passive:true});</script>
@@ -1690,7 +1690,7 @@ function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){window.__YR=Da
  if(matchMedia('(prefers-reduced-motion:reduce)').matches){if(setHash)location.hash=h;render();lastH=location.hash||'#/';busy=false;return}
  const ar=app.getBoundingClientRect(),sy0=setHash?scrollY:SY,gh=document.createElement('div'),cl=app.cloneNode(true);
  gh.className='ghost';gh.style.left=ar.left+'px';gh.style.width=ar.width+'px';/* FLUIDEZ-SAFARI: altura fija en px: al aparecer/ocultarse la barra de Safari la copia no se redimensiona ni se vuelve a pintar a mitad del paso */gh.style.bottom='auto';gh.style.height=innerHeight+'px';syncAnims(cl);
- cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+ cl.removeAttribute('id');cl.classList.add('appc');/* COPIA-MISMA-LETRA: la copia que se va conserva los estilos de texto de la página */cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
  cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));cl.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.muted=true});
  const oc=app.querySelectorAll('canvas'),nc=cl.querySelectorAll('canvas');oc.forEach((c,i)=>{const n=nc[i];if(!n)return;n.width=c.width;n.height=c.height;try{n.getContext('2d').drawImage(c,0,0)}catch(e){}});
  const EMP=[];{const walk=(o,c,d)=>{const oc=o.children,cc=c.children;for(let i=0;i<oc.length&&i<cc.length;i++){const r=oc[i].getBoundingClientRect();if(r.bottom<-40||r.top>innerHeight+40){/* se oculta pero conserva su tamaño: si no, lo de debajo sube de golpe */cc[i].style.visibility='hidden'/* COPIA-EXACTA: solo se oculta; content-visibility cambiaba unos píxeles la altura y la copia arrancaba recolocada */;if(cc[i].children.length&&!cc[i].matches('.cavebg,.mbg,.mbs'))EMP.push([cc[i],r.height])}else if(d<3)walk(oc[i],cc[i],d+1)}};walk(app,cl,0)}
@@ -1729,7 +1729,7 @@ function funnel(h,setHash,dir){MUSFX.hold(true);
  const ar=app.getBoundingClientRect(),sy0=setHash?scrollY:SY,gh=document.createElement('div'),cl=app.cloneNode(true);
  /* los carteles flotan: la copia sigue flotando desde el mismo punto del vaivén, sin saltar al inicio */
  syncAnims(cl);
- cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+ cl.removeAttribute('id');cl.classList.add('appc');/* COPIA-MISMA-LETRA: la copia que se va conserva los estilos de texto de la página */cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
  /* el fondo también entra en el fundido: la copia lleva una foto fija de la cueva tal como estaba, colocada en su sitio de la pantalla */
  {const oc=app.querySelectorAll('canvas'),nc=cl.querySelectorAll('canvas');oc.forEach((c,i)=>{const n=nc[i];if(!n)return;n.width=c.width;n.height=c.height;try{n.getContext('2d').drawImage(c,0,0)}catch(e){}})}
  const ks=keepScroll(cl);pinBg(cl);
@@ -1847,7 +1847,7 @@ const WEAR=(()=>{const requestAnimationFrame=window.__RAF;let L=false;try{L=loca
   /* la copia vive fuera del body: hereda a mano la tipografía y el color del body para verse idéntica */
   {const bs=getComputedStyle(document.body);for(const k of['color','fontFamily','fontSize','fontWeight','lineHeight','letterSpacing','textTransform','webkitFontSmoothing','textRendering','fontFeatureSettings'])ov.style[k]=bs[k]}
   const nv=document.querySelector('nav').cloneNode(true);/* COPIA-LOGO-EN-SITIO: la flor (y cualquier animación del menú) sigue en la copia en el mismo punto de su giro, sin volver al inicio */{const on=document.querySelectorAll('nav *'),cn=nv.querySelectorAll('*');on.forEach((o,i)=>{const c=cn[i];if(!c||!o.getAnimations)return;const an=o.getAnimations();if(!an.length)return;const A=an[0],cs=getComputedStyle(o);if(A.currentTime!=null){c.style.animationPlayState=A.playState==='paused'?'paused':cs.animationPlayState}else{c.style.animation='none';c.style.transform=cs.transform}})}nv.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-  const ar=app.getBoundingClientRect(),cl=app.cloneNode(true);syncAnims(cl);cl.removeAttribute('id');cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));
+  const ar=app.getBoundingClientRect(),cl=app.cloneNode(true);syncAnims(cl);cl.removeAttribute('id');cl.classList.add('appc');/* COPIA-MISMA-LETRA: la copia que se va conserva los estilos de texto de la página */cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));
   const BUGP=[];{const oc=app.querySelectorAll('canvas'),nc=cl.querySelectorAll('canvas');oc.forEach((c,i)=>{const n=nc[i];if(!n)return;n.width=c.width;n.height=c.height;try{n.getContext('2d').drawImage(c,0,0)}catch(e){}if(/\b(far|mid|near)\b/.test(c.className))BUGP.push([c,n])})}
   {const walk=(o,c,d)=>{const oc=o.children,cc=c.children;for(let i=0;i<oc.length&&i<cc.length;i++){const r=oc[i].getBoundingClientRect();if(r.bottom<-40||r.top>innerHeight+40){cc[i].style.visibility='hidden'/* COPIA-EXACTA: solo se oculta; content-visibility cambiaba unos píxeles la altura y la copia arrancaba recolocada */}else if(d<3)walk(oc[i],cc[i],d+1)}};walk(app,cl,0)}
   const ks=keepScroll(cl);pinBg(cl);const sy0=scrollY,bgm=cl.querySelector('.cavebg .mbs'),bt0=bgm?parseFloat(bgm.style.top)||0:0;cl.style.cssText=`position:absolute;left:${ar.left}px;top:0;margin:0;width:${ar.width}px;transform:translateY(${-sy0}px)`;ov.appendChild(cl);
