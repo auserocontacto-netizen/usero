@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202701021945">
+<meta name="usero-build" content="202701021958">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -1755,7 +1755,9 @@ function funBlocks(){const out=[],vh=innerHeight;(function w(el,d){for(const c o
 /* lo que flota sigue flotando en la copia desde el mismo punto del vaivén, sin saltar al inicio */
 /* INSECTOS-EN-LA-COPIA: cada insecto se queda en la copia en el punto exacto en el que iba */
 function bichosCopia(cl){const Q='.mfx.sdr,.bug,.bug>canvas,.mota,.gota,.gp',o=app.querySelectorAll(Q),c=cl.querySelectorAll(Q);if(o.length!==c.length)return;const V=[...o].map(e=>{const k=getComputedStyle(e);return[k.transform,k.opacity,k.translate]});c.forEach((e,i)=>{e.style.animation='none';e.style.transform=V[i][0];e.style.opacity=V[i][1];if(e.classList.contains('sdr'))e.style.translate=V[i][2]})}
-function syncAnims(cl){bichosCopia(cl);const oa=[...app.querySelectorAll('*')],ca=cl.querySelectorAll('*'),ix=new Map(oa.map((e,i)=>[e,i]));
+/* CINTA-EN-LA-COPIA: la cinta de la página que se va sigue en el mismo punto y deslizándose igual, sin cortarse */
+function cintaCopia(cl){const o=app.querySelectorAll('.tape .tmv'),c=cl.querySelectorAll('.tape .tmv');if(!o.length||o.length!==c.length)return;o.forEach((e,i)=>{const a=e.getAnimations().find(x=>x.effect&&x.effect.getTiming().duration===600000);c[i].style.transform=getComputedStyle(e).transform;if(a){const n=c[i].animate(a.effect.getKeyframes().map(k=>({transform:k.transform})),{duration:600000,fill:'forwards'});n.currentTime=a.currentTime}})}
+function syncAnims(cl){bichosCopia(cl);cintaCopia(cl);const oa=[...app.querySelectorAll('*')],ca=cl.querySelectorAll('*'),ix=new Map(oa.map((e,i)=>[e,i]));
  for(const an of document.getAnimations()){if(!(an instanceof CSSAnimation))continue;const t=an.effect&&an.effect.target,i=ix.get(t);if(i==null||!ca[i])continue;
   const dl=(an.effect.getTiming().delay||0)-(an.currentTime||0);ca[i].style.animationDelay=dl.toFixed(0)+'ms'}}
 /* las filas con scroll propio (carruseles de miniaturas) conservan su desplazamiento en la copia */
@@ -2635,7 +2637,7 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
  addEventListener('usero-lang',()=>measure());function setup(t){OBS.forEach(o=>o.disconnect());T=t;cv=t.querySelector('canvas');g=cv.getContext('2d');
   MV=document.createElement('div');MV.className='tmv';cv.replaceWith(MV);const M2=document.createElement('div');M2.className='tmv';MV.appendChild(M2);M2.appendChild(cv);MV._2=M2;org=window.__TOFF||0;ex=0;
   AN=RM?null:M2.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-VT*600}px,0,0)`}],{duration:600000,fill:'forwards'});AN&&AN.pause();
-  size();const ro=new ResizeObserver(size);ro.observe(T);const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting});io.observe(T);OBS=[ro,io];if(document.fonts)document.fonts.ready.then(()=>T&&measure())}
+  size();const ro=new ResizeObserver(size);ro.observe(T);const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting});io.observe(T);OBS=[ro,io];/* la cinta sale ya escrita en el primer fotograma */vis=true;last=performance.now();ly=SCY;v=0;draw(last);if(document.fonts)document.fonts.ready.then(()=>T&&measure())}
  const PER=8000,RUN=4200,T0=performance.now();
  const pos=()=>AN?(AN.currentTime||0)/1000*VT:0;
  function draw(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(AN&&AN.playState!=='running')AN.play();
