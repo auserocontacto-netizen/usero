@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="dns-prefetch" href="https://www.youtube.com">
-<meta name="usero-build" content="202701021640">
+<meta name="usero-build" content="202701021930">
 <script>/* PAUSA-CAMBIO: mientras dura el cambio de modo/idioma, el resto de animaciones espera; toda la potencia va a la transición */
 (()=>{const R=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window);let hold=false,Q=new Map(),n=-1;const ID=new Map();/* número provisional -> número real: así lo que se pausó se puede seguir apagando */window.__RAF=R;
 window.requestAnimationFrame=f=>{if(!hold||f.vivo)return R(f);const i=n--;Q.set(i,f);return i};window.cancelAnimationFrame=i=>{if(i<0){if(!Q.delete(i)&&ID.has(i)){X(ID.get(i));ID.delete(i)}}else X(i)};
@@ -92,8 +92,8 @@ html.fish main{filter:url(#fish);background:var(--bg)}
 .sm{position:absolute;font:13px/1.5 var(--m);max-width:250px;color:var(--mid)}
 .s1{left:3%;top:8%;color:var(--fg)}.s2{right:3%;bottom:7%;text-align:right;color:var(--fg);z-index:2;transition:color .2s}.s2:hover{color:var(--o)}
 .s3{left:4%;bottom:8%;font:900 clamp(34px,6vw,76px)/.88 var(--a);letter-spacing:-.05em;color:var(--fg);max-width:none;transform:rotate(-5deg)}
-.tape canvas{display:block;width:100%;height:62px}
-.tape{background:var(--o);color:var(--bg);overflow:hidden;white-space:nowrap;font:900 40px/1.25 var(--a);letter-spacing:-.04em;padding:0;transform:rotate(-1.4deg) scale(1.03) skewX(var(--sk,0deg));position:relative;z-index:3;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.tape canvas{display:block;width:100%;height:62px;position:absolute;top:0;left:0;max-width:none}.tape .tmv{position:relative;height:62px;will-change:transform;animation:none;display:block}
+.tape{will-change:transform;background:var(--o);color:var(--bg);overflow:hidden;white-space:nowrap;font:900 40px/1.25 var(--a);letter-spacing:-.04em;padding:0;transform:rotate(-1.4deg) scale(1.03) skewX(var(--sk,0deg));position:relative;z-index:3;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 
 @keyframes bk{0%,100%{color:#fff}50%{color:#121212}}
 .tape div{display:inline-block;animation:mq 63s linear infinite}
@@ -734,8 +734,8 @@ html.tr main{will-change:transform}html.tr main{transform-origin:50% 0;will-chan
 .cavebg .mfx.cave{inset:auto;left:0;top:0;width:auto;height:auto}
 .cavebg .mfx{image-rendering:auto}
 .cavebg .mfx.front{position:fixed;inset:0;z-index:4;pointer-events:none}
-@keyframes sdrift{from{translate:0 0}to{translate:0 calc(var(--f,0) * var(--sr,0) * -1px)}}@supports (animation-timeline:scroll()){.cavebg .mfx.sdr{animation:sdrift linear both;animation-timeline:scroll(root block)}}
-html.tr .cavebg .mfx.front{position:absolute;height:100vh}
+.mfx.plano,.mfx.agua{overflow:visible}.bug{position:absolute;left:0;top:0;overflow:hidden;will-change:transform;contain:strict}.bug>canvas{position:absolute;left:0;top:0;will-change:transform;max-width:none}.bug.px>canvas{image-rendering:pixelated}.mota,.gota,.gp{position:absolute;left:0;top:0;opacity:0;will-change:transform,opacity}.gota{width:1.5px;height:7px;background:rgba(255,200,150,.55)}.gp{width:2px;height:2px;background:rgb(255,190,130)}.nb .cavebg .mbs>.mfx.agua{z-index:9}@keyframes sdrift{from{translate:0 0}to{translate:0 calc(var(--f,0) * var(--sr,0) * -1px)}}@supports (animation-timeline:scroll()){.cavebg .mfx.sdr{animation:sdrift linear both;animation-timeline:scroll(root block)}}
+html.tr #app .cavebg .mfx.front{position:absolute;top:var(--fy,0px);bottom:auto;height:100vh}
 .neg,.brk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;image-rendering:pixelated}
 .neg{z-index:-1;mix-blend-mode:difference;display:none}.nb .neg,.mdxon .neg{display:block}.cavebg .mbs>.neg{position:absolute;z-index:8}
 .cavebg .mbs::before,.cavebg .mbs::after,.cavebg .vig,.cavebg .vig::after{will-change:transform}.cavebg .mbs{contain:layout paint}
@@ -1444,10 +1444,43 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
   {const g=CV[0].g,et=edge(W,H,'top',H*.07,H*.05,11,9),eb=edge(W,H,'bottom',H*.08,H*.05,13,6);rock(g,et,'#120d0a','rgba(255,110,40,.12)');stream(g);rock(g,eb,'#110c09','rgba(255,110,40,.16)');moss(g,et,1,101);moss(g,eb,-1,103);
    rock(g,edge(W,H,'left',W*.06,W*.03,17,0),'#0f0b09','rgba(255,110,40,.1)');rock(g,edge(W,H,'right',W*.07,W*.035,19,0),'#0f0b09','rgba(255,110,40,.12)')}
   {const g=CV[1].g;rock(g,edge(W,H,'top',-H*.02,H*.06,23,5),'#040303',null);rock(g,edge(W,H,'left',-W*.02,W*.05,29,0),'#040303','rgba(255,90,20,.18)');rock(g,edge(W,H,'right',-W*.03,W*.05,31,0),'#040303','rgba(255,90,20,.15)');rock(g,edge(W,H,'bottom',-H*.03,H*.05,37,4),'#030303','rgba(255,90,20,.2)')}}
- let SH=0,TRP=false;function size(){const r=host.getBoundingClientRect();W=r.width;H=innerHeight;SH=Math.max(H,(host.closest('.cavebg')||host).offsetHeight);const mob=W<800?1:0;paintCave();
-  if(BX){/* el desenfoque lleva el mismo margen de 60px que las rocas: al mover el ratón nunca se le ve el borde */BX.a.width=Math.max(8,Math.round((W+120)/4));BX.a.height=Math.max(8,Math.round((H+120)/4));BX.b.width=Math.max(4,Math.round((W+120)/14));BX.b.height=Math.max(4,Math.round((H+120)/14))}for(const L of LAY){L.M=NSD?Math.round(H*.6):0;/* FIX-BICHOS 3: tope de píxeles de los lienzos grandes: en pantallas muy grandes se repintaban millones de píxeles por fotograma y todo iba a tirones */L.crisp=L.res===1;L.r=L.crisp?Math.min(1,Math.sqrt((LITE?1.3e6:2.9e6)/(W*(H+2*L.M)))):L.res;L.cv.width=Math.round(W*L.r);L.cv.height=Math.round((H+2*L.M)*L.r);if(NSD){L.cv.style.top=-L.M+'px';L.cv.style.height=(H+2*L.M)+'px';L.cv.style.setProperty('--f',{far:.12,mid:.32,near:.9,front:.6}[L.n]||.3);L.cv.classList.add('sdr');L.ref=scrollY;L.cv.style.setProperty('--sr',Math.max(0,document.documentElement.scrollHeight-innerHeight))}const reps=Math.min(3,Math.max(1,(H+(SH-H)*L.f)/H));L.span=H;L.B=Array.from({length:L.cnt[mob]},()=>{const b=make(L,false);b.y=Math.random()*L.span;return b})}P=[]}
- function drawBug(g,b,t,L){const fl=Math.sin(t*({moth:14,beetle:30,butterfly:8,ladybug:28}[b.k]||24)+b.ph)*.5+.5,Lt=b.lit*(b.blink?(.3+.7*Math.max(0,Math.sin(t*b.blink+b.ph))):1),O=INV?(b.ti||(b.ti=b.tint.split(',').map(v=>255-v).join(','))):b.tint,WC=INV?'18,16,14':Wt;
-  q.clearRect(0,0,S,S);q.save();q.translate(S/2,S/2);const sc=Math.min(1.3,b.z)/K*1.3;q.scale(sc,sc);q.rotate(Math.max(-.6,Math.min(.6,b.d*.15+Math.sin(t*b.fq+b.ph)*.18)));
+ let SH=0,PSY=-1;
+ const VHL=()=>{const e=document.createElement('div');e.style.cssText='position:fixed;top:0;height:100vh;width:0;visibility:hidden';document.body.appendChild(e);const h=e.offsetHeight;e.remove();return h||innerHeight};
+ function size(){const r=host.getBoundingClientRect();W=r.width;/* ALTO-FIJO: el alto es el de la cueva (pantalla completa), no el de la ventana: en el iPhone, que la barra de Safari aparezca o se esconda al hacer scroll ya no obliga a repintarlo todo */H=host.offsetHeight||innerHeight;SH=Math.max(H,(host.closest('.cavebg')||host).offsetHeight);const mob=W<800?1:0;paintCave();
+  if(BX){/* el desenfoque lleva el mismo margen de 60px que las rocas: al mover el ratón nunca se le ve el borde */BX.a.width=Math.max(8,Math.round((W+120)/4));BX.a.height=Math.max(8,Math.round((H+120)/4));BX.b.width=Math.max(4,Math.round((W+120)/14));BX.b.height=Math.max(4,Math.round((H+120)/14))}
+  AG.y=Math.round(H*.8);AG.c.width=Math.ceil(W);AG.c.height=Math.ceil(H*.17);AG.c.style.cssText=`position:absolute;left:0;top:${AG.y}px;width:${Math.ceil(W)}px;height:${Math.ceil(H*.17)}px`;
+  for(const L of LAY){L.crisp=L.res===1;L.el.style.setProperty('--f',FX[L.n]);L.el.style.setProperty('--sr',Math.max(0,document.documentElement.scrollHeight-innerHeight));(L.B||[]).forEach(b=>{quieto(b);b.el.remove()});
+   L.B=Array.from({length:Math.round(L.cnt[mob]*1.3)},()=>nace(L));if(L.crisp&&!L.M){L.M=Array.from({length:mob?(L.n==='mid'?18:8):(L.n==='mid'?40:16)},()=>{const e=document.createElement('i');e.className='mota';L.el.appendChild(e);return e});L.mi=0;L.ma=0}}
+  recoloca(true)}
+ /* INSECTOS-GPU: cada insecto es una pieza suelta cuyo vuelo (y aleteo, y parpadeo) lo mueve la tarjeta gráfica, no el código: aunque la página vaya cargada al subir o bajar, no se paran ni van a tirones.
+    El plano entero se desplaza con el scroll en el propio navegador; el código solo prepara el siguiente tramo de vuelo cada ~15 s */
+ const FX={far:.12,mid:.32,near:.9,front:.6},QUI=matchMedia('(prefers-reduced-motion:reduce)').matches,NF=18,ALA={moth:14,beetle:30,butterfly:8,ladybug:28};
+ const MG=()=>Math.round(H*.25),PE=()=>H+2*MG(),YA=()=>document.timeline.currentTime||0;
+ const AG={c:document.createElement('canvas')};
+ function piel(b){const fijo=b.k==='seed'||b.k==='spore'||b.k==='ember',N=fijo?1:NF,px=b.L.crisp?S:Math.max(10,Math.round(b.D*b.L.res)),c=b.c;c.width=N*px;c.height=px;c.style.width=N*b.D+'px';c.style.height=b.D+'px';const g=c.getContext('2d');g.imageSmoothingEnabled=!b.L.crisp;g.globalAlpha=b.L.op;
+  for(let n=0;n<N;n++){b.fz={fl:Math.sin(n/NF*3*Math.PI*2)*.5+.5,g:fijo?(b.ph%1-.5)*.2:Math.sin(n/NF*Math.PI*2)*.07};drawBug(null,b,0,b.L);g.drawImage(sp,0,0,S,S,n*px,0,px,px)}b.fz=null;
+  if(N>1&&!b.ala&&!QUI)b.ala=c.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-N*b.D}px,0,0)`}],{duration:3*2*Math.PI/(ALA[b.k]||24)*1000,iterations:Infinity,easing:`steps(${N})`,delay:-Math.random()*900})}
+ function nace(L){const b=make(L,false);b.L=L;b.y=Math.random()*PE()-MG();b.off=0;b.t=Math.random()*60;b.D=Math.round(S*K*Math.max(1,b.z/1.3));b.el=document.createElement('div');b.el.className='bug'+(L.crisp?' px':'');b.el.style.width=b.el.style.height=b.D+'px';b.c=document.createElement('canvas');b.el.appendChild(b.c);piel(b);L.el.appendChild(b.el);b.A=[];
+  if(b.blink&&!QUI)b.el.animate([{opacity:.35},{opacity:1,offset:.25},{opacity:.35,offset:.5},{opacity:.35}],{duration:2*Math.PI/b.blink*1000,iterations:Infinity,easing:'ease-in-out',delay:-Math.random()*4000});
+  if(host)vuelo(b,true);return b}
+ /* un tramo de vuelo: se calcula entero por adelantado con el mismo movimiento de siempre */
+ function vuelo(b,ini){clearTimeout(b.tm);const TD=(ini?7:13)+Math.random()*6,h=b.k==='gnat'||b.k==='dragonfly'?.1:.2,n=Math.ceil(TD/h),dt=h/4,R=b.D/2,pts=[[0,b.x,b.y]],kf=[],ds=b.d*b.sp;const pon=(o,x,y)=>kf.push({offset:o,transform:`translate3d(${(x-R).toFixed(1)}px,${(y-R).toFixed(1)}px,0)`});pon(0,b.x,b.y);
+  for(let i=1;i<=n;i++){for(let j=0;j<4;j++){b.t+=dt;const t=b.t;
+     if(b.k==='dragonfly'){b.dart-=dt;const m=b.dart>0?2.6:.15;if(b.dart<-1.2-Math.random()*.5)b.dart=.35+Math.random()*.3;b.mm=(b.mm||.15)+(m-(b.mm||.15))*.35;b.x+=ds*b.mm*dt;b.y+=Math.sin(t*3+b.ph)*18*dt}
+     else if(b.k==='gnat'){b.x+=ds*dt+Math.sin(t*9+b.ph)*48*dt;b.y+=Math.cos(t*7.3+b.ph)*42*dt}
+     else{b.x+=ds*dt;b.y+=Math.sin(t*b.fq+b.ph)*b.amp*b.fq*dt+b.vy*dt}}
+   const o=Math.min(1,i/n);pts.push([i*h,b.x,b.y]);pon(o,b.x,b.y);
+   if(b.x<-R-30&&b.d<0||b.x>W+R+30&&b.d>0){/* sale por un lado y entra por el otro, a otra altura: el cambio ocurre fuera de la pantalla */b.x=b.d>0?-R-20:W+R+20;b.y+=(Math.random()-.5)*H*.7;pts.push([i*h,b.x,b.y]);pon(o,b.x,b.y)}}
+  const st=ini||!b.fin?YA():Math.max(YA(),b.fin),du=n*h*1000;b.fin=st+du;b.tr=ini||!b.tr?[]:b.tr.slice(-1);b.tr.push({st,pts,h});
+  if(QUI){b.el.style.transform=kf[0].transform;return}
+  const a=b.el.animate(kf,{duration:du,fill:'forwards'});a.startTime=st;b.A.push(a);if(ini)while(b.A.length>1)b.A.shift().cancel();else while(b.A.length>2)b.A.shift().cancel();
+  b.tm=setTimeout(()=>{if(host)vuelo(b)},Math.max(500,b.fin-YA()-2500))}
+ const donde=b=>{const n=YA();let T=b.tr[b.tr.length-1];if(T.st>n&&b.tr.length>1)T=b.tr[0];const u=Math.max(0,(n-T.st)/1000),P=T.pts;let i=Math.min(P.length-1,Math.floor(u/T.h));while(i<P.length-1&&P[i+1][0]<=u)i++;while(i>0&&P[i][0]>u)i--;const A=P[i],B=P[Math.min(P.length-1,i+1)],k=B[0]>A[0]?Math.min(1,(u-A[0])/(B[0]-A[0])):0;return[A[1]+(B[1]-A[1])*k,A[2]+(B[2]-A[2])*k]};
+ function quieto(b){clearTimeout(b.tm);if(b.tr&&b.tr.length){const p=donde(b);b.x=p[0];b.y=p[1]}b.A.forEach(a=>a.cancel());b.A=[];b.tr=null;b.fin=0}
+ /* al avanzar por la página, los que ya han salido por arriba vuelven a entrar por abajo (y al revés), siempre fuera de la vista */
+ function recoloca(){const y=scrollY,M=MG(),E=PE();for(const L of LAY)for(const b of L.B||[]){if(!b.tr)continue;const v=donde(b)[1]+b.off-FX[L.n]*y,k=Math.floor((v+M)/E);if(k){b.off-=k*E;b.el.style.top=b.off+'px'}}}
+ function drawBug(g,b,t,L){const Z=b.fz,fl=Z?Z.fl:Math.sin(t*({moth:14,beetle:30,butterfly:8,ladybug:28}[b.k]||24)+b.ph)*.5+.5,Lt=Z?b.lit:b.lit*(b.blink?(.3+.7*Math.max(0,Math.sin(t*b.blink+b.ph))):1),O=INV?(b.ti||(b.ti=b.tint.split(',').map(v=>255-v).join(','))):b.tint,WC=INV?'18,16,14':Wt;
+  q.clearRect(0,0,S,S);q.save();q.translate(S/2,S/2);const sc=Math.min(1.3,b.z)/K*1.3;q.scale(sc,sc);q.rotate(Z?b.d*.15+Z.g:Math.max(-.6,Math.min(.6,b.d*.15+Math.sin(t*b.fq+b.ph)*.18)));
   const R=b.k==='gnat'?8:b.k==='spore'?10:15+Lt*6,gr=q.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,`rgba(${O},${(.48*Lt).toFixed(3)})`);gr.addColorStop(1,`rgba(${O},0)`);q.fillStyle=gr;q.beginPath();q.arc(0,0,R,0,7);q.fill();
   const wing=`rgba(${WC},${(.16+.5*Lt).toFixed(3)})`,body=Lt>.6?(INV?'#0e0c0b':'#fff'):`rgba(${WC},${(.25+.6*Lt).toFixed(3)})`;q.fillStyle=wing;q.strokeStyle=wing;
   switch(b.k){
@@ -1459,70 +1492,58 @@ let MUSFX_LS=null;const MUSFX=(()=>{let scT=0;addEventListener('scroll',()=>{scT
   case'dragonfly':q.save();q.scale(b.d,1);q.fillStyle=body;q.fillRect(-12,-.8,16,1.6);q.beginPath();q.arc(5,0,1.8,0,7);q.fill();q.fillStyle=wing;for(const[ox,an] of[[1,-1.2],[-1.5,-1.9]])for(const sd of[-1,1]){q.beginPath();q.ellipse(ox,sd*5,7,1.4,sd*(an+fl*.35),0,7);q.fill()}q.restore();break;
   case'beetle':for(const sd of[-1,1]){q.save();q.scale(sd,1);q.rotate(-.2-fl*.9);q.beginPath();q.ellipse(5,-1,5,1.8,-.3,0,7);q.fill();q.restore()}q.fillStyle=body;q.beginPath();q.ellipse(0,1,3,4,0,0,7);q.fill();q.beginPath();q.arc(0,-3.6,1.6,0,7);q.fill();break;
   case'ladybug':for(const sd of[-1,1]){q.save();q.scale(sd,1);q.rotate(-.1-fl*.8);q.beginPath();q.ellipse(5,-1,4.5,1.6,-.3,0,7);q.fill();q.restore()}q.fillStyle=`rgba(${INV?'0,170,255':'255,85,0'},${(.4+.5*Lt).toFixed(2)})`;q.beginPath();q.arc(0,1,3.6,0,7);q.fill();q.fillStyle=(INV?'rgba(237,237,237,.9)':'rgba(18,18,18,.9)');for(const[a,c] of[[-1.3,0],[1.3,0],[0,2.4]]){q.beginPath();q.arc(a,c,.8,0,7);q.fill()}break;
-  case'seed':{q.rotate(Math.sin(t*.6+b.ph)*.4);q.lineWidth=.6;q.strokeStyle=`rgba(${WC},${(.35+.5*Lt).toFixed(2)})`;q.beginPath();q.moveTo(0,4);q.lineTo(0,-3);for(let i=0;i<9;i++){const a=-Math.PI/2+(i-4)*.32;q.moveTo(0,-3);q.lineTo(Math.cos(a)*7,-3+Math.sin(a)*7)}q.stroke();q.fillStyle=body;q.beginPath();q.ellipse(0,5,1,2,0,0,7);q.fill();break}
+  case'seed':{q.rotate(Z?Z.g*3:Math.sin(t*.6+b.ph)*.4);q.lineWidth=.6;q.strokeStyle=`rgba(${WC},${(.35+.5*Lt).toFixed(2)})`;q.beginPath();q.moveTo(0,4);q.lineTo(0,-3);for(let i=0;i<9;i++){const a=-Math.PI/2+(i-4)*.32;q.moveTo(0,-3);q.lineTo(Math.cos(a)*7,-3+Math.sin(a)*7)}q.stroke();q.fillStyle=body;q.beginPath();q.ellipse(0,5,1,2,0,0,7);q.fill();break}
   case'ember':q.fillStyle=`rgba(${INV?'0,30,75':'255,225,180'},${(.6+.4*Lt).toFixed(2)})`;q.beginPath();q.arc(0,0,2,0,7);q.fill();break;
   case'spore':q.fillStyle=`rgba(${WC},${(.4+.5*Lt).toFixed(2)})`;q.beginPath();q.arc(0,0,1.8,0,7);q.fill();break;
   default:q.fillStyle=body;q.beginPath();q.arc(0,0,1.4,0,7);q.fill();q.beginPath();q.ellipse(-2,-1.5,2.2,1,-.6+fl,0,7);q.fill();q.beginPath();q.ellipse(2,-1.5,2.2,1,.6-fl,0,7);q.fill()}
-  q.restore();const D=S*K*Math.max(1,b.z/1.3);b.age=(b.age||0)+(b.da||1/60);g.globalAlpha=Math.min(1,b.age/.8);g.drawImage(sp,Math.round(b.x-D/2),Math.round(b.y-D/2),D,D);g.globalAlpha=1;return Lt*Math.min(1,b.age/.8)}
- function frame(now){raf=requestAnimationFrame(frame);if(!host||!document.body.contains(host)){stop();return}const TRA=document.documentElement.classList.contains('tr')&&FL;if(TRA&&W>=800){FL=now;return}/* FLUIDEZ-PASO: en ordenador, quietos mientras se desliza la página; en móvil (lienzos pequeños) siguen volando */const scr=now-scT<220;
-  /* movimiento de cámara en todos los fotogramas, suavizado según el tiempo real: sin tirones */
-  const fdt=Math.min(.1,(now-(FL||now))/1000);FL=now;const kc=1-Math.pow(.05,fdt),ks=1-Math.pow(.007,fdt);
+  q.restore();if(!g)return Lt;const D=S*K*Math.max(1,b.z/1.3);b.age=(b.age||0)+(b.da||1/60);g.globalAlpha=Math.min(1,b.age/.8);g.drawImage(sp,Math.round(b.x-D/2),Math.round(b.y-D/2),D,D);g.globalAlpha=1;return Lt*Math.min(1,b.age/.8)}
+ let rcT=0,agT=0,goT=0,UC='';
+ function frame(now){raf=requestAnimationFrame(frame);if(!host||!document.body.contains(host)){stop();return}
+  const fdt=Math.min(.1,(now-(FL||now))/1000);FL=now;const kc=1-Math.pow(.05,fdt),ks=1-Math.pow(.007,fdt),y=scrollY,t=(now-T0)/1000;
   cmx+=(mx-cmx)*kc;cmy+=(my-cmy)*kc;
-  /* profundidad al subir y bajar: cada capa de roca se desplaza distinto según lo avanzado de la página, con inercia */
-  {const pr=SH>H?Math.min(1,Math.max(0,scrollY/(SH-H))):0,dv=scrollY-LSY,ds=Math.abs(dv);SV+=(Math.max(-1,Math.min(1,dv/40))-SV)*Math.min(1,fdt*6);LSY=scrollY;if(HOLD)SOB=SO-(.5-pr);else if(ds&&SOB)SOB*=Math.exp(-ds/500);SO+=((.5-pr+SOB)-SO)*ks;}
-  /* los bichos también responden al subir y bajar: cada plano se desplaza según su profundidad, con inercia */
-  /* desplazamiento con el scroll en cada fotograma (suave): se acumula en el lienzo y se pasa a los bichos al redibujarlos */
-  {let d=scrollY-(MUSFX_LS==null?scrollY:MUSFX_LS);MUSFX_LS=scrollY;if(TRA||TRP||Math.abs(d)>H*1.5){for(const L of LAY)if(L.ref!=null)L.ref+=d;d=0}for(const L of LAY)L.acc=(L.acc||0)+d*({far:.12,mid:.32,near:.9,front:.6}[L.n]||.3);TRP=TRA}
-  for(const L of LAY)if(L.cv)L.cv.style.transform=`translate3d(${(-cmx*L.par).toFixed(2)}px,${(-cmy*L.par+SO*L.par*1.6+SV*L.par*.5+(NSD&&L.ref!=null?(({far:.12,mid:.32,near:.9,front:.6}[L.n]||.3)*L.ref):-(L.acc||0))).toFixed(2)}px,0)`;
-  if(BX&&BX.b.width)BX.b.style.transform=`translate3d(${(-cmx*CV[0].par).toFixed(2)}px,${(-cmy*CV[0].par+SO*CV[0].par*1.25).toFixed(2)}px,0)`;
-  for(const C of CV)C.cv.style.transform=`translate3d(${(-60-cmx*C.par).toFixed(1)}px,${(-60-cmy*C.par+SO*C.par*1.25).toFixed(1)}px,0) scale(${(1+Math.abs(SO)*C.par*.0012).toFixed(4)})`;
-  /* los bichos se dibujan en fotogramas alternos, con ritmo fijo */
-  /* los bichos avanzan según el tiempo real: si el navegador va cargado (por ejemplo al hacer scroll) siguen su recorrido en vez de quedarse parados */
-  /* en ordenador se redibujan en todos los fotogramas; en móvil, o si el navegador va justo, en uno de cada dos (el movimiento con el scroll sigue siendo de cada fotograma) *//* FIX-BICHOS 4: mientras se hace scroll (o si va justo) los bichos se redibujan 1 de cada 3 fotogramas; el desplazamiento de los planos sigue siendo fluido */const SCRL=now-scT<160,MV=LITE||SCRL;/* FIX-BICHOS 5: al subir o bajar los bichos no se redibujan (solo se desplazan los planos, que es barato): ~9 redibujos/s, así el scroll no se atasca */if(TRA?now-last<62:SCRL?now-last<(W<800?45:80):((FC++)%(MV?3:2)&&now-last<(MV?62:40)))return;const dt=Math.min(.25,(now-last)/1000);last=now;const t=(now-T0)/1000;
-  fr2=!fr2;
-  /* al subir o bajar por la página los bichos se desplazan de verdad con ella, cada plano a su velocidad (los de delante más):
-     así no parecen pegados a la pantalla. Un salto grande (cambio de página) no se cuenta */
-  const K30=Math.min(4,dt*30);/* PARTICULAS-TIEMPO: viven y se mueven según el tiempo real, no según los fotogramas: ya no se quedan colgadas */
-  for(const L of LAY){const g=L.g;const sh=L.acc||0;L.acc=0;if(NSD)L.ref=MUSFX_LS==null?scrollY:MUSFX_LS;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,L.cv.width,L.cv.height);g.setTransform(L.r,0,0,L.r,0,(L.M||0)*L.r);g.imageSmoothingEnabled=L.r<1;
-   const P=L.P||(L.P=[]);if(L.crisp)for(let i=P.length-1;i>=0;i--){const p=P[i];p.l-=.022*K30;p.y+=p.vy*K30;if(p.l<=0){P.splice(i,1);continue}g.fillStyle=`rgba(${p.c},${(p.l*p.a).toFixed(3)})`;g.fillRect(Math.round(p.x),Math.round(p.y),p.s,p.s)}
-   if(sh){for(const b of L.B)b.y-=sh;for(const p of P)p.y-=sh}
-   {for(const b of L.B){const px=b.x,py=b.y;
-    if(b.k==='dragonfly'){b.dart-=dt;const m=b.dart>0?2.6:.15;if(b.dart<-1.2-Math.random()*.5)b.dart=.35+Math.random()*.3;b.x+=b.d*b.sp*m*dt;b.y+=Math.sin(t*3+b.ph)*.6*K30}
-    else if(b.k==='gnat'){b.x+=b.d*b.sp*dt+Math.sin(t*9+b.ph)*1.6*K30;b.y+=Math.cos(t*7.3+b.ph)*1.4*K30}
-    else{b.x+=b.d*b.sp*dt;b.y+=Math.sin(t*b.fq+b.ph)*b.amp*b.fq*dt+b.vy*dt}
-    if(b.y<-60)b.y=L.span+50;if(b.y>L.span+60)b.y=-50;if(b.x<-120||b.x>W+120){const ny=Math.random()*L.span;Object.assign(b,make(L,true));b.y=ny;continue}
-    b.da=dt/2;const Lt=drawBug(g,b,t,L);
-    if(L.crisp&&!LITE&&Lt>.3&&Math.random()<(.2+Math.min(.5,Math.hypot(b.x-px,b.y-py)/14/K30))*Lt*K30)P.push({x:b.x+(Math.random()-.5)*6*b.z,y:b.y+(Math.random()-.5)*6*b.z,s:b.z>.8?(Math.random()<.5?2:3):2,l:1,c:Math.random()<.7?b.tint:Wt,vy:.2+Math.random()*.3,a:.55*Lt})}}}
+  /* profundidad de la roca al subir y bajar: según lo avanzado de la página, con inercia */
+  {const pr=SH>H?Math.min(1,Math.max(0,y/(SH-H))):0,ds=Math.abs(y-LSY);LSY=y;if(HOLD)SOB=SO-(.5-pr);else if(ds&&SOB)SOB*=Math.exp(-ds/500);SO+=((.5-pr+SOB)-SO)*ks}
+  if(y!==PSY){if(Math.abs(y-PSY)>H*.15||now-rcT>120){rcT=now;recoloca();PSY=y}if(!NSD)for(const L of LAY)L.el.style.translate=`0 ${(-FX[L.n]*y).toFixed(1)}px`;if(document.documentElement.classList.contains('tr'))LAY[3].el.style.setProperty('--fy',y+'px')}
+  else if(now-rcT>120){rcT=now;recoloca()}
+  /* la cámara solo se toca si ha cambiado algo */
+  const uc=cmx.toFixed(4)+cmy.toFixed(4)+SO.toFixed(4);if(uc!==UC){UC=uc;
+   for(const L of LAY)L.el.style.transform=`translate3d(${(-cmx*L.par).toFixed(2)}px,${(-cmy*L.par).toFixed(2)}px,0)`;
+   if(BX&&BX.b.width)BX.b.style.transform=`translate3d(${(-cmx*CV[0].par).toFixed(2)}px,${(-cmy*CV[0].par+SO*CV[0].par*1.25).toFixed(2)}px,0)`;
+   AG.el.style.transform=`translate3d(${(-cmx*CV[0].par).toFixed(2)}px,${(-cmy*CV[0].par+SO*CV[0].par*1.25).toFixed(2)}px,0)`;
+   for(const C of CV)C.cv.style.transform=`translate3d(${(-60-cmx*C.par).toFixed(1)}px,${(-60-cmy*C.par+SO*C.par*1.25).toFixed(1)}px,0) scale(${(1+Math.abs(SO)*C.par*.0012).toFixed(4)})`}
+  /* estela: motas que se quedan donde pasó el insecto y se apagan solas */
+  for(const L of LAY)if(L.M){L.ma+=fdt*L.M.length/1.7*(LITE?.5:1);while(L.ma>=1){L.ma--;const b=L.B[Math.random()*L.B.length|0];if(!b.tr||b.lit<.3)continue;const p=donde(b),Y=p[1]+b.off,vy=Y-FX[L.n]*y;if(vy<-20||vy>H+20||p[0]<0||p[0]>W)continue;
+    const e=L.M[L.mi=(L.mi+1)%L.M.length],z=b.z>.8&&Math.random()<.5?3:2;e.getAnimations().forEach(a=>a.cancel());e.style.cssText=`left:${Math.round(p[0]+(Math.random()-.5)*6*b.z)}px;top:${Math.round(Y+(Math.random()-.5)*6*b.z)}px;width:${z}px;height:${z}px;background:rgb(${Math.random()<.7?b.tint:Wt})`;
+    e.animate([{opacity:.6*b.lit,transform:'translate3d(0,0,0)'},{opacity:0,transform:'translate3d(0,14px,0)'}],{duration:1550,fill:'forwards'})}}
   /* destellos del agua que corren por el riachuelo */
-  if(ST.length&&!LITE){const g=LAY[1].g,n=W<800?14:26;for(let i=0;i<n;i++){const u=((t*.045*(1+(i%5)*.12)+i/n)%1),f=u*(ST.length-1),j=Math.floor(f),a=ST[j],b=ST[j+1]||a,k=f-j,x=a[0]+(b[0]-a[0])*k,y=a[1]+(b[1]-a[1])*k+Math.sin(i*7.1)*a[2]*.5,al=.12+.3*Math.abs(Math.sin(t*3+i));g.fillStyle=`rgba(${i%3?'170,225,255':'255,255,255'},${al.toFixed(2)})`;g.fillRect(Math.round(x),Math.round(y),i%4?2:3,1.5)}}
+  if(ST.length&&!LITE&&now-agT>31){agT=now;const g=AG.g;g.clearRect(0,0,AG.c.width,AG.c.height);const n=W<800?14:26;for(let i=0;i<n;i++){const u=((t*.045*(1+(i%5)*.12)+i/n)%1),f=u*(ST.length-1),j=Math.floor(f),a=ST[j],b=ST[j+1]||a,k=f-j,x=a[0]+(b[0]-a[0])*k,yy=a[1]+(b[1]-a[1])*k+Math.sin(i*7.1)*a[2]*.5-AG.y,al=.12+.3*Math.abs(Math.sin(t*3+i));g.fillStyle=`rgba(${i%3?'170,225,255':'255,255,255'},${al.toFixed(2)})`;g.fillRect(Math.round(x),Math.round(yy),i%4?2:3,1.5)}}
   /* gotas que caen del techo */
-  {const g=LAY[1].g;if(Math.random()<dt*1.4)DR.push({x:W*(.1+Math.random()*.8),y:H*(.08+Math.random()*.1),v:0,b:-1});
-   for(let i=DR.length-1;i>=0;i--){const d=DR[i];if(d.b<0){d.v+=900*dt;d.y+=d.v*dt;g.fillStyle='rgba(255,200,150,.55)';g.fillRect(Math.round(d.x),Math.round(d.y),1.5,Math.min(9,2+d.v/120));if(d.y>H*.88){d.b=0}}
-    else{d.b+=dt;const k=d.b/.35;if(k>=1){DR.splice(i,1);continue}g.fillStyle=`rgba(255,190,130,${(.5*(1-k)).toFixed(2)})`;for(const sd of[-1,1])g.fillRect(Math.round(d.x+sd*k*10),Math.round(H*.88-Math.sin(k*Math.PI)*8),2,2)}}}
-  for(const L of LAY)if(L.P&&L.P.length>260)L.P.splice(0,L.P.length-260);
+  if(now>goT){goT=now+350+Math.random()*900;const e=AG.p[AG.i=((AG.i||0)+1)%4],x=Math.round(W*(.1+Math.random()*.8)),y0=H*(.08+Math.random()*.1),y1=H*.88,D=Math.sqrt(2*(y1-y0)/900)*1000;
+   e[0].animate([{opacity:1,transform:`translate3d(${x}px,${y0}px,0)`},{opacity:1,transform:`translate3d(${x}px,${y1}px,0)`}],{duration:D,easing:'cubic-bezier(.33,0,.67,.34)'});
+   [-1,1].forEach((d,k)=>e[1+k].animate([0,.25,.5,.75,1].map(u=>({offset:u,opacity:.5*(1-u),transform:`translate3d(${(x+d*u*10).toFixed(1)}px,${(y1-Math.sin(u*Math.PI)*8).toFixed(1)}px,0)`})),{duration:350,delay:D}))}
 }
  let BX=null,BXn=0,BXforce=true;
- function stop(){cancelAnimationFrame(raf);raf=0;host=null}
+ function stop(){cancelAnimationFrame(raf);raf=0;host=null;for(const L of LAY)(L.B||[]).forEach(quieto)}
  /* los lienzos se crean una vez y se reutilizan al cambiar de sección: la cueva no se vuelve a pintar y los bichos siguen su vuelo */
  let made=false,PW=0,PH=0;
  function start(){const h=app.querySelector('.cavebg .mbs');if(!h){if(raf)stop();return}if(h===host)return;const fresh=!made;cancelAnimationFrame(raf);raf=0;host=h;
   if(!made){made=true;const mk=cls=>{const c=document.createElement('canvas');c.className='mfx '+cls;return c};
-   for(const C of CV){C.cv=mk('cave '+C.n);C.g=C.cv.getContext('2d')}for(const L of LAY){L.cv=mk(L.n);L.cv.style.opacity=L.op;L.g=L.cv.getContext('2d')}LAY[3].cv.className='mfx front';BX={a:document.createElement('canvas'),b:mk('blurx')}}
+   for(const C of CV){C.cv=mk('cave '+C.n);C.g=C.cv.getContext('2d')}for(const L of LAY){L.el=document.createElement('div');L.el.className='mfx plano sdr '+L.n}AG.el=document.createElement('div');AG.el.className='mfx agua';AG.el.appendChild(AG.c);AG.g=AG.c.getContext('2d');AG.p=Array.from({length:4},()=>['gota','gp','gp'].map(c=>{const e=document.createElement('i');e.className=c;AG.el.appendChild(e);return e}));BX={a:document.createElement('canvas'),b:mk('blurx')}}
   /* orden de fondo a frente: cueva lejana, insectos lejanos, insectos medios, roca cercana, insectos cercanos, desenfoque */
-  for(const c of [CV[0].cv,LAY[0].cv,LAY[1].cv,CV[1].cv,LAY[2].cv,BX.b])h.appendChild(c);h.appendChild(h.querySelector('.vig'));h.closest('.cavebg').appendChild(LAY[3].cv);
-  const r=h.getBoundingClientRect();if(fresh||Math.round(r.width)!==PW||innerHeight!==PH){size();paintBlur();PW=Math.round(r.width);PH=innerHeight}else{const s=h.closest('.cavebg');SH=Math.max(H,s.offsetHeight)}
-  for(const L of LAY)if(L.P)L.P.length=0;DR.length=0;
+  for(const c of [CV[0].cv,LAY[0].el,AG.el,LAY[1].el,CV[1].cv,LAY[2].el,BX.b])h.appendChild(c);h.appendChild(h.querySelector('.vig'));h.closest('.cavebg').appendChild(LAY[3].el);
+  const r=h.getBoundingClientRect();if(fresh||Math.round(r.width)!==PW||h.offsetHeight!==PH){size();paintBlur();PW=Math.round(r.width);PH=h.offsetHeight}else{const s=h.closest('.cavebg');SH=Math.max(H,s.offsetHeight);const sr=Math.max(0,document.documentElement.scrollHeight-innerHeight);for(const L of LAY){L.el.style.setProperty('--sr',sr);L.B.forEach(b=>{if(!b.tr)vuelo(b,true)})}recoloca()}
+  PSY=-1;UC='';
   if(fresh){h.querySelectorAll('.mfx').forEach(c=>c.animate([{opacity:0},{opacity:getComputedStyle(c).opacity}],{duration:700,easing:'ease-out'}))}
   BXforce=true;last=performance.now()-40;frame(performance.now());if(matchMedia('(prefers-reduced-motion:reduce)').matches){cancelAnimationFrame(raf);return}}
  addEventListener('mousemove',e=>{if(innerWidth<=800||matchMedia('(hover:none)').matches)return;mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
- addEventListener('resize',()=>{if(host){size();paintBlur()}});
+ let LT0=false;addEventListener('resize',()=>{if(!host)return;const w=Math.round(host.getBoundingClientRect().width),hh=host.offsetHeight;if(w===PW&&hh===PH)return;PW=w;PH=hh;size();paintBlur()});
  /* foto fija de un bicho de la cueva, dibujado exactamente igual que en el fondo */
  function snap(k,tint,lit,t){const c=document.createElement('canvas');c.width=c.height=S*K;const b={k,z:1.3,lit,d:1,tint,ph:0,fq:0,blink:0,x:S*K/2,y:S*K/2,age:9};drawBug(c.getContext('2d'),b,t,null);return c}
  /* FLUIDEZ-CUEVA: se pinta por adelantado en un momento libre, así la primera entrada en un proyecto tampoco se atasca */
- function warm(){if(made||CVC)return;const aw=Math.round(app.getBoundingClientRect().width);if(!aw)return;const w0=W,h0=H;W=aw;H=innerHeight;
+ function warm(){if(made||CVC)return;const aw=Math.round(app.getBoundingClientRect().width);if(!aw)return;const w0=W,h0=H;W=aw;H=VHL();
   const keep=CV.map(C=>[C.cv,C.g]);for(const C of CV){C.cv=document.createElement('canvas');C.g=C.cv.getContext('2d')}
   try{paintCave()}catch(e){}CV.forEach((C,i)=>{C.cv=keep[i][0];C.g=keep[i][1]});W=w0;H=h0}
- return{start,warm,hold:b=>{HOLD=b},snap,inv:b=>{INV=!!b}}})();
+ return{start,warm,hold:b=>{HOLD=b},snap,inv:b=>{b=!!b;if(b===INV)return;INV=b;for(const L of LAY)(L.B||[]).forEach(piel)}}})();
 setTimeout(()=>{const f=()=>{try{MUSFX.warm()}catch(e){}};window.requestIdleCallback?requestIdleCallback(f,{timeout:1200}):f()},2200);
 /* textura de píxeles como la del lettering: motas cuadradas oscuras, naranjas y claras */
 (()=>{const c=document.createElement('canvas'),S=96;c.width=c.height=S;const g=c.getContext('2d');
@@ -1640,7 +1661,7 @@ function render(){
     const mt=parseFloat(getComputedStyle(n).marginTop)||0;n.style.marginTop=(mt+q.top-n.getBoundingClientRect().top)+'px';const mb=parseFloat(getComputedStyle(n).marginBottom)||0;n.style.marginBottom=(mb+H0-document.documentElement.scrollHeight)+'px'}}
   for(const c of sec.children){if(c.classList.contains('mbg'))continue;const cs=getComputedStyle(c);if(cs.position==='static')c.style.position='relative';if(cs.zIndex==='auto'||+cs.zIndex<1)c.style.zIndex=1}}}
  if(!r&&PIX){const k=PIX;PIX=null;setTimeout(()=>openIXOn(k,true),busy?560:80)}
- if(!r)try{window.__NOCAVE()}catch(e){}if(!r||r==='yo'){/* SIN-CUEVA-EN-PORTADA: por si algún navegador (Instagram) dejara restos del fondo de cueva */document.querySelectorAll('canvas.mfx').forEach(c=>{if(!c.closest('#app .cavebg,.ghost,.xfg'))c.remove()})/* CUEVA-EN-LA-COPIA: la página que se va conserva su fondo mientras se desliza (antes se quedaba negra de golpe) */;document.querySelectorAll('body>.ghost,body>.xfg').forEach(e=>{if(!busy)e.remove()})}
+ if(!r)try{window.__NOCAVE()}catch(e){}if(!r||r==='yo'){/* SIN-CUEVA-EN-PORTADA: por si algún navegador (Instagram) dejara restos del fondo de cueva */document.querySelectorAll('.mfx').forEach(c=>{if(!c.closest('#app .cavebg,.ghost,.xfg'))c.remove()})/* CUEVA-EN-LA-COPIA: la página que se va conserva su fondo mientras se desliza (antes se quedaba negra de golpe) */;document.querySelectorAll('body>.ghost,body>.xfg').forEach(e=>{if(!busy)e.remove()})}
  if(window.__LTRDY)ltBoot();
  setLogos();MUSFX.start();try{WEAR.attach()}catch(e){}try{PEEK.want(!r)}catch(e){}setTimeout(pix,60);setTimeout(glow,80);if(typeof GUY!=='undefined')GUY.nav();if(typeof sync==='function')sync();/* CHISPA-WIP */try{WIP(r==='p'&&pr&&pr.id==='chispa')}catch(_){}
 document.title=(r==='p'&&pr?pr.t+' · USERO':SEC[r]?SEC[r].t+' · USERO':'USERO · Diseño gráfico y música electrónica');
@@ -1681,7 +1702,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';/* altura r
 (function samp(){if(!busy)SY=SCY;requestAnimationFrame(samp)})();
 /* NAV-ANTIBLOQUEO: si un cambio de página se queda a medias (animación cancelada, error, pestaña en segundo plano...),
    a los 5 s se limpia solo: fuera la copia, fuera el estado de transición y se vuelve a poder navegar y hacer clic */
-window.__NOCAVE=()=>{/* SIN-CUEVA-PORTADA: en la portada no puede haber nada de fondo de cueva */const h=location.hash;if(h&&h!=='#/'&&h!=='#')return;document.querySelectorAll('#app .mbg,#app canvas.mfx,body>canvas.mfx').forEach(e=>e.remove());document.querySelectorAll('#app .cavebg').forEach(e=>e.classList.remove('cavebg'))};{let t0=0;setInterval(()=>{/* RESTOS-FUERA: si no hay ningún cambio de página en marcha y queda una copia de transición o el estado de transición (pasa en el navegador de Instagram), se quita */if(!busy){try{window.__NOCAVE()}catch(e){}const H=document.documentElement;document.querySelectorAll('body>.ghost,body>.xfg,body>.rwd').forEach(e=>{if(!e._sk){e._sk=1;return}e.remove()});if(H.classList.contains('tr')||H.classList.contains('xf')){if(!H._sk){H._sk=1}else{H._sk=0;H.classList.remove('tr','xf')}}else H._sk=0}
+window.__NOCAVE=()=>{/* SIN-CUEVA-PORTADA: en la portada no puede haber nada de fondo de cueva */const h=location.hash;if(h&&h!=='#/'&&h!=='#')return;document.querySelectorAll('#app .mbg,#app .mfx,body>.mfx').forEach(e=>e.remove());document.querySelectorAll('#app .cavebg').forEach(e=>e.classList.remove('cavebg'))};{let t0=0;setInterval(()=>{/* RESTOS-FUERA: si no hay ningún cambio de página en marcha y queda una copia de transición o el estado de transición (pasa en el navegador de Instagram), se quita */if(!busy){try{window.__NOCAVE()}catch(e){}const H=document.documentElement;document.querySelectorAll('body>.ghost,body>.xfg,body>.rwd').forEach(e=>{if(!e._sk){e._sk=1;return}e.remove()});if(H.classList.contains('tr')||H.classList.contains('xf')){if(!H._sk){H._sk=1}else{H._sk=0;H.classList.remove('tr','xf')}}else H._sk=0}
  if(!busy||document.hidden){t0=0;return}if(!t0){t0=performance.now();return}if(performance.now()-t0<5000)return;t0=0;
  try{document.querySelectorAll('body>.ghost,body>.xfg,body>.rwd').forEach(e=>e.remove());const H=document.documentElement;H.classList.remove('tr','xf');app.getAnimations().forEach(a=>{try{a.cancel()}catch(e){}});app.style.transform='';try{MUSFX.hold(false)}catch(e){}try{$('#dd').classList.remove('noanim')}catch(e){}SY=scrollY}catch(e){}
  busy=false;const nh=location.hash||'#/';if(nh!==lastH){try{render();lastH=nh}catch(e){}}},500)}
@@ -1708,7 +1729,7 @@ function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){window.__YR=Da
  cl.removeAttribute('id');cl.classList.add('appc');/* COPIA-MISMA-LETRA: la copia que se va conserva los estilos de texto de la página */cl.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
  cl.querySelectorAll('iframe').forEach(f=>f.removeAttribute('src'));cl.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.muted=true});
  const oc=app.querySelectorAll('canvas'),nc=cl.querySelectorAll('canvas');oc.forEach((c,i)=>{const n=nc[i];if(!n)return;n.width=c.width;n.height=c.height;try{n.getContext('2d').drawImage(c,0,0)}catch(e){}});
- const EMP=[];{const walk=(o,c,d)=>{const oc=o.children,cc=c.children;for(let i=0;i<oc.length&&i<cc.length;i++){const r=oc[i].getBoundingClientRect();if(r.bottom<-40||r.top>innerHeight+40){/* se oculta pero conserva su tamaño: si no, lo de debajo sube de golpe */cc[i].style.visibility='hidden'/* COPIA-EXACTA: solo se oculta; content-visibility cambiaba unos píxeles la altura y la copia arrancaba recolocada */;if(cc[i].children.length&&!cc[i].matches('.cavebg,.mbg,.mbs'))EMP.push([cc[i],r.height])}else if(d<3)walk(oc[i],cc[i],d+1)}};walk(app,cl,0)}
+ const EMP=[];{const walk=(o,c,d)=>{const oc=o.children,cc=c.children;for(let i=0;i<oc.length&&i<cc.length;i++){const r=oc[i].getBoundingClientRect();if(r.bottom<-40||r.top>innerHeight+40){/* se oculta pero conserva su tamaño: si no, lo de debajo sube de golpe */cc[i].style.visibility='hidden'/* COPIA-EXACTA: solo se oculta; content-visibility cambiaba unos píxeles la altura y la copia arrancaba recolocada */;if(cc[i].children.length&&!cc[i].matches('.cavebg,.mbg,.mbs,.mfx'))EMP.push([cc[i],r.height])}else if(d<3)walk(oc[i],cc[i],d+1)}};walk(app,cl,0)}
  const ks=keepScroll(cl);/* FLUIDEZ-COPIA: lo que ya está fuera de pantalla no hace falta en la copia: se vacía (misma altura, nada que pintar ni descodificar) y solo las imágenes que se ven se fuerzan a cargar */EMP.forEach(([e,h])=>{e.replaceChildren();e.style.height=h+'px';e.style.boxSizing='border-box';e.style.overflow='hidden'});cl.querySelectorAll('img[loading="lazy"]').forEach(i=>{i.loading='eager'});pinBg(cl);cl.style.cssText=`margin:0;width:${ar.width}px;transform:translateY(${-sy0}px)`;gh.appendChild(cl);document.body.appendChild(gh);ks();clavaB(KL,cl);
  document.documentElement.classList.add('tr');
  SYM[from]=sy0;if(setHash)location.hash=h;render();lastH=location.hash||'#/';
@@ -1728,16 +1749,18 @@ function push(h,setHash,DUR=780,EAS='cubic-bezier(.55,.06,.2,1)'){window.__YR=Da
  try{GUY.slide(-dir*dx,D,E)}catch(e){}
  B.finished.catch(()=>{}).finally(()=>{try{B.cancel()}catch(e){}gh.remove();document.documentElement.classList.remove('tr');SY=scrollY;busy=false;ltMeasure()/* la posición se midió a mitad del deslizamiento: se corrige al llegar */})}
 /* entre pieza y pieza el fondo no se mueve: fundido cruzado del artículo */
-function funBlocks(){const out=[],vh=innerHeight;(function w(el,d){for(const c of el.children){if(c.matches('.mbg,canvas,script,style'))continue;const r=c.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>vh)continue;
+function funBlocks(){const out=[],vh=innerHeight;(function w(el,d){for(const c of el.children){if(c.matches('.mbg,.mfx,canvas,script,style'))continue;const r=c.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>vh)continue;
   if(d<5&&r.height>vh*.6&&c.children.length&&!c.matches('figure,a,h1,h2,h3,p,video,img,svg,.mbx,.scr'))w(c,d+1);else out.push([c,r])}})(app,0);return out}
 /* en la copia, el fondo de cueva queda clavado donde se veía (en la copia no hay scroll que lo sostenga) y sin los bichos de delante */
 /* lo que flota sigue flotando en la copia desde el mismo punto del vaivén, sin saltar al inicio */
-function syncAnims(cl){const oa=[...app.querySelectorAll('*')],ca=cl.querySelectorAll('*'),ix=new Map(oa.map((e,i)=>[e,i]));
+/* INSECTOS-EN-LA-COPIA: cada insecto se queda en la copia en el punto exacto en el que iba */
+function bichosCopia(cl){const Q='.mfx.sdr,.bug,.bug>canvas,.mota,.gota,.gp',o=app.querySelectorAll(Q),c=cl.querySelectorAll(Q);if(o.length!==c.length)return;const V=[...o].map(e=>{const k=getComputedStyle(e);return[k.transform,k.opacity,k.translate]});c.forEach((e,i)=>{e.style.animation='none';e.style.transform=V[i][0];e.style.opacity=V[i][1];if(e.classList.contains('sdr'))e.style.translate=V[i][2]})}
+function syncAnims(cl){bichosCopia(cl);const oa=[...app.querySelectorAll('*')],ca=cl.querySelectorAll('*'),ix=new Map(oa.map((e,i)=>[e,i]));
  for(const an of document.getAnimations()){if(!(an instanceof CSSAnimation))continue;const t=an.effect&&an.effect.target,i=ix.get(t);if(i==null||!ca[i])continue;
   const dl=(an.effect.getTiming().delay||0)-(an.currentTime||0);ca[i].style.animationDelay=dl.toFixed(0)+'ms'}}
 /* las filas con scroll propio (carruseles de miniaturas) conservan su desplazamiento en la copia */
 function keepScroll(cl){const oa=app.querySelectorAll('*'),ca=cl.querySelectorAll('*'),L=[];oa.forEach((e,i)=>{if((e.scrollLeft||e.scrollTop)&&ca[i])L.push([ca[i],e.scrollLeft,e.scrollTop])});return()=>L.forEach(([c,x,y])=>{c.scrollLeft=x;c.scrollTop=y})}
-function pinBg(cl){const om=app.querySelector('.cavebg .mbs'),cm=cl.querySelector('.cavebg .mbs');if(om&&cm){const g=om.parentElement.getBoundingClientRect(),r=om.getBoundingClientRect();cm.style.position='absolute';cm.style.left='0';cm.style.right='0';cm.style.top=(r.top-g.top)+'px'}cl.querySelectorAll('canvas.mfx.front').forEach(e=>e.remove())}
+function pinBg(cl){const om=app.querySelector('.cavebg .mbs'),cm=cl.querySelector('.cavebg .mbs');if(om&&cm){const g=om.parentElement.getBoundingClientRect(),r=om.getBoundingClientRect();cm.style.position='absolute';cm.style.left='0';cm.style.right='0';cm.style.top=(r.top-g.top)+'px'}if(om&&cm)cl.querySelectorAll('.mfx.front').forEach(e=>{e.style.position='absolute';e.style.top=cm.style.top;e.style.bottom='auto';e.style.height='100vh'})}
 function funnel(h,setHash,dir){MUSFX.hold(true);
  /* fundido cruzado: una copia de la pieza actual (sin fondo) se desvanece encima mientras la nueva aparece debajo,
     cada cartel e icono enfocándose desde un leve desenfoque, uno tras otro */
@@ -1756,7 +1779,7 @@ function funnel(h,setHash,dir){MUSFX.hold(true);
  void app.offsetHeight;requestAnimationFrame(()=>document.documentElement.classList.remove('xf'));
  const bl=funBlocks().sort((a,b)=>(a[1].top+a[1].left*.5)-(b[1].top+b[1].left*.5)),blur=bl.length<=16;
  const A=gh.animate([{opacity:1},{opacity:0}],{duration:620,easing:'cubic-bezier(.4,0,.6,1)',fill:'both'});
- {const sec=cl.querySelector('.cavebg')||cl;for(const c of sec.children)if(!c.classList.contains('mbg'))c.animate([{filter:'blur(0px)',scale:'1'},{filter:'blur(6px)',scale:'.985'}],{duration:460,easing:'cubic-bezier(.4,0,.7,.6)',fill:'both'})}
+ {const sec=cl.querySelector('.cavebg')||cl;for(const c of sec.children)if(!c.matches('.mbg,.mfx'))c.animate([{filter:'blur(0px)',scale:'1'},{filter:'blur(6px)',scale:'.985'}],{duration:460,easing:'cubic-bezier(.4,0,.7,.6)',fill:'both'})}
  const B=bl.map(([el],i)=>el.animate(blur?[{opacity:0,filter:'blur(10px)',scale:'.965'},{opacity:1,filter:'blur(0px)',scale:'1'}]:[{opacity:0,scale:'.965'},{opacity:1,scale:'1'}],{duration:700,delay:40+Math.min(i*45,280),easing:'cubic-bezier(.2,.7,.2,1)',fill:'both'}));
  Promise.all([A.finished,...B.map(b=>b.finished)]).catch(()=>{}).finally(()=>{B.forEach(b=>b.cancel());gh.remove();MUSFX.hold(false);SY=scrollY;busy=false})}
 /* en la portada asoman por el borde derecho algunos bichos de la cueva (la pantalla de al lado) y vuelven a irse.
@@ -1966,7 +1989,7 @@ function rewindGen(list,SECK,pim){if(busy)return;busy=true;const n=list.length;
   it.forEach(e=>e.style.visibility='hidden');
   /* FIX-VOLVER: los carteles que vuelan quedan anclados a la página: si haces scroll mientras aterrizan, van con sus miniaturas */
   {const y=scrollY;ov.style.position='absolute';ov.style.inset='auto';ov.style.left='0';ov.style.right='0';ov.style.top=y+'px';ov.style.height=innerHeight+'px';ov.querySelectorAll('.rwf').forEach(c=>c.style.position='absolute')}
-  {const fly=new Set(fl.map(x=>x.th)),out=[],vh=innerHeight;(function w(el,d){for(const c of el.children){if(fly.has(c)||c.matches('.mbg,canvas,script,style'))continue;const r=c.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>vh)continue;
+  {const fly=new Set(fl.map(x=>x.th)),out=[],vh=innerHeight;(function w(el,d){for(const c of el.children){if(fly.has(c)||c.matches('.mbg,.mfx,canvas,script,style'))continue;const r=c.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>vh)continue;
     const has=[...fly].some(t=>c.contains(t));if(d<8&&c.children.length&&(has||r.height>vh*.6))w(c,d+1);else if(!has)out.push([c,r])}})(app,0);
    out.sort((a,b)=>a[1].top-b[1].top).forEach(([el],i)=>pixIn(el,120+Math.min(i*40,520)));
    fly.forEach(t=>{const q=t.querySelector('b');if(q)pixIn(q,420)})}
@@ -2598,28 +2621,37 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
    Mucho más ligero que cientos de elementos animados */
 (()=>{const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
  /* NARANJA-LISO: la cinta va en naranja plano, sin textura */
- let T=null,cv=null,g=null,W=0,H=62,D=1,vis=false,off=0,v=0,ly=scrollY,last=performance.now(),G=[],TW=0,FS=40,sk=0,rt=0;
+ /* CINTA-GPU: las letras se pintan en una tira más larga que la pantalla y quien la desliza es la tarjeta gráfica, a velocidad constante: aunque la página vaya cargada, la cinta no se para ni da tirones. El código solo repinta el vaivén de las letras y, cada pocos segundos, adelanta la tira */
+ const MA=520,VT=71;let MV=null,AN=null,org=0,ex=0,exv=0,OBS=[];
+ let T=null,cv=null,g=null,W=0,H=62,D=1,vis=false,v=0,ly=scrollY,last=performance.now(),G=[],TW=0,FS=40,sk=0,rt=0;
  let S=(TAPE.join(' ● ')+' ● ');
  function measure(){if(!T)return;S=(TAPE.map(x=>window.I18T?I18T(x):x).join(' ● ')+' ● ');const cs=getComputedStyle(T);FS=parseFloat(cs.fontSize)||40;const fam=cs.fontFamily;g.font=`900 ${FS}px ${fam}`;const ls=-.04*FS;G=[];let x=0;
   for(let i=0;i<S.length;i++){const c=S[i],dot=c==='●';const w=dot?(g.font=`900 ${FS*.62}px ${fam}`,g.measureText(c).width+FS*.24):g.measureText(S.slice(0,i+1)).width-g.measureText(S.slice(0,i)).width;
    if(dot)g.font=`900 ${FS}px ${fam}`;
    G.push({c,x,w,dot,a:1.5+(i*13%10)/5,tp:2.6+(i*7%10)/10,ph:(i*.37)%3.4,k:.6+(i*17%10)/12,sc:1,hot:0});x+=w+(c===' '||dot?0:ls)}TW=x;T._fam=fam}
- function size(){if(!T)return;W=T.clientWidth;D=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*D);cv.height=Math.round(H*D);measure()}
- addEventListener('usero-lang',()=>measure());function setup(t){T=t;cv=t.querySelector('canvas');g=cv.getContext('2d');size();new ResizeObserver(size).observe(T);
-  new IntersectionObserver(([e])=>{vis=e.isIntersecting}).observe(T);if(document.fonts)document.fonts.ready.then(()=>T&&measure())}
+ function size(){if(!T)return;W=T.clientWidth;D=Math.min(2,devicePixelRatio||1);const w=Math.round((W+MA)*D);if(cv.width!==w)cv.width=w;if(cv.height!==Math.round(H*D))cv.height=Math.round(H*D);cv.style.width=(W+MA)+'px';measure()}
+ addEventListener('usero-lang',()=>measure());function setup(t){OBS.forEach(o=>o.disconnect());T=t;cv=t.querySelector('canvas');g=cv.getContext('2d');
+  MV=document.createElement('div');MV.className='tmv';cv.replaceWith(MV);const M2=document.createElement('div');M2.className='tmv';MV.appendChild(M2);M2.appendChild(cv);MV._2=M2;org=window.__TOFF||0;ex=0;
+  AN=RM?null:M2.animate([{transform:'translate3d(0,0,0)'},{transform:`translate3d(${-VT*600}px,0,0)`}],{duration:600000,fill:'forwards'});AN&&AN.pause();
+  size();const ro=new ResizeObserver(size);ro.observe(T);const io=new IntersectionObserver(([e])=>{vis=e.isIntersecting});io.observe(T);OBS=[ro,io];if(document.fonts)document.fonts.ready.then(()=>T&&measure())}
  const PER=8000,RUN=4200,T0=performance.now();
- function draw(now){const dt=Math.min(.05,(now-last)/1000);last=now;
-  const d=SCY-ly;ly=SCY;v+=(d-v)*(Math.abs(d)>Math.abs(v)?.35:.06);const boost=1+Math.min(2,Math.abs(v)*.1);
-  if(!RM)off+=71*boost*dt;
-  const nsk=-Math.round(Math.min(8,Math.abs(v)*.25));if(nsk!==sk){sk=nsk;T.style.setProperty('--sk',sk+'deg')}rt+=(Math.min(6,Math.abs(v)*.25)-rt)*.2;
+ const pos=()=>AN?(AN.currentTime||0)/1000*VT:0;
+ function draw(now){const dt=Math.min(.1,(now-last)/1000);last=now;if(AN&&AN.playState!=='running')AN.play();
+  const d=(SCY-ly)*Math.min(3,.0167/Math.max(.004,dt));ly=SCY;v+=(d-v)*(1-Math.pow(Math.abs(d)>Math.abs(v)?.65:.94,dt*60));
+  /* al hacer scroll la cinta acelera un poco, entrando y saliendo de esa velocidad con suavidad */
+  if(!RM){exv+=(VT*Math.min(2,Math.abs(v)*.1)-exv)*(1-Math.exp(-dt*3.5));if(exv<.05)exv=0;ex+=exv*dt;MV.style.transform=`translate3d(${(-ex).toFixed(2)}px,0,0)`}
+  const nsk=-Math.round(Math.min(8,Math.abs(v)*.25));if(nsk!==sk){sk=nsk;T.style.setProperty('--sk',sk+'deg')}rt+=(Math.min(6,Math.abs(v)*.25)-rt)*(1-Math.pow(.8,dt*60));
+  /* lo andado; si queda poca tira por la derecha, se adelanta (y de vez en cuando se empieza de cero, en el mismo fotograma) */
+  let an=pos()+ex;if(AN&&AN.currentTime>560000){org=(org+an)%TW;AN.currentTime=0;ex=0;MV.style.transform='';an=0;cv._l=null}
+  if(cv._l==null||an-cv._l>MA*.45||an<cv._l){cv._l=Math.floor(an);cv.style.left=cv._l+'px'}window.__TOFF=(org+an)%TW;const ix=an-cv._l,CW=W+MA;
   g.setTransform(D,0,0,D,0,0);
-  g.fillStyle='#ff5500';g.fillRect(0,0,W,H);
-  const t=(now-T0)/1000,ph=(now-T0)%PER,wp=ph<RUN?(()=>{const p=ph/RUN,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;return -200+e*(W+400)})():null;
+  g.fillStyle='#ff5500';g.fillRect(0,0,CW,H);
+  const t=(now-T0)/1000,ph=(now-T0)%PER,wp=ph<RUN?(()=>{const p=ph/RUN,e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;return -200+e*(W+400)+ix})():null;
   const blink=(1-Math.cos(t*Math.PI*2/1.6))/2;/* 0 blanco → 1 negro */
-  const base=H*.5+FS*.36,start=-(off%TW);g.textBaseline='alphabetic';g.textAlign='center';const ft=`900 ${FS}px ${T._fam}`,fd=`900 ${FS*.62}px ${T._fam}`;let cf='';
-  for(let rep=start;rep<W;rep+=TW){for(const q of G){const x=rep+q.x;if(x+q.w<-20||x>W+20||q.c===' ')continue;
+  const base=H*.5+FS*.36,start=-((org+cv._l)%TW);g.textBaseline='alphabetic';g.textAlign='center';const ft=`900 ${FS}px ${T._fam}`,fd=`900 ${FS*.62}px ${T._fam}`;let cf='';const KS=1-Math.pow(.75,dt*60),KH=1-Math.pow(.8,dt*60);
+  for(let rep=start;rep<CW;rep+=TW){for(const q of G){const x=rep+q.x;if(x+q.w<-20||x>CW+20||q.c===' ')continue;
     let tgt=1,hot=0;if(wp!==null){const dx=Math.abs(wp-(x+q.w/2));if(dx<140){const k=1-dx/140;tgt=1+k*.32;hot=k>.55?1:0}}
-    q.sc+=(tgt-q.sc)*.25;q.hot+=(hot-q.hot)*.2;
+    q.sc+=(tgt-q.sc)*KS;q.hot+=(hot-q.hot)*KH;
     const fy=RM?0:Math.sin((t+q.ph)/q.tp*Math.PI)*q.a;
     {const an=rt*q.k*Math.PI/180,cs=Math.cos(an)*q.sc*D,sn=Math.sin(an)*q.sc*D;g.setTransform(cs,sn,-sn,cs,(x+q.w/2)*D,(base+fy)*D)}
     if(q.dot){const c=Math.round(255-(255-18)*blink);g.fillStyle=`rgb(${c},${c},${c})`;if(cf!==fd){g.font=fd;cf=fd}g.fillText('●',0,-FS*.18)}
@@ -2627,7 +2659,7 @@ document.addEventListener('mouseleave',()=>document.querySelectorAll('.ixw .ch')
     }}g.setTransform(D,0,0,D,0,0);
  }
  (function loop(now){if(!T||!app.contains(T)){const t=app.querySelector('.tape');if(t)setup(t);else T=null}
-  if(T&&vis&&!document.documentElement.classList.contains('tr'))draw(now);else{last=now;ly=scrollY}requestAnimationFrame(loop)})(performance.now())})();
+  if(T&&vis)draw(now);else{last=now;ly=SCY;if(AN&&AN.playState==='running'&&T&&!vis)AN.pause()}requestAnimationFrame(loop)})(performance.now())})();
 /* lucecita con alas que sigue al cursor */
 (function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  const c=document.getElementById('fae'),g=c.getContext('2d');let W,H,D=1;
